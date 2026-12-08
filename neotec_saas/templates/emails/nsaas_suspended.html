@@ -1,0 +1,5 @@
+{% extends "templates/emails/nsaas_base.html" %}
+{% block en %}<p>Hello {{ customer.full_name }},</p><p>Your ERP has been suspended because an invoice is overdue. Your data is safe - pay the open invoice and access is restored immediately.</p>
+<p style="text-align:center"><a href="{{ account_url }}" style="display:inline-block;background:#b91c1c;color:#fff;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:600">Restore access</a></p>{% endblock %}
+{% block ar %}<p>مرحباً {{ customer.full_name }}،</p><p>تم إيقاف نظامك بسبب فاتورة متأخرة. بياناتك محفوظة، وسيعود الوصول فور سداد الفاتورة.</p>
+<p style="text-align:center"><a href="{{ account_url }}" style="display:inline-block;background:#b91c1c;color:#fff;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:600">استعادة الوصول</a></p>{% endblock %}

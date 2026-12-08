@@ -1,0 +1,14 @@
+<script>
+(function () {
+	var l; try { l = localStorage.getItem("ns_lang"); } catch (e) {}
+	l = l || "{{ ns_lang }}";
+	document.documentElement.lang = l;
+	document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+})();
+</script>
+<meta name="ns-csrf" content="{{ csrf }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/neotec_saas/css/nsaas_portal.css">
+<script src="/assets/neotec_saas/js/nsaas_portal.js"></script>

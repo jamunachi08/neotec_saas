@@ -1,0 +1,5 @@
+{% extends "templates/emails/nsaas_base.html" %}
+{% block en %}<p>Hello {{ customer.full_name }},</p><p>We received your payment for invoice <b>{{ invoice.name }}</b>: <span dir="ltr">{{ invoice.currency }} {{ "%.2f"|format(invoice.grand_total) }}</span> (incl. VAT {{ "%.2f"|format(invoice.vat_amount) }}).</p>
+<p><a href="{{ account_url }}">View invoices</a></p>{% endblock %}
+{% block ar %}<p>مرحباً {{ customer.full_name }}،</p><p>استلمنا دفعتك للفاتورة <b>{{ invoice.name }}</b> بمبلغ <span dir="ltr">{{ "%.2f"|format(invoice.grand_total) }} {{ invoice.currency }}</span> (منها ضريبة {{ "%.2f"|format(invoice.vat_amount) }}). شكراً لك.</p>
+<p><a href="{{ account_url }}">عرض الفواتير</a></p>{% endblock %}

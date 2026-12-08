@@ -1,0 +1,239 @@
+"""Endpoints the control plane calls on tenant / pool sites (HMAC-signed), plus SSO + team mgmt."""
+
+import json
+
+import frappe
+from frappe import _
+from frappe.utils import cint, now_datetime
+
+from neotec_saas.utils.hmac_auth import read_sso_token, site_secret, verify_signed_request
+
+from . import setup_company
+
+
+# ------------------------------------------------------------------ link
+@frappe.whitelist(methods=["POST"])
+def claim(secret: str, control_plane_url: str, tenant_id: str, account_url: str | None = None, force: int = 0):
+	"""Called once, as Administrator, right after the site is created."""
+	frappe.only_for("System Manager")
+	s = frappe.get_single("SaaS Settings")
+	if s.tenant_id and s.tenant_id != tenant_id and not cint(force):
+		frappe.throw(_("This site is already linked to tenant {0}").format(s.tenant_id))
+	if s.platform_role in ("Standalone", None, ""):
+		s.platform_role = "Dedicated Tenant"
+	s.control_plane_url = control_plane_url
+	s.tenant_id = tenant_id
+	s.tenant_secret = secret
+	s.account_url = account_url
+	s.claimed_on = now_datetime()
+	s.flags.ignore_permissions = True
+	s.save()
+	frappe.db.commit()
+	return {"ok": True, "site": frappe.local.site}
+
+
+# ------------------------------------------------------------------ bootstrap
+def _job_key(tenant_id):
+	return f"nsaas_bootstrap:{tenant_id}"
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+def bootstrap():
+	payload = verify_signed_request()
+	return _enqueue_setup(payload, "neotec_saas.saas_tenant.setup_company.run_bootstrap")
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+def provision_company():
+	payload = verify_signed_request()
+	if frappe.get_cached_doc("SaaS Settings").platform_role != "Shared Pool":
+		frappe.throw(_("This site is not a shared pool"))
+	return _enqueue_setup(payload, "neotec_saas.saas_tenant.setup_company.run_shared")
+
+
+def _enqueue_setup(payload, method):
+	tid = payload.get("tenant_id")
+	if not tid:
+		frappe.throw(_("tenant_id missing"))
+	state = frappe.cache.get_value(_job_key(tid)) or {}
+	if state.get("status") in ("queued", "running", "done"):
+		return state
+	state = {"status": "queued", "message": "Queued"}
+	frappe.cache.set_value(_job_key(tid), state, expires_in_sec=86400)
+	frappe.enqueue(method, queue="long", timeout=1800, payload=payload, job_id=f"nsaas_setup_{tid}", deduplicate=True)
+	return state
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+def bootstrap_status():
+	payload = verify_signed_request()
+	return frappe.cache.get_value(_job_key(payload.get("tenant_id"))) or {"status": "unknown"}
+
+
+def set_job_state(tenant_id, status, message=None, error=None):
+	frappe.cache.set_value(_job_key(tenant_id), {"status": status, "message": message, "error": error}, expires_in_sec=86400)
+
+
+# ------------------------------------------------------------------ plan / usage
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+def apply_plan():
+	payload = verify_signed_request()
+	return apply_plan_local(payload)
+
+
+def apply_plan_local(payload: dict | str):
+	if isinstance(payload, str):
+		payload = json.loads(payload)
+	frappe.flags.nsaas_system = True
+	s = frappe.get_single("SaaS Settings")
+	vals = {
+		"status": payload.get("status") or "Active",
+		"plan_name": payload.get("plan_name"),
+		"valid_until": payload.get("valid_until"),
+		"max_users": cint(payload.get("max_users")),
+		"max_storage_mb": cint(payload.get("max_storage_mb")),
+		"account_url": payload.get("account_url"),
+	}
+	if s.platform_role == "Shared Pool":
+		tid = payload.get("tenant_id")
+		if not frappe.db.exists("SaaS Tenant Company", tid):
+			frappe.throw(_("Unknown tenant {0}").format(tid))
+		frappe.db.set_value("SaaS Tenant Company", tid, vals)
+	else:
+		s.db_set(
+			{
+				"tenant_status": vals["status"],
+				"plan_name": vals["plan_name"],
+				"valid_until": vals["valid_until"],
+				"max_users": vals["max_users"],
+				"max_companies": cint(payload.get("max_companies")),
+				"max_storage_mb": vals["max_storage_mb"],
+				"account_url": vals["account_url"],
+			}
+		)
+		frappe.clear_document_cache("SaaS Settings", "SaaS Settings")
+	frappe.db.commit()
+	return {"ok": True}
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+def usage():
+	payload = verify_signed_request()
+	s = frappe.get_cached_doc("SaaS Settings")
+	out = {}
+	if s.platform_role == "Shared Pool":
+		tid = payload.get("tenant_id")
+		company = frappe.db.get_value("SaaS Tenant Company", tid, "company")
+		out["users"] = frappe.db.count("User", {"enabled": 1, "user_type": "System User", "nsaas_tenant": tid})
+		out["companies"] = 1
+		out["sales_invoices"] = frappe.db.count("Sales Invoice", {"company": company, "docstatus": 1})
+		out["storage_mb"] = round(
+			(frappe.db.sql(
+				"""select coalesce(sum(f.file_size),0) from `tabFile` f
+				where f.owner in (select name from `tabUser` where nsaas_tenant=%s)""", tid,
+			)[0][0] or 0) / 1048576, 2,
+		)
+		frappe.db.set_value("SaaS Tenant Company", tid, "users_count", out["users"], update_modified=False)
+		companies = [company]
+	else:
+		out["users"] = frappe.db.count("User", {"enabled": 1, "user_type": "System User", "name": ["not in", ["Administrator", "Guest"]]})
+		out["companies"] = frappe.db.count("Company")
+		out["sales_invoices"] = frappe.db.count("Sales Invoice", {"docstatus": 1})
+		db = frappe.db.sql(
+			"select coalesce(sum(data_length+index_length),0) from information_schema.tables where table_schema=%s",
+			frappe.conf.db_name,
+		)[0][0] or 0
+		files = frappe.db.sql("select coalesce(sum(file_size),0) from `tabFile`")[0][0] or 0
+		out["storage_mb"] = round((float(db) + float(files)) / 1048576, 2)
+		companies = frappe.get_all("Company", pluck="name")
+	devs = frappe.get_all("Fatoora Device", filters={"company": ["in", companies or [""]]}, pluck="status")
+	out["zatca"] = ", ".join(sorted(set(devs))) or "Not configured"
+	return out
+
+
+# ------------------------------------------------------------------ SSO
+@frappe.whitelist(allow_guest=True)
+def sso(token: str):
+	secret = site_secret()
+	if not secret:
+		frappe.throw(_("Site not linked"), frappe.AuthenticationError)
+	email = read_sso_token(secret, token)
+	if email in ("Administrator", "Guest") or not frappe.db.get_value("User", email, "enabled"):
+		frappe.throw(_("User not found or disabled"), frappe.AuthenticationError)
+	frappe.local.login_manager.login_as(email)
+	frappe.local.response["type"] = "redirect"
+	frappe.local.response["location"] = "/app"
+
+
+# ------------------------------------------------------------------ team (shared pool)
+def _tenant_admin_scope():
+	from .isolation import user_tenant
+
+	t = user_tenant()
+	roles = set(frappe.get_roles())
+	if not t:
+		if "System Manager" in roles and frappe.get_cached_doc("SaaS Settings").platform_role != "Shared Pool":
+			return None
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	if "Tenant Admin" not in roles:
+		frappe.throw(_("Only your company administrator can manage users"), frappe.PermissionError)
+	return t
+
+
+@frappe.whitelist()
+def team():
+	t = _tenant_admin_scope()
+	filters = {"user_type": "System User", "name": ["not in", ["Administrator", "Guest"]]}
+	if t:
+		filters["nsaas_tenant"] = t
+	users = frappe.get_all("User", filters=filters, fields=["name", "full_name", "enabled", "last_login"], order_by="creation asc")
+	allowed = _allowed_roles()
+	for u in users:
+		u["roles"] = [r for r in frappe.get_roles(u.name) if r in allowed]
+	return {"users": users, "roles": sorted(allowed)}
+
+
+def _allowed_roles():
+	raw = frappe.get_cached_doc("SaaS Settings").shared_tenant_roles or ""
+	return {r.strip() for r in raw.split(",") if r.strip() and r.strip() not in ("System Manager", "Administrator")}
+
+
+@frappe.whitelist(methods=["POST"])
+def invite_user(email: str, full_name: str, roles: str | list):
+	t = _tenant_admin_scope()
+	roles = json.loads(roles) if isinstance(roles, str) else roles
+	allowed = _allowed_roles()
+	roles = [r for r in roles if r in allowed]
+	if not roles:
+		frappe.throw(_("Choose at least one role"))
+	email = email.strip().lower()
+	if frappe.db.exists("User", email):
+		frappe.throw(_("This email already has an account"))
+	company = frappe.db.get_value("SaaS Tenant Company", t, "company") if t else None
+	first, _sp, last = (full_name or email).partition(" ")
+	user = frappe.get_doc({"doctype": "User", "email": email, "first_name": first, "last_name": last, "send_welcome_email": 1})
+	if t:
+		user.nsaas_tenant = t
+	user.flags.ignore_permissions = True
+	user.insert(ignore_permissions=True)
+	user.add_roles(*roles)
+	if company:
+		setup_company.restrict_user_to_company(email, company)
+	from .isolation import clear_user_cache
+
+	clear_user_cache(email)
+	return {"ok": True}
+
+
+@frappe.whitelist(methods=["POST"])
+def set_user_enabled(user: str, enabled: int):
+	t = _tenant_admin_scope()
+	if t and frappe.db.get_value("User", user, "nsaas_tenant") != t:
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	if user == frappe.session.user:
+		frappe.throw(_("You cannot disable yourself"))
+	u = frappe.get_doc("User", user)
+	u.enabled = cint(enabled)
+	u.flags.ignore_permissions = True
+	u.save(ignore_permissions=True)
+	return {"ok": True}

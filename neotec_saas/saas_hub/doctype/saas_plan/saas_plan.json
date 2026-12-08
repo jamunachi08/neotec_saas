@@ -1,0 +1,222 @@
+{
+ "actions": [],
+ "autoname": "field:plan_name",
+ "creation": "2026-12-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "plan_name",
+  "plan_name_ar",
+  "enabled",
+  "is_public",
+  "highlight",
+  "sort_order",
+  "column_break_1",
+  "is_free",
+  "currency",
+  "monthly_price",
+  "yearly_price",
+  "trial_days",
+  "section_break_1",
+  "tenancy_modes",
+  "max_users",
+  "max_companies",
+  "column_break_2",
+  "max_storage_mb",
+  "include_zatca",
+  "apps",
+  "section_break_2",
+  "description",
+  "features_en",
+  "column_break_3",
+  "description_ar",
+  "features_ar"
+ ],
+ "fields": [
+  {
+   "fieldname": "plan_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Plan Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "plan_name_ar",
+   "fieldtype": "Data",
+   "label": "Plan Name (Arabic)"
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_public",
+   "fieldtype": "Check",
+   "label": "Show On Pricing Page"
+  },
+  {
+   "fieldname": "highlight",
+   "fieldtype": "Check",
+   "label": "Highlight As Most Popular"
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Sort Order"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_free",
+   "fieldtype": "Check",
+   "label": "Free Plan"
+  },
+  {
+   "default": "SAR",
+   "fieldname": "currency",
+   "fieldtype": "Data",
+   "label": "Currency"
+  },
+  {
+   "fieldname": "monthly_price",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Monthly Price",
+   "options": "currency"
+  },
+  {
+   "fieldname": "yearly_price",
+   "fieldtype": "Currency",
+   "label": "Yearly Price",
+   "options": "currency"
+  },
+  {
+   "default": "14",
+   "fieldname": "trial_days",
+   "fieldtype": "Int",
+   "label": "Trial Days"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Limits"
+  },
+  {
+   "default": "Both",
+   "fieldname": "tenancy_modes",
+   "fieldtype": "Select",
+   "label": "Allowed Tenancy",
+   "options": "Both\nDedicated Database\nShared Database"
+  },
+  {
+   "default": "5",
+   "fieldname": "max_users",
+   "fieldtype": "Int",
+   "label": "Max Users"
+  },
+  {
+   "default": "1",
+   "fieldname": "max_companies",
+   "fieldtype": "Int",
+   "label": "Max Companies"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "2048",
+   "fieldname": "max_storage_mb",
+   "fieldtype": "Int",
+   "label": "Max Storage (MB)"
+  },
+  {
+   "default": "1",
+   "fieldname": "include_zatca",
+   "fieldtype": "Check",
+   "label": "Includes ZATCA Phase 2"
+  },
+  {
+   "default": "erpnext,neotec_saas",
+   "fieldname": "apps",
+   "fieldtype": "Small Text",
+   "label": "Apps On Dedicated Sites"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Marketing"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Short Description"
+  },
+  {
+   "fieldname": "features_en",
+   "fieldtype": "Text",
+   "label": "Features (one per line)"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "description_ar",
+   "fieldtype": "Small Text",
+   "label": "Short Description (Arabic)"
+  },
+  {
+   "fieldname": "features_ar",
+   "fieldtype": "Text",
+   "label": "Features - Arabic (one per line)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-09 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS Hub",
+ "name": "SaaS Plan",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "SaaS Admin",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "plan_name"
+}

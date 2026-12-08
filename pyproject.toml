@@ -1,0 +1,26 @@
+[project]
+name = "neotec_saas"
+authors = [{ name = "Neotec Integrated Solutions", email = "support@neotec.ai" }]
+description = "Neotec SaaS Hub - self-service ERPNext SaaS for KSA/GCC with ZATCA Phase 1 & 2"
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    "lxml>=4.9",
+    "cryptography>=41",
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<17.0.0"
+erpnext = ">=15.0.0,<17.0.0"
+
+[tool.ruff]
+line-length = 130
+indent-width = 4
+
+[tool.ruff.format]
+indent-style = "tab"

@@ -1,0 +1,566 @@
+{
+ "actions": [],
+ "creation": "2026-12-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "platform_role",
+  "tab_cp_tab",
+  "section_break_1",
+  "brand_name",
+  "brand_name_ar",
+  "support_email",
+  "portal_base_url",
+  "column_break_1",
+  "allow_signup",
+  "require_mobile",
+  "otp_expiry_minutes",
+  "terms_url",
+  "privacy_url",
+  "section_break_2",
+  "default_tenancy_mode",
+  "dedicated_provisioner",
+  "column_break_2",
+  "root_domain",
+  "reserved_subdomains",
+  "section_break_3",
+  "currency",
+  "vat_rate",
+  "prices_include_vat",
+  "default_trial_days",
+  "grace_days",
+  "column_break_3",
+  "seller_name",
+  "seller_vat_number",
+  "seller_cr_number",
+  "seller_address",
+  "section_break_4",
+  "post_to_erpnext",
+  "erpnext_company",
+  "erpnext_item",
+  "erpnext_tax_template",
+  "erpnext_mode_of_payment",
+  "tab_fc_tab",
+  "section_break_5",
+  "fc_base_url",
+  "fc_api_key",
+  "fc_api_secret",
+  "fc_team",
+  "column_break_4",
+  "fc_release_group",
+  "fc_cluster",
+  "fc_site_plan",
+  "fc_custom_domain_suffix",
+  "section_break_6",
+  "fc_method_new",
+  "fc_method_get",
+  "fc_method_login",
+  "column_break_5",
+  "fc_method_archive",
+  "fc_method_add_domain",
+  "tab_lb_tab",
+  "section_break_7",
+  "bench_path",
+  "db_root_password",
+  "column_break_6",
+  "local_site_suffix",
+  "local_scheme",
+  "tab_tenant_tab",
+  "section_break_8",
+  "control_plane_url",
+  "tenant_id",
+  "tenant_secret",
+  "claimed_on",
+  "column_break_7",
+  "account_url",
+  "tenant_status",
+  "plan_name",
+  "valid_until",
+  "section_break_9",
+  "max_users",
+  "max_companies",
+  "column_break_8",
+  "max_storage_mb",
+  "section_break_10",
+  "shared_tenant_roles",
+  "protected_singles"
+ ],
+ "fields": [
+  {
+   "default": "Standalone",
+   "description": "Control Plane = sells & provisions. Dedicated Tenant = a customer site. Shared Pool = many customer companies in one database.",
+   "fieldname": "platform_role",
+   "fieldtype": "Select",
+   "label": "Platform Role",
+   "options": "Standalone\nControl Plane\nDedicated Tenant\nShared Pool",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tab_cp_tab",
+   "fieldtype": "Tab Break",
+   "label": "Control Plane"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Brand & Portal"
+  },
+  {
+   "default": "Neotec Cloud",
+   "fieldname": "brand_name",
+   "fieldtype": "Data",
+   "label": "Brand Name"
+  },
+  {
+   "default": "نيوتك كلاود",
+   "fieldname": "brand_name_ar",
+   "fieldtype": "Data",
+   "label": "Brand Name (Arabic)"
+  },
+  {
+   "fieldname": "support_email",
+   "fieldtype": "Data",
+   "label": "Support Email",
+   "options": "Email"
+  },
+  {
+   "description": "Public URL of this control plane, e.g. https://cloud.neotec.ai",
+   "fieldname": "portal_base_url",
+   "fieldtype": "Data",
+   "label": "Portal Base URL"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_signup",
+   "fieldtype": "Check",
+   "label": "Allow Self Signup"
+  },
+  {
+   "default": "1",
+   "fieldname": "require_mobile",
+   "fieldtype": "Check",
+   "label": "Require Mobile Number"
+  },
+  {
+   "default": "10",
+   "fieldname": "otp_expiry_minutes",
+   "fieldtype": "Int",
+   "label": "Email OTP Expiry (minutes)"
+  },
+  {
+   "fieldname": "terms_url",
+   "fieldtype": "Data",
+   "label": "Terms URL"
+  },
+  {
+   "fieldname": "privacy_url",
+   "fieldtype": "Data",
+   "label": "Privacy URL"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Tenancy"
+  },
+  {
+   "default": "Dedicated Database",
+   "fieldname": "default_tenancy_mode",
+   "fieldtype": "Select",
+   "label": "Default Tenancy Mode",
+   "options": "Dedicated Database\nShared Database"
+  },
+  {
+   "default": "Frappe Cloud",
+   "fieldname": "dedicated_provisioner",
+   "fieldtype": "Select",
+   "label": "Dedicated Site Provisioner",
+   "options": "Frappe Cloud\nLocal Bench\nManual"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Shown to customers as <subdomain>.<root domain>",
+   "fieldname": "root_domain",
+   "fieldtype": "Data",
+   "label": "Root Domain"
+  },
+  {
+   "default": "www,app,api,admin,mail,cloud,portal,support,help,billing,status",
+   "fieldname": "reserved_subdomains",
+   "fieldtype": "Small Text",
+   "label": "Reserved Subdomains"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Billing"
+  },
+  {
+   "default": "SAR",
+   "fieldname": "currency",
+   "fieldtype": "Data",
+   "label": "Currency"
+  },
+  {
+   "default": "15",
+   "fieldname": "vat_rate",
+   "fieldtype": "Float",
+   "label": "VAT Rate %"
+  },
+  {
+   "fieldname": "prices_include_vat",
+   "fieldtype": "Check",
+   "label": "Plan Prices Include VAT"
+  },
+  {
+   "default": "14",
+   "fieldname": "default_trial_days",
+   "fieldtype": "Int",
+   "label": "Default Trial Days"
+  },
+  {
+   "default": "7",
+   "fieldname": "grace_days",
+   "fieldtype": "Int",
+   "label": "Grace Days Before Suspension"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "seller_name",
+   "fieldtype": "Data",
+   "label": "Seller Legal Name"
+  },
+  {
+   "fieldname": "seller_vat_number",
+   "fieldtype": "Data",
+   "label": "Seller VAT Number"
+  },
+  {
+   "fieldname": "seller_cr_number",
+   "fieldtype": "Data",
+   "label": "Seller CR Number"
+  },
+  {
+   "fieldname": "seller_address",
+   "fieldtype": "Small Text",
+   "label": "Seller Address"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "ERPNext Posting"
+  },
+  {
+   "description": "Mirrors every paid SaaS Invoice into ERPNext (and through Fatoora to ZATCA).",
+   "fieldname": "post_to_erpnext",
+   "fieldtype": "Check",
+   "label": "Create ERPNext Sales Invoice On Payment"
+  },
+  {
+   "fieldname": "erpnext_company",
+   "fieldtype": "Link",
+   "label": "ERPNext Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "erpnext_item",
+   "fieldtype": "Link",
+   "label": "Subscription Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "erpnext_tax_template",
+   "fieldtype": "Link",
+   "label": "Sales Taxes Template",
+   "options": "Sales Taxes and Charges Template"
+  },
+  {
+   "fieldname": "erpnext_mode_of_payment",
+   "fieldtype": "Link",
+   "label": "Mode of Payment",
+   "options": "Mode of Payment"
+  },
+  {
+   "fieldname": "tab_fc_tab",
+   "fieldtype": "Tab Break",
+   "label": "Frappe Cloud"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Frappe Cloud API"
+  },
+  {
+   "default": "https://frappecloud.com",
+   "fieldname": "fc_base_url",
+   "fieldtype": "Data",
+   "label": "Base URL"
+  },
+  {
+   "fieldname": "fc_api_key",
+   "fieldtype": "Data",
+   "label": "API Key"
+  },
+  {
+   "fieldname": "fc_api_secret",
+   "fieldtype": "Password",
+   "label": "API Secret"
+  },
+  {
+   "description": "Value for the X-Press-Team header",
+   "fieldname": "fc_team",
+   "fieldtype": "Data",
+   "label": "Team"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fc_release_group",
+   "fieldtype": "Data",
+   "label": "Bench Group (Release Group)"
+  },
+  {
+   "fieldname": "fc_cluster",
+   "fieldtype": "Data",
+   "label": "Cluster / Region"
+  },
+  {
+   "fieldname": "fc_site_plan",
+   "fieldtype": "Data",
+   "label": "Site Plan"
+  },
+  {
+   "description": "Optional, e.g. neotec.cloud - adds <subdomain>.neotec.cloud as a custom domain (needs wildcard CNAME).",
+   "fieldname": "fc_custom_domain_suffix",
+   "fieldtype": "Data",
+   "label": "Custom Domain Suffix"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "API Methods (override only if Frappe Cloud renames them)"
+  },
+  {
+   "default": "press.api.site.new",
+   "fieldname": "fc_method_new",
+   "fieldtype": "Data",
+   "label": "Create Site"
+  },
+  {
+   "default": "press.api.site.get",
+   "fieldname": "fc_method_get",
+   "fieldtype": "Data",
+   "label": "Get Site"
+  },
+  {
+   "default": "press.api.site.login",
+   "fieldname": "fc_method_login",
+   "fieldtype": "Data",
+   "label": "Login As Administrator"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "press.api.site.archive",
+   "fieldname": "fc_method_archive",
+   "fieldtype": "Data",
+   "label": "Archive Site"
+  },
+  {
+   "default": "press.api.site.add_domain",
+   "fieldname": "fc_method_add_domain",
+   "fieldtype": "Data",
+   "label": "Add Domain"
+  },
+  {
+   "fieldname": "tab_lb_tab",
+   "fieldtype": "Tab Break",
+   "label": "Local Bench"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Self-hosted Bench"
+  },
+  {
+   "default": "/home/frappe/frappe-bench",
+   "fieldname": "bench_path",
+   "fieldtype": "Data",
+   "label": "Bench Path"
+  },
+  {
+   "fieldname": "db_root_password",
+   "fieldtype": "Password",
+   "label": "MariaDB Root Password"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": ".neotec.cloud",
+   "fieldname": "local_site_suffix",
+   "fieldtype": "Data",
+   "label": "Site Suffix"
+  },
+  {
+   "default": "https",
+   "fieldname": "local_scheme",
+   "fieldtype": "Select",
+   "label": "Scheme",
+   "options": "https\nhttp"
+  },
+  {
+   "fieldname": "tab_tenant_tab",
+   "fieldtype": "Tab Break",
+   "label": "This Site As Tenant"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Link To Control Plane"
+  },
+  {
+   "fieldname": "control_plane_url",
+   "fieldtype": "Data",
+   "label": "Control Plane URL"
+  },
+  {
+   "fieldname": "tenant_id",
+   "fieldtype": "Data",
+   "label": "Tenant ID",
+   "read_only": 1
+  },
+  {
+   "description": "HMAC secret shared with the control plane. Generate on a Shared Pool site and paste it into the SaaS Pool Site record.",
+   "fieldname": "tenant_secret",
+   "fieldtype": "Password",
+   "label": "Shared Secret"
+  },
+  {
+   "fieldname": "claimed_on",
+   "fieldtype": "Datetime",
+   "label": "Claimed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "account_url",
+   "fieldtype": "Data",
+   "label": "Billing / Account URL",
+   "read_only": 1
+  },
+  {
+   "default": "Active",
+   "fieldname": "tenant_status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nTrial\nPast Due\nSuspended\nRead Only",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plan_name",
+   "fieldtype": "Data",
+   "label": "Plan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "valid_until",
+   "fieldtype": "Date",
+   "label": "Valid Until",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Limits (dedicated tenant)"
+  },
+  {
+   "fieldname": "max_users",
+   "fieldtype": "Int",
+   "label": "Max Users",
+   "read_only": 1
+  },
+  {
+   "fieldname": "max_companies",
+   "fieldtype": "Int",
+   "label": "Max Companies",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "max_storage_mb",
+   "fieldtype": "Int",
+   "label": "Max Storage (MB)",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Shared Pool Isolation"
+  },
+  {
+   "default": "Accounts Manager,Accounts User,Sales Manager,Sales User,Purchase Manager,Purchase User,Stock Manager,Stock User,Item Manager,Projects User,Fatoora Manager,Tenant Admin",
+   "fieldname": "shared_tenant_roles",
+   "fieldtype": "Small Text",
+   "label": "Roles Given To Tenant Admins"
+  },
+  {
+   "default": "System Settings,Accounts Settings,Stock Settings,Selling Settings,Buying Settings,Global Defaults,Print Settings,Website Settings,Manufacturing Settings,HR Settings,SaaS Settings",
+   "fieldname": "protected_singles",
+   "fieldtype": "Small Text",
+   "label": "Settings Tenants May Not Change"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-09 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS Hub",
+ "name": "SaaS Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

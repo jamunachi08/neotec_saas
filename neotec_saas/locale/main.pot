@@ -1,0 +1,1680 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: neotec_saas 1.0.1\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "1100 = Standard + Simplified, 1000 = Standard (B2B) only, 0100 = Simplified (B2C) only"
+msgstr ""
+
+msgid "A ZATCA standard (B2B) invoice needs the buyer's {0}. Complete the customer and address, or set Invoice Type to Simplified."
+msgstr ""
+
+msgid "A paid invoice cannot be changed"
+msgstr ""
+
+msgid "API Key"
+msgstr ""
+
+msgid "API Methods (override only if Frappe Cloud renames them)"
+msgstr ""
+
+msgid "API Secret"
+msgstr ""
+
+msgid "Abbreviation"
+msgstr ""
+
+msgid "Accept New Tenants"
+msgstr ""
+
+msgid "Account blocked. Contact support."
+msgstr ""
+
+msgid "Account exists"
+msgstr ""
+
+msgid "Active"
+msgstr ""
+
+msgid "Add Domain"
+msgstr ""
+
+msgid "Add at least one item"
+msgstr ""
+
+msgid "Additional No"
+msgstr ""
+
+msgid "Additional companies are created from your account page."
+msgstr ""
+
+msgid "Adjust Wallet"
+msgstr ""
+
+msgid "Admin Email"
+msgstr ""
+
+msgid "Admin Full Name"
+msgstr ""
+
+msgid "Admin User"
+msgstr ""
+
+msgid "Administrator"
+msgstr ""
+
+msgid "Allow Self Signup"
+msgstr ""
+
+msgid "Allowed Tenancy"
+msgstr ""
+
+msgid "Already taken"
+msgstr ""
+
+msgid "Already verified. Please log in."
+msgstr ""
+
+msgid "Amount"
+msgstr ""
+
+msgid "Amount (negative to debit)"
+msgstr ""
+
+msgid "Amount cannot be zero"
+msgstr ""
+
+msgid "Apps On Dedicated Sites"
+msgstr ""
+
+msgid "Archive Site"
+msgstr ""
+
+msgid "Archived"
+msgstr ""
+
+msgid "Attempts"
+msgstr ""
+
+msgid "Auto"
+msgstr ""
+
+msgid "Auto Renew"
+msgstr ""
+
+msgid "Balance After"
+msgstr ""
+
+msgid "Bank Card"
+msgstr ""
+
+msgid "Bank Details (IBAN etc.)"
+msgstr ""
+
+msgid "Bank Transfer"
+msgstr ""
+
+msgid "Base URL"
+msgstr ""
+
+msgid "Bench Group (Release Group)"
+msgstr ""
+
+msgid "Bench Path"
+msgstr ""
+
+msgid "Billing"
+msgstr ""
+
+msgid "Billing / Account URL"
+msgstr ""
+
+msgid "Billing Address"
+msgstr ""
+
+msgid "Billing Cycle"
+msgstr ""
+
+msgid "Block Submit If Clearance Fails"
+msgstr ""
+
+msgid "Blocked"
+msgstr ""
+
+msgid "Both"
+msgstr ""
+
+msgid "Branch / Unit Name"
+msgstr ""
+
+msgid "Brand & Portal"
+msgstr ""
+
+msgid "Brand Name"
+msgstr ""
+
+msgid "Brand Name (Arabic)"
+msgstr ""
+
+msgid "Brands (HyperPay)"
+msgstr ""
+
+msgid "Building No (4 digits)"
+msgstr ""
+
+msgid "Building No (ZATCA)"
+msgstr ""
+
+msgid "Building number must be exactly 4 digits."
+msgstr ""
+
+msgid "CR Number"
+msgstr ""
+
+msgid "Cancelled"
+msgstr ""
+
+msgid "Cancelled On"
+msgstr ""
+
+msgid "Cash"
+msgstr ""
+
+msgid "Certificate Expires"
+msgstr ""
+
+msgid "Chain"
+msgstr ""
+
+msgid "Check With Gateway"
+msgstr ""
+
+msgid "Checkout URL"
+msgstr ""
+
+msgid "Choose a payment method"
+msgstr ""
+
+msgid "Choose a plan"
+msgstr ""
+
+msgid "Choose at least one role"
+msgstr ""
+
+msgid "City"
+msgstr ""
+
+msgid "Claimed On"
+msgstr ""
+
+msgid "Cleared"
+msgstr ""
+
+msgid "Cleared XML (from ZATCA)"
+msgstr ""
+
+msgid "Cleared with Warnings"
+msgstr ""
+
+msgid "Cluster / Region"
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "Code expired. Request a new code."
+msgstr ""
+
+msgid "Commercial Registration / Other ID"
+msgstr ""
+
+msgid "Companies"
+msgstr ""
+
+msgid "Company"
+msgstr ""
+
+msgid "Company Name"
+msgstr ""
+
+msgid "Company limit reached"
+msgstr ""
+
+msgid "Complete the seller's registered address (street, building no, district, postal code) and CR number first - they are sent to ZATCA."
+msgstr ""
+
+msgid "Compliance"
+msgstr ""
+
+msgid "Compliance CSID"
+msgstr ""
+
+msgid "Compliance CSID Issued"
+msgstr ""
+
+msgid "Compliance Passed"
+msgstr ""
+
+msgid "Compliance Request ID"
+msgstr ""
+
+msgid "Compliance Secret (encrypted)"
+msgstr ""
+
+msgid "Compliance check passed: {0}{1}"
+msgstr ""
+
+msgid "Confirm the money is in the bank account?"
+msgstr ""
+
+msgid "Connect"
+msgstr ""
+
+msgid "Connect to ZATCA"
+msgstr ""
+
+msgid "Connect to ZATCA ({0})"
+msgstr ""
+
+msgid "Connected to ZATCA"
+msgstr ""
+
+msgid "Connecting to ZATCA"
+msgstr ""
+
+msgid "Control Plane"
+msgstr ""
+
+msgid "Control Plane = sells & provisions. Dedicated Tenant = a customer site. Shared Pool = many customer companies in one database."
+msgstr ""
+
+msgid "Control Plane URL"
+msgstr ""
+
+msgid "Copy this secret now"
+msgstr ""
+
+msgid "Country"
+msgstr ""
+
+msgid "Coupon"
+msgstr ""
+
+msgid "Create ERPNext Sales Invoice On Payment"
+msgstr ""
+
+msgid "Create Site"
+msgstr ""
+
+msgid "Create the site, install neotec_saas, run Claim from the site, then fill Site URL and Shared Secret here."
+msgstr ""
+
+msgid "Credentials"
+msgstr ""
+
+msgid "Credit"
+msgstr ""
+
+msgid "Credit / Debit Note Reason"
+msgstr ""
+
+msgid "Credit Note"
+msgstr ""
+
+msgid "Currency"
+msgstr ""
+
+msgid "Current Period End"
+msgstr ""
+
+msgid "Current Period Start"
+msgstr ""
+
+msgid "Custom Domain Suffix"
+msgstr ""
+
+msgid "Customer"
+msgstr ""
+
+msgid "Customer Type is Company"
+msgstr ""
+
+msgid "Customer has VAT number"
+msgstr ""
+
+msgid "Customer {0} not found"
+msgstr ""
+
+msgid "Customers & Tenants"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Debit"
+msgstr ""
+
+msgid "Debit Note"
+msgstr ""
+
+msgid "Dedicated Database"
+msgstr ""
+
+msgid "Dedicated Site Provisioner"
+msgstr ""
+
+msgid "Dedicated Tenant"
+msgstr ""
+
+msgid "Default Device For Company"
+msgstr ""
+
+msgid "Default Tenancy Mode"
+msgstr ""
+
+msgid "Default Trial Days"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Device"
+msgstr ""
+
+msgid "Device Name"
+msgstr ""
+
+msgid "Disable"
+msgstr ""
+
+msgid "Discount"
+msgstr ""
+
+msgid "Discount Type"
+msgstr ""
+
+msgid "Discount Value"
+msgstr ""
+
+msgid "Display Order"
+msgstr ""
+
+msgid "District"
+msgstr ""
+
+msgid "District (ZATCA)"
+msgstr ""
+
+msgid "Domain {0} added - Frappe Cloud verifies DNS and issues TLS automatically"
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "Done. Device is active - invoices will now be signed and sent to ZATCA."
+msgstr ""
+
+msgid "Downgrade At Renewal To"
+msgstr ""
+
+msgid "Download XML"
+msgstr ""
+
+msgid "Draft"
+msgstr ""
+
+msgid "Due Date"
+msgstr ""
+
+msgid "EGS Serial"
+msgstr ""
+
+msgid "EGS Unit"
+msgstr ""
+
+msgid "ERPNext Company"
+msgstr ""
+
+msgid "ERPNext Posting"
+msgstr ""
+
+msgid "ERPNext Sales Invoice"
+msgstr ""
+
+msgid "Email"
+msgstr ""
+
+msgid "Email OTP Expiry (minutes)"
+msgstr ""
+
+msgid "Enable"
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Enter the 6-digit OTP from the Fatoora portal (fatoora.zatca.gov.sa > Onboard new solution unit)."
+msgstr ""
+
+msgid "Enter your company name"
+msgstr ""
+
+msgid "Enter your name and a valid email"
+msgstr ""
+
+msgid "Entity ID (HyperPay)"
+msgstr ""
+
+msgid "Environment"
+msgstr ""
+
+msgid "Expires On"
+msgstr ""
+
+msgid "FAILED: {0}"
+msgstr ""
+
+msgid "Failed"
+msgstr ""
+
+msgid "Fatoora Device"
+msgstr ""
+
+msgid "Fatoora Invoice"
+msgstr ""
+
+msgid "Fatoora Manager"
+msgstr ""
+
+msgid "Fatoora QR image generation failed"
+msgstr ""
+
+msgid "Fatoora Tax Invoice"
+msgstr ""
+
+msgid "Features (one per line)"
+msgstr ""
+
+msgid "Features - Arabic (one per line)"
+msgstr ""
+
+msgid "Finished"
+msgstr ""
+
+msgid "First Invoice Only"
+msgstr ""
+
+msgid "Frappe Cloud API key/secret not set in SaaS Settings"
+msgstr ""
+
+msgid "Frappe Cloud status: {0}"
+msgstr ""
+
+msgid "Free Plan"
+msgstr ""
+
+msgid "Full Name"
+msgstr ""
+
+msgid "Gateway"
+msgstr ""
+
+msgid "Gateway Data"
+msgstr ""
+
+msgid "Gateway Name"
+msgstr ""
+
+msgid "Gateway Reference"
+msgstr ""
+
+msgid "Generate Shared Secret"
+msgstr ""
+
+msgid "Generate a new secret? The control plane must be updated with it."
+msgstr ""
+
+msgid "Generating private key and CSR"
+msgstr ""
+
+msgid "Get Site"
+msgstr ""
+
+msgid "Grace Days Before Suspension"
+msgstr ""
+
+msgid "Grand Total"
+msgstr ""
+
+msgid "HMAC secret shared with the control plane. Generate on a Shared Pool site and paste it into the SaaS Pool Site record."
+msgstr ""
+
+msgid "Hello"
+msgstr ""
+
+msgid "Highlight As Most Popular"
+msgstr ""
+
+msgid "ID Type"
+msgstr ""
+
+msgid "IP Address"
+msgstr ""
+
+msgid "Includes ZATCA Phase 2"
+msgstr ""
+
+msgid "Incorrect code"
+msgstr ""
+
+msgid "Industry"
+msgstr ""
+
+msgid "Initiated"
+msgstr ""
+
+msgid "Insufficient wallet balance"
+msgstr ""
+
+msgid "Invalid coupon code"
+msgstr ""
+
+msgid "Invalid login link"
+msgstr ""
+
+msgid "Invalid signature"
+msgstr ""
+
+msgid "Invitation sent"
+msgstr ""
+
+msgid "Invite User"
+msgstr ""
+
+msgid "Invoice"
+msgstr ""
+
+msgid "Invoice Counter (ICV)"
+msgstr ""
+
+msgid "Invoice Hash"
+msgstr ""
+
+msgid "Invoice Types"
+msgstr ""
+
+msgid "Invoice is required"
+msgstr ""
+
+msgid "Invoice {0} for {1} {2} is due on {3}."
+msgstr ""
+
+msgid "Invoice {0} is due"
+msgstr ""
+
+msgid "Invoices"
+msgstr ""
+
+msgid "Items"
+msgstr ""
+
+msgid "Kind"
+msgstr ""
+
+msgid "Label On Checkout"
+msgstr ""
+
+msgid "Label On Checkout (Arabic)"
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "Last Attempt"
+msgstr ""
+
+msgid "Last Error"
+msgstr ""
+
+msgid "Last Gateway Response"
+msgstr ""
+
+msgid "Last Login"
+msgstr ""
+
+msgid "Leave empty to use this device for all invoices of the company"
+msgstr ""
+
+msgid "Limits"
+msgstr ""
+
+msgid "Limits (dedicated tenant)"
+msgstr ""
+
+msgid "Link To Control Plane"
+msgstr ""
+
+msgid "Local Bench"
+msgstr ""
+
+msgid "Local Bench only"
+msgstr ""
+
+msgid "Log"
+msgstr ""
+
+msgid "Log in to <b>fatoora.zatca.gov.sa</b> → Onboard New Solution Unit/Device → generate an OTP (valid 1 hour) and paste it here."
+msgstr ""
+
+msgid "Login As Administrator"
+msgstr ""
+
+msgid "Login link already used"
+msgstr ""
+
+msgid "Login link expired. Open your ERP again from your account page."
+msgstr ""
+
+msgid "Manage subscription"
+msgstr ""
+
+msgid "Manual"
+msgstr ""
+
+msgid "Manual adjustment by {0}"
+msgstr ""
+
+msgid "MariaDB Root Password"
+msgstr ""
+
+msgid "Mark Transfer Received"
+msgstr ""
+
+msgid "Marketing"
+msgstr ""
+
+msgid "Max Companies"
+msgstr ""
+
+msgid "Max Redemptions (0 = unlimited)"
+msgstr ""
+
+msgid "Max Storage (MB)"
+msgstr ""
+
+msgid "Max Tenants"
+msgstr ""
+
+msgid "Max Users"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+msgid "Method"
+msgstr ""
+
+msgid "Mirrors every paid SaaS Invoice into ERPNext (and through Fatoora to ZATCA)."
+msgstr ""
+
+msgid "Mobile"
+msgstr ""
+
+msgid "Mobile number is required"
+msgstr ""
+
+msgid "Mode of Payment"
+msgstr ""
+
+msgid "Monthly"
+msgstr ""
+
+msgid "Monthly Price"
+msgstr ""
+
+msgid "My Team"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Net Total"
+msgstr ""
+
+msgid "New balance: {0}"
+msgstr ""
+
+msgid "Next Billing Date"
+msgstr ""
+
+msgid "Next step: connect ZATCA from Fatoora Device in your ERP (takes 2 minutes with your Fatoora OTP)."
+msgstr ""
+
+msgid "No ZATCA record for this invoice"
+msgstr ""
+
+msgid "No customer account for this login"
+msgstr ""
+
+msgid "No shared pool site has capacity. Add a SaaS Pool Site."
+msgstr ""
+
+msgid "Not Defined"
+msgstr ""
+
+msgid "Not Onboarded"
+msgstr ""
+
+msgid "Not permitted"
+msgstr ""
+
+msgid "OTP Hash"
+msgstr ""
+
+msgid "Onboarded On"
+msgstr ""
+
+msgid "Onboarding Log"
+msgstr ""
+
+msgid "Only For Plan"
+msgstr ""
+
+msgid "Only your company administrator can manage users"
+msgstr ""
+
+msgid "Open ERP As Admin"
+msgstr ""
+
+msgid "Open Pricing Page"
+msgstr ""
+
+msgid "Open Signup Page"
+msgstr ""
+
+msgid "Open my ERP"
+msgstr ""
+
+msgid "Optional, e.g. neotec.cloud - adds <subdomain>.neotec.cloud as a custom domain (needs wildcard CNAME)."
+msgstr ""
+
+msgid "Other"
+msgstr ""
+
+msgid "Outstanding"
+msgstr ""
+
+msgid "Overdue"
+msgstr ""
+
+msgid "POS Profile (optional)"
+msgstr ""
+
+msgid "Page not available"
+msgstr ""
+
+msgid "Paid"
+msgstr ""
+
+msgid "Paid On"
+msgstr ""
+
+msgid "Paid invoices cannot be deleted. Issue a credit instead."
+msgstr ""
+
+msgid "Password must be at least 8 characters"
+msgstr ""
+
+msgid "Past Due"
+msgstr ""
+
+msgid "Pay now"
+msgstr ""
+
+msgid "Payload"
+msgstr ""
+
+msgid "Payment is overdue. Pay now to avoid interruption."
+msgstr ""
+
+msgid "Payment link is invalid or already used"
+msgstr ""
+
+msgid "Payment method {0} is disabled"
+msgstr ""
+
+msgid "Payment of {0}"
+msgstr ""
+
+msgid "Payment received - {0}"
+msgstr ""
+
+msgid "Pending"
+msgstr ""
+
+msgid "Percentage"
+msgstr ""
+
+msgid "Percentage must be between 0 and 100"
+msgstr ""
+
+msgid "Period End"
+msgstr ""
+
+msgid "Period Start"
+msgstr ""
+
+msgid "Phase"
+msgstr ""
+
+msgid "Phase 1"
+msgstr ""
+
+msgid "Phase 1 (Generation)"
+msgstr ""
+
+msgid "Phase 2 (Integration)"
+msgstr ""
+
+msgid "Plan"
+msgstr ""
+
+msgid "Plan Being Bought"
+msgstr ""
+
+msgid "Plan Name"
+msgstr ""
+
+msgid "Plan Name (Arabic)"
+msgstr ""
+
+msgid "Plan Prices Include VAT"
+msgstr ""
+
+msgid "Plan not available"
+msgstr ""
+
+msgid "Platform Role"
+msgstr ""
+
+msgid "Please log in"
+msgstr ""
+
+msgid "Pool Site"
+msgstr ""
+
+msgid "Portal Base URL"
+msgstr ""
+
+msgid "Postal Code (5 digits)"
+msgstr ""
+
+msgid "Postal code must be exactly 5 digits."
+msgstr ""
+
+msgid "Posted On"
+msgstr ""
+
+msgid "Previous Hash"
+msgstr ""
+
+msgid "Previous Invoice Hash (PIH)"
+msgstr ""
+
+msgid "Price Per Cycle (before VAT)"
+msgstr ""
+
+msgid "Privacy URL"
+msgstr ""
+
+msgid "Private Key (encrypted)"
+msgstr ""
+
+msgid "Processed"
+msgstr ""
+
+msgid "Production"
+msgstr ""
+
+msgid "Production CSID"
+msgstr ""
+
+msgid "Production Secret (encrypted)"
+msgstr ""
+
+msgid "Profile ID (PayTabs)"
+msgstr ""
+
+msgid "Provider"
+msgstr ""
+
+msgid "Provisioned On"
+msgstr ""
+
+msgid "Provisioner"
+msgstr ""
+
+msgid "Provisioning"
+msgstr ""
+
+msgid "Provisioning restarted"
+msgstr ""
+
+msgid "Public URL of this control plane, e.g. https://cloud.neotec.ai"
+msgstr ""
+
+msgid "Publishable Key"
+msgstr ""
+
+msgid "Purpose"
+msgstr ""
+
+msgid "QR (TLV base64)"
+msgstr ""
+
+msgid "Qty"
+msgstr ""
+
+msgid "Queued"
+msgstr ""
+
+msgid "Rate"
+msgstr ""
+
+msgid "Re-onboard (new OTP)"
+msgstr ""
+
+msgid "Re-onboard the device with a new OTP before expiry to keep issuing invoices."
+msgstr ""
+
+msgid "Read Only"
+msgstr ""
+
+msgid "Read-only"
+msgstr ""
+
+msgid "Record Offline Payment"
+msgstr ""
+
+msgid "Redemptions"
+msgstr ""
+
+msgid "Reference"
+msgstr ""
+
+msgid "Reference (bank transfer no. etc.)"
+msgstr ""
+
+msgid "Reference Type"
+msgstr ""
+
+msgid "Region"
+msgstr ""
+
+msgid "Region Endpoint (PayTabs)"
+msgstr ""
+
+msgid "Rejected"
+msgstr ""
+
+msgid "Remarks"
+msgstr ""
+
+msgid "Remote Job"
+msgstr ""
+
+msgid "Replay detected"
+msgstr ""
+
+msgid "Report Simplified Invoices Immediately"
+msgstr ""
+
+msgid "Reported"
+msgstr ""
+
+msgid "Reported with Warnings"
+msgstr ""
+
+msgid "Request expired"
+msgstr ""
+
+msgid "Requesting compliance CSID with OTP"
+msgstr ""
+
+msgid "Requesting production CSID"
+msgstr ""
+
+msgid "Require Mobile Number"
+msgstr ""
+
+msgid "Resend to ZATCA"
+msgstr ""
+
+msgid "Reserved Subdomains"
+msgstr ""
+
+msgid "Restore access"
+msgstr ""
+
+msgid "Roles"
+msgstr ""
+
+msgid "Roles Given To Tenant Admins"
+msgstr ""
+
+msgid "Root Domain"
+msgstr ""
+
+msgid "Row {0}: item {1} has 0% VAT. Select a ZATCA Exemption Reason (VATEX code) on the invoice."
+msgstr ""
+
+msgid "Running"
+msgstr ""
+
+msgid "SaaS -> ERPNext posting failed for {0}"
+msgstr ""
+
+msgid "SaaS Admin"
+msgstr ""
+
+msgid "SaaS Coupon"
+msgstr ""
+
+msgid "SaaS Customer"
+msgstr ""
+
+msgid "SaaS Hub"
+msgstr ""
+
+msgid "SaaS Invoice"
+msgstr ""
+
+msgid "SaaS Invoice Item"
+msgstr ""
+
+msgid "SaaS Payment"
+msgstr ""
+
+msgid "SaaS Payment Gateway"
+msgstr ""
+
+msgid "SaaS Plan"
+msgstr ""
+
+msgid "SaaS Pool Site"
+msgstr ""
+
+msgid "SaaS Provision Step"
+msgstr ""
+
+msgid "SaaS Settings"
+msgstr ""
+
+msgid "SaaS Signup Request"
+msgstr ""
+
+msgid "SaaS Subscription"
+msgstr ""
+
+msgid "SaaS Tenant"
+msgstr ""
+
+msgid "SaaS Tenant Company"
+msgstr ""
+
+msgid "SaaS Wallet Transaction"
+msgstr ""
+
+msgid "Sales Invoices"
+msgstr ""
+
+msgid "Sales Taxes Template"
+msgstr ""
+
+msgid "Sandbox"
+msgstr ""
+
+msgid "Sandbox uses the fixed OTP 123345."
+msgstr ""
+
+msgid "Scheme"
+msgstr ""
+
+msgid "Secret / Server Key / Access Token"
+msgstr ""
+
+msgid "Security"
+msgstr ""
+
+msgid "Self-hosted Bench"
+msgstr ""
+
+msgid "Seller (as registered with ZATCA)"
+msgstr ""
+
+msgid "Seller Address"
+msgstr ""
+
+msgid "Seller CR Number"
+msgstr ""
+
+msgid "Seller Legal Name"
+msgstr ""
+
+msgid "Seller VAT Number"
+msgstr ""
+
+msgid "Send to ZATCA again"
+msgstr ""
+
+msgid "Set a monthly or yearly price, or tick Free Plan"
+msgstr ""
+
+msgid "Setting up company, chart of accounts and ZATCA defaults..."
+msgstr ""
+
+msgid "Settings Tenants May Not Change"
+msgstr ""
+
+msgid "Setup"
+msgstr ""
+
+msgid "Shared Database"
+msgstr ""
+
+msgid "Shared Pool"
+msgstr ""
+
+msgid "Shared Pool Isolation"
+msgstr ""
+
+msgid "Shared Secret"
+msgstr ""
+
+msgid "Short Description"
+msgstr ""
+
+msgid "Short Description (Arabic)"
+msgstr ""
+
+msgid "Show On Pricing Page"
+msgstr ""
+
+msgid "Shown to customers as <subdomain>.<root domain>"
+msgstr ""
+
+msgid "Signed XML"
+msgstr ""
+
+msgid "Signups are closed"
+msgstr ""
+
+msgid "Simplified"
+msgstr ""
+
+msgid "Simulation"
+msgstr ""
+
+msgid "Site Administrator Password"
+msgstr ""
+
+msgid "Site Name"
+msgstr ""
+
+msgid "Site Plan"
+msgstr ""
+
+msgid "Site Suffix"
+msgstr ""
+
+msgid "Site URL"
+msgstr ""
+
+msgid "Site not linked"
+msgstr ""
+
+msgid "Site {0} requested"
+msgstr ""
+
+msgid "Skipped"
+msgstr ""
+
+msgid "Sort Order"
+msgstr ""
+
+msgid "Standalone"
+msgstr ""
+
+msgid "Standalone: only the ZATCA (Fatoora) features are active."
+msgstr ""
+
+msgid "Standard"
+msgstr ""
+
+msgid "Start / Retry Provisioning"
+msgstr ""
+
+msgid "Started"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Step"
+msgstr ""
+
+msgid "Steps"
+msgstr ""
+
+msgid "Storage (MB)"
+msgstr ""
+
+msgid "Street"
+msgstr ""
+
+msgid "Subdomain"
+msgstr ""
+
+msgid "Subdomain already taken"
+msgstr ""
+
+msgid "Subdomain must be 4-32 characters: lowercase letters, digits and hyphens, starting with a letter."
+msgstr ""
+
+msgid "Subscription"
+msgstr ""
+
+msgid "Subscription Item"
+msgstr ""
+
+msgid "Subscription suspended"
+msgstr ""
+
+msgid "Support Email"
+msgstr ""
+
+msgid "Suspended"
+msgstr ""
+
+msgid "Synced On"
+msgstr ""
+
+msgid "Tax Details"
+msgstr ""
+
+msgid "Team"
+msgstr ""
+
+msgid "Tenancy"
+msgstr ""
+
+msgid "Tenancy Mode"
+msgstr ""
+
+msgid "Tenant"
+msgstr ""
+
+msgid "Tenant Admin"
+msgstr ""
+
+msgid "Tenant ID"
+msgstr ""
+
+msgid "Tenants"
+msgstr ""
+
+msgid "Terms URL"
+msgstr ""
+
+msgid "Test Mode"
+msgstr ""
+
+msgid "The code expires in {0} minutes. If you did not request it, ignore this email."
+msgstr ""
+
+msgid "This Site As Tenant"
+msgstr ""
+
+msgid "This device has signed invoices and cannot be deleted."
+msgstr ""
+
+msgid "This email already has an account"
+msgstr ""
+
+msgid "This email is already registered. Please log in."
+msgstr ""
+
+msgid "This invoice was already {0} by ZATCA and cannot be cancelled. Issue a Credit Note (Return) instead."
+msgstr ""
+
+msgid "This plan is not available for your hosting type"
+msgstr ""
+
+msgid "This site hosts many customer companies in one database. Paste the shared secret into the SaaS Pool Site record on the control plane."
+msgstr ""
+
+msgid "This site is already linked to tenant {0}"
+msgstr ""
+
+msgid "This site is not a shared pool"
+msgstr ""
+
+msgid "This site is not linked to a control plane"
+msgstr ""
+
+msgid "This site is one customer's ERP, managed by {0}."
+msgstr ""
+
+msgid "This site sells plans, takes payments and provisions customer ERPs. Customers sign up at <a href='/saas'>/saas</a>."
+msgstr ""
+
+msgid "This subdomain is reserved"
+msgstr ""
+
+msgid "Tip: keep a wallet balance and renewals are paid automatically."
+msgstr ""
+
+msgid "Too many attempts. Request a new code."
+msgstr ""
+
+msgid "Top-up amount must be between 10 and 100,000"
+msgstr ""
+
+msgid "Total With VAT"
+msgstr ""
+
+msgid "Totals"
+msgstr ""
+
+msgid "Treat As Standard (B2B) When"
+msgstr ""
+
+msgid "Trial"
+msgstr ""
+
+msgid "Trial Days"
+msgstr ""
+
+msgid "Trial Ends"
+msgstr ""
+
+msgid "Trial: {0} days left on the {1} plan."
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Unknown tenant {0}"
+msgstr ""
+
+msgid "Unpaid"
+msgstr ""
+
+msgid "Upgrade"
+msgstr ""
+
+msgid "Upgrade to {0} for remaining {1} days"
+msgstr ""
+
+msgid "Usage"
+msgstr ""
+
+msgid "Use MADA on a separate gateway record with the mada entity ID"
+msgstr ""
+
+msgid "Use the wallet API (or 'Adjust Wallet' on the customer) to post wallet transactions."
+msgstr ""
+
+msgid "User"
+msgstr ""
+
+msgid "User limit reached"
+msgstr ""
+
+msgid "User not found or disabled"
+msgstr ""
+
+msgid "Users"
+msgstr ""
+
+msgid "VAT"
+msgstr ""
+
+msgid "VAT %"
+msgstr ""
+
+msgid "VAT Exemption Reason (for 0% lines)"
+msgstr ""
+
+msgid "VAT Number"
+msgstr ""
+
+msgid "VAT Number (15 digits)"
+msgstr ""
+
+msgid "VAT Rate %"
+msgstr ""
+
+msgid "VAT number must be 15 digits, starting and ending with 3"
+msgstr ""
+
+msgid "VAT number must be 15 digits, starting and ending with 3."
+msgstr ""
+
+msgid "VAT number or other ID (Customer > ZATCA ID)"
+msgstr ""
+
+msgid "VAT number, environment and invoice types are locked after onboarding. Create a new device instead."
+msgstr ""
+
+msgid "Valid From"
+msgstr ""
+
+msgid "Valid Till"
+msgstr ""
+
+msgid "Valid Until"
+msgstr ""
+
+msgid "Value for the X-Press-Team header"
+msgstr ""
+
+msgid "Verified"
+msgstr ""
+
+msgid "View"
+msgstr ""
+
+msgid "View invoices"
+msgstr ""
+
+msgid "Wallet"
+msgstr ""
+
+msgid "Wallet Adjustment"
+msgstr ""
+
+msgid "Wallet Balance"
+msgstr ""
+
+msgid "Wallet Ledger"
+msgstr ""
+
+msgid "Wallet Top-up"
+msgstr ""
+
+msgid "Wallet amount must be positive"
+msgstr ""
+
+msgid "Wallet top-up"
+msgstr ""
+
+msgid "Wallet transactions are immutable"
+msgstr ""
+
+msgid "Wallet transactions cannot be deleted"
+msgstr ""
+
+msgid "We received your payment for invoice {0}: {1} {2} (incl. VAT {3})."
+msgstr ""
+
+msgid "Yearly"
+msgstr ""
+
+msgid "Yearly Price"
+msgstr ""
+
+msgid "You already have companies being set up. Please wait for them to finish."
+msgstr ""
+
+msgid "You cannot disable yourself"
+msgstr ""
+
+msgid "Your ERP for {0} is ready."
+msgstr ""
+
+msgid "Your ERP has been suspended"
+msgstr ""
+
+msgid "Your ERP has been suspended because an invoice is overdue. Your data is safe - pay the open invoice and access is restored immediately."
+msgstr ""
+
+msgid "Your ERP is not ready yet"
+msgstr ""
+
+msgid "Your ERP is ready"
+msgstr ""
+
+msgid "Your free trial ends on {0}. Add a payment or top up your wallet to keep working without interruption."
+msgstr ""
+
+msgid "Your subscription ended - data is read-only."
+msgstr ""
+
+msgid "Your subscription is suspended."
+msgstr ""
+
+msgid "Your subscription is suspended. Renew it to continue: {0}"
+msgstr ""
+
+msgid "Your subscription is {0}. Data is read-only until it is renewed."
+msgstr ""
+
+msgid "Your subscription renews in {0} days."
+msgstr ""
+
+msgid "Your trial ends on {0}"
+msgstr ""
+
+msgid "Your trial has ended."
+msgstr ""
+
+msgid "Your verification code is"
+msgstr ""
+
+msgid "Your {0} plan allows {1} companies. Upgrade your plan to add more."
+msgstr ""
+
+msgid "Your {0} plan allows {1} users. Upgrade your plan to add more."
+msgstr ""
+
+msgid "ZATCA"
+msgstr ""
+
+msgid "ZATCA (Fatoora)"
+msgstr ""
+
+msgid "ZATCA - buyer details missing"
+msgstr ""
+
+msgid "ZATCA Buyer ID Number"
+msgstr ""
+
+msgid "ZATCA Buyer ID Type"
+msgstr ""
+
+msgid "ZATCA E-Invoicing"
+msgstr ""
+
+msgid "ZATCA Environment"
+msgstr ""
+
+msgid "ZATCA Invoice Type"
+msgstr ""
+
+msgid "ZATCA Log"
+msgstr ""
+
+msgid "ZATCA Payment Means"
+msgstr ""
+
+msgid "ZATCA QR"
+msgstr ""
+
+msgid "ZATCA QR (Phase 1 TLV)"
+msgstr ""
+
+msgid "ZATCA Record"
+msgstr ""
+
+msgid "ZATCA Response"
+msgstr ""
+
+msgid "ZATCA Status"
+msgstr ""
+
+msgid "ZATCA UUID"
+msgstr ""
+
+msgid "ZATCA certificate for {0} expires on {1}"
+msgstr ""
+
+msgid "ZATCA clearance failed: {0}"
+msgstr ""
+
+msgid "ZATCA device {0} is not onboarded yet (status: {1}). Open it and click 'Connect to ZATCA'."
+msgstr ""
+
+msgid "ZATCA onboarding failed"
+msgstr ""
+
+msgid "ZATCA send failed"
+msgstr ""
+
+msgid "ZATCA: {0}"
+msgstr ""
+
+msgid "a control plane"
+msgstr ""
+
+msgid "building number"
+msgstr ""
+
+msgid "city"
+msgstr ""
+
+msgid "customer name"
+msgstr ""
+
+msgid "district"
+msgstr ""
+
+msgid "nginx not regenerated ({0}). With a wildcard server block this is not required."
+msgstr ""
+
+msgid "postal code"
+msgstr ""
+
+msgid "street (Address Line 1)"
+msgstr ""
+
+msgid "tenant_id missing"
+msgstr ""
+
+msgid "{0} opened the tenant ERP via support login"
+msgstr ""
+
+msgid "{0} plan - {1} ({2} to {3})"
+msgstr ""
+

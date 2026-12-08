@@ -1,0 +1,238 @@
+{
+ "doctype": "Workspace",
+ "name": "SaaS Hub",
+ "label": "SaaS Hub",
+ "title": "SaaS Hub",
+ "module": "SaaS Hub",
+ "public": 1,
+ "is_hidden": 0,
+ "icon": "organization",
+ "sequence_id": 90.0,
+ "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Neotec SaaS Hub</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"SaaS Tenant\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"SaaS Invoice\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"SaaS Customer\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fatoora Device\", \"col\": 3}}, {\"id\": \"c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Customers & Tenants\", \"col\": 4}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Billing\", \"col\": 4}}, {\"id\": \"c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"c3\", \"type\": \"card\", \"data\": {\"card_name\": \"ZATCA (Fatoora)\", \"col\": 4}}]",
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Customers & Tenants",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 4,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "SaaS Customer",
+   "link_type": "DocType",
+   "link_to": "SaaS Customer",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "SaaS Tenant",
+   "link_type": "DocType",
+   "link_to": "SaaS Tenant",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "SaaS Subscription",
+   "link_type": "DocType",
+   "link_to": "SaaS Subscription",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "SaaS Pool Site",
+   "link_type": "DocType",
+   "link_to": "SaaS Pool Site",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Billing",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 4,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "SaaS Invoice",
+   "link_type": "DocType",
+   "link_to": "SaaS Invoice",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "SaaS Payment",
+   "link_type": "DocType",
+   "link_to": "SaaS Payment",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "SaaS Wallet Transaction",
+   "link_type": "DocType",
+   "link_to": "SaaS Wallet Transaction",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "SaaS Coupon",
+   "link_type": "DocType",
+   "link_to": "SaaS Coupon",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Setup",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 3,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "SaaS Settings",
+   "link_type": "DocType",
+   "link_to": "SaaS Settings",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "SaaS Plan",
+   "link_type": "DocType",
+   "link_to": "SaaS Plan",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "SaaS Payment Gateway",
+   "link_type": "DocType",
+   "link_to": "SaaS Payment Gateway",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "ZATCA (Fatoora)",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 2,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Fatoora Device",
+   "link_type": "DocType",
+   "link_to": "Fatoora Device",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Fatoora Invoice",
+   "link_type": "DocType",
+   "link_to": "Fatoora Invoice",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  }
+ ],
+ "shortcuts": [
+  {
+   "type": "DocType",
+   "label": "SaaS Tenant",
+   "link_to": "SaaS Tenant",
+   "color": "Grey",
+   "format": "",
+   "stats_filter": "[]"
+  },
+  {
+   "type": "DocType",
+   "label": "SaaS Invoice",
+   "link_to": "SaaS Invoice",
+   "color": "Grey",
+   "format": "",
+   "stats_filter": "[]"
+  },
+  {
+   "type": "DocType",
+   "label": "SaaS Customer",
+   "link_to": "SaaS Customer",
+   "color": "Grey",
+   "format": "",
+   "stats_filter": "[]"
+  },
+  {
+   "type": "DocType",
+   "label": "Fatoora Device",
+   "link_to": "Fatoora Device",
+   "color": "Grey",
+   "format": "",
+   "stats_filter": "[]"
+  }
+ ],
+ "charts": [],
+ "number_cards": [],
+ "quick_lists": [],
+ "custom_blocks": [],
+ "roles": [],
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-09 00:00:00.000000",
+ "modified": "2026-12-09 00:00:00.000000",
+ "docstatus": 0,
+ "idx": 0,
+ "hide_custom": 0,
+ "for_user": "",
+ "parent_page": "",
+ "restrict_to_domain": ""
+}

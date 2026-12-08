@@ -1,0 +1,7 @@
+{% extends "templates/emails/nsaas_base.html" %}
+{% block en %}<p>Hello {{ customer.full_name }},</p><p>Your ERP for <b>{{ tenant.company_name }}</b> is ready.</p>
+<p style="text-align:center"><a href="{{ account_url }}" style="display:inline-block;background:#0f766e;color:#fff;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:600">Open my ERP</a></p>
+<p>Next step: connect ZATCA from <b>Fatoora Device</b> in your ERP (takes 2 minutes with your Fatoora OTP).</p>{% endblock %}
+{% block ar %}<p>مرحباً {{ customer.full_name }}،</p><p>نظام <b>{{ tenant.company_name }}</b> جاهز.</p>
+<p style="text-align:center"><a href="{{ account_url }}" style="display:inline-block;background:#0f766e;color:#fff;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:600">افتح نظامي</a></p>
+<p>الخطوة التالية: اربط هيئة الزكاة من شاشة <b>جهاز فاتورة</b> في نظامك (دقيقتان باستخدام رمز OTP من بوابة فاتورة).</p>{% endblock %}

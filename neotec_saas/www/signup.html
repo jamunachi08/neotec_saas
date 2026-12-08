@@ -1,0 +1,252 @@
+{% extends "templates/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block head_include %}{% include "templates/includes/nsaas_head.html" %}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="ns-body" style="min-height:100vh">
+{% include "templates/includes/nsaas_shell.html" %}
+<div class="ns-wrap">
+<div class="ns-card ns-narrow" id="wiz">
+	<div class="ns-progress"><span data-p="1"></span><span data-p="2"></span><span data-p="3"></span><span data-p="4"></span></div>
+	<div class="ns-err" id="err"></div>
+
+	{% if not allow_signup %}
+	<div class="ns-info" data-en="Signups are currently closed." data-ar="التسجيل مغلق حالياً.">Signups are currently closed.</div>
+	{% else %}
+
+	<!-- STEP 1: account -->
+	<section data-step="1" hidden>
+		<h2 data-i18n="s1">Create account</h2>
+		<form id="f1">
+			<div class="ns-field"><label data-i18n="full_name">Full name</label><input class="ns-input" name="full_name" required autocomplete="name"></div>
+			<div class="ns-field"><label data-i18n="email">Email</label><input class="ns-input" name="email" type="email" required autocomplete="email" dir="ltr"></div>
+			<div class="ns-field"><label data-i18n="mobile">Mobile</label><input class="ns-input" name="mobile" type="tel" placeholder="05xxxxxxxx" dir="ltr" {{ 'required' if require_mobile else '' }}></div>
+			<div class="ns-field"><label data-i18n="password">Password</label><input class="ns-input" name="password" type="password" minlength="8" required autocomplete="new-password">
+				<div class="hint" data-i18n="pw_hint"></div></div>
+			<label class="ns-check ns-field"><input type="checkbox" required> <span><span data-i18n="agree">I agree</span> — <a href="{{ terms_url }}" target="_blank">Terms</a> · <a href="{{ privacy_url }}" target="_blank">Privacy</a></span></label>
+			<button class="ns-btn ns-btn-primary ns-block ns-btn-lg" data-i18n="continue">Continue</button>
+			<p class="ns-center ns-muted ns-mt"><span data-i18n="have_account">Already have an account?</span> <a href="/login?redirect-to=/signup" data-i18n="login">Log in</a></p>
+		</form>
+	</section>
+
+	<!-- STEP 2: OTP -->
+	<section data-step="2" hidden>
+		<h2 data-i18n="otp_title">Check your email</h2>
+		<p class="ns-muted"><span data-i18n="otp_sent">We sent a code to</span> <b id="otp-email" dir="ltr"></b></p>
+		<div class="ns-otp" id="otp">{% for i in range(6) %}<input inputmode="numeric" maxlength="1" autocomplete="one-time-code">{% endfor %}</div>
+		<button class="ns-btn ns-btn-primary ns-block ns-btn-lg" id="btn-verify" data-i18n="verify">Verify</button>
+		<p class="ns-center ns-mt"><a href="#" id="resend" data-i18n="resend">Resend code</a></p>
+	</section>
+
+	<!-- STEP 3: company -->
+	<section data-step="3" hidden>
+		<h2 data-i18n="s3">Your company</h2>
+		<form id="f3">
+			<div class="ns-field"><label data-i18n="company_name">Company name</label><input class="ns-input" name="company_name" required></div>
+			<div class="ns-field"><label data-i18n="subdomain">Your ERP address</label>
+				<div class="ns-suffix"><input class="ns-input" name="subdomain" required pattern="[a-z][a-z0-9-]{2,30}[a-z0-9]" dir="ltr"><span>{{ ('.' + root_domain) if root_domain else '' }}</span></div>
+				<div class="hint" id="sub-msg"></div></div>
+			<div class="ns-row">
+				<div class="ns-field"><label data-i18n="vat">VAT</label><input class="ns-input" name="vat_number" inputmode="numeric" maxlength="15" dir="ltr"><div class="hint" data-i18n="vat_hint"></div></div>
+				<div class="ns-field"><label data-i18n="cr">CR</label><input class="ns-input" name="cr_number" dir="ltr"></div>
+			</div>
+			<div class="ns-field"><label data-i18n="city">City</label><input class="ns-input" name="city" value="Riyadh"></div>
+
+			<div class="ns-field"><label data-i18n="plan">Plan</label>
+				<div class="ns-pick" id="plans">
+				{% for p in plans %}
+					<label><input type="radio" name="plan" value="{{ p.name }}" data-modes="{{ p.tenancy_modes }}" data-m="{{ p.monthly_price or 0 }}" data-y="{{ p.yearly_price or 0 }}" data-free="{{ p.is_free }}" data-trial="{{ p.trial_days or 0 }}"
+						{{ 'checked' if (pre_plan == p.name or (not pre_plan and p.highlight)) else '' }}>
+						<div><div class="t" data-en="{{ p.plan_name }}" data-ar="{{ p.plan_name_ar or p.plan_name }}">{{ p.plan_name }}</div><div class="s price"></div></div></label>
+				{% endfor %}
+				</div></div>
+			<div class="ns-row">
+				<div class="ns-field"><label data-i18n="cycle">Billing</label>
+					<select class="ns-select" name="billing_cycle">
+						<option value="Monthly" data-i18n="monthly" {{ 'selected' if pre_cycle == 'Monthly' else '' }}>Monthly</option>
+						<option value="Yearly" data-i18n="yearly" {{ 'selected' if pre_cycle == 'Yearly' else '' }}>Yearly</option>
+					</select></div>
+				<div class="ns-field"><label data-i18n="coupon">Coupon</label><input class="ns-input" name="coupon" dir="ltr" style="text-transform:uppercase"></div>
+			</div>
+			<div class="ns-field" id="hosting-wrap"><label data-i18n="hosting">Hosting</label>
+				<div class="ns-pick">
+					<label><input type="radio" name="tenancy_mode" value="Dedicated Database" {{ 'checked' if default_tenancy == 'Dedicated Database' else '' }}><div><div class="t" data-i18n="dedicated"></div><div class="s" data-i18n="dedicated_s"></div></div></label>
+					<label><input type="radio" name="tenancy_mode" value="Shared Database" {{ 'checked' if default_tenancy == 'Shared Database' else '' }}><div><div class="t" data-i18n="shared"></div><div class="s" data-i18n="shared_s"></div></div></label>
+				</div></div>
+			<div class="ns-info" id="trial-note" data-i18n="trial_note"></div>
+			<button class="ns-btn ns-btn-primary ns-block ns-btn-lg" data-i18n="create">Create my ERP</button>
+		</form>
+	</section>
+
+	<!-- STEP 4: provisioning / payment -->
+	<section data-step="4" hidden>
+		<div id="s4-provision" hidden>
+			<h2 data-i18n="setting_up">Setting up your ERP</h2>
+			<p class="ns-muted" data-i18n="setting_up_s"></p>
+			<ul class="ns-plist" id="steps"></ul>
+			<div class="ns-actions ns-center" style="justify-content:center">
+				<button class="ns-btn ns-btn-primary ns-btn-lg" id="btn-open" hidden data-i18n="open_erp">Open my ERP</button>
+				<a class="ns-btn ns-btn-ghost" href="/cloud" data-i18n="go_account">Go to my account</a>
+			</div>
+		</div>
+		<div id="s4-pay" hidden>
+			<h2 data-i18n="pay_title">Complete payment</h2>
+			<p><span data-i18n="total">Total</span>: <b id="pay-amount"></b> <span class="ns-muted" data-i18n="incl_vat"></span></p>
+			<div class="ns-field"><label data-i18n="pay_with">Pay with</label><div class="ns-pick" id="gateways"></div></div>
+			<button class="ns-btn ns-btn-primary ns-block ns-btn-lg" id="btn-pay" data-i18n="pay_now">Pay now</button>
+		</div>
+	</section>
+	{% endif %}
+</div>
+</div>
+</div>
+<script>
+(function () {
+	const HAS_CUSTOMER = {{ 'true' if has_customer else 'false' }};
+	const LOGGED_IN = {{ 'true' if logged_in else 'false' }};
+	const err = () => document.getElementById("err");
+	let state = {};
+	try { state = JSON.parse(sessionStorage.getItem("ns_signup") || "{}"); } catch (e) {}
+	const save = () => sessionStorage.setItem("ns_signup", JSON.stringify(state));
+
+	function go(n) {
+		document.querySelectorAll("#wiz section").forEach((s) => (s.hidden = s.dataset.step != n));
+		document.querySelectorAll(".ns-progress span").forEach((s) => s.classList.toggle("on", +s.dataset.p <= n));
+		NS.hideErr(err()); state.step = n; save();
+	}
+
+	// ---- step 1
+	const f1 = document.getElementById("f1");
+	f1 && f1.addEventListener("submit", async (e) => {
+		e.preventDefault(); const btn = f1.querySelector("button"); NS.busy(btn, true);
+		const d = Object.fromEntries(new FormData(f1));
+		try {
+			const r = await NS.api("neotec_saas.saas_hub.api.signup.start", { ...d, language: NS.lang });
+			state.request = r.request; state.email = d.email; go(2); setupOtp();
+		} catch (x) { NS.showErr(err(), x); } finally { NS.busy(btn, false); }
+	});
+
+	// ---- step 2
+	function setupOtp() {
+		document.getElementById("otp-email").textContent = state.email || "";
+		const ins = [...document.querySelectorAll("#otp input")];
+		ins.forEach((inp, i) => {
+			inp.value = "";
+			inp.oninput = () => { inp.value = inp.value.replace(/\D/g, ""); if (inp.value && ins[i + 1]) ins[i + 1].focus(); if (ins.every((x) => x.value)) verify(); };
+			inp.onkeydown = (ev) => { if (ev.key === "Backspace" && !inp.value && ins[i - 1]) ins[i - 1].focus(); };
+			inp.onpaste = (ev) => { const t = (ev.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 6); if (t.length === 6) { ev.preventDefault(); t.split("").forEach((c, j) => (ins[j].value = c)); verify(); } };
+		});
+		ins[0].focus();
+	}
+	async function verify() {
+		const otp = [...document.querySelectorAll("#otp input")].map((x) => x.value).join("");
+		if (otp.length !== 6) return;
+		const btn = document.getElementById("btn-verify"); NS.busy(btn, true);
+		try {
+			await NS.api("neotec_saas.saas_hub.api.signup.verify", { request: state.request, otp });
+			state.step = 3; save(); location.reload(); // new session -> new CSRF token
+		} catch (x) { NS.showErr(err(), x); NS.busy(btn, false); }
+	}
+	const bv = document.getElementById("btn-verify"); bv && bv.addEventListener("click", verify);
+	const rs = document.getElementById("resend");
+	rs && rs.addEventListener("click", async (e) => {
+		e.preventDefault();
+		try { await NS.api("neotec_saas.saas_hub.api.signup.resend", { request: state.request }); NS.toast(NS.t("resent")); }
+		catch (x) { NS.showErr(err(), x); }
+	});
+
+	// ---- step 3
+	const f3 = document.getElementById("f3");
+	function syncPlan() {
+		if (!f3) return;
+		const sel = f3.querySelector("input[name=plan]:checked");
+		const cyc = f3.billing_cycle.value;
+		f3.querySelectorAll("input[name=plan]").forEach((r) => {
+			const p = r.closest("label").querySelector(".price");
+			p.textContent = r.dataset.free === "1" ? NS.t("free") : NS.money(cyc === "Yearly" ? r.dataset.y : r.dataset.m) + " " + NS.t(cyc === "Yearly" ? "per_year" : "per_month");
+		});
+		const modes = sel ? sel.dataset.modes : "Both";
+		const wrap = document.getElementById("hosting-wrap");
+		wrap.hidden = modes !== "Both";
+		if (modes !== "Both") { const r = f3.querySelector(`input[name=tenancy_mode][value="${modes}"]`); if (r) r.checked = true; }
+		document.getElementById("trial-note").hidden = !(sel && (+sel.dataset.trial > 0 || sel.dataset.free === "1"));
+	}
+	if (f3) {
+		f3.addEventListener("change", syncPlan);
+		document.addEventListener("ns:lang", syncPlan);
+		let t;
+		const sub = f3.subdomain, msg = document.getElementById("sub-msg");
+		f3.company_name.addEventListener("input", () => {
+			if (sub.dataset.touched) return;
+			sub.value = f3.company_name.value.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30);
+			sub.dispatchEvent(new Event("input"));
+		});
+		sub.addEventListener("keydown", () => (sub.dataset.touched = 1));
+		sub.addEventListener("input", () => {
+			sub.value = sub.value.toLowerCase().replace(/[^a-z0-9-]/g, "");
+			clearTimeout(t); msg.className = "hint"; msg.textContent = NS.t("checking");
+			t = setTimeout(async () => {
+				if (sub.value.length < 4) { msg.textContent = ""; return; }
+				const r = await NS.api("neotec_saas.saas_hub.api.signup.check_subdomain", { subdomain: sub.value }, "GET").catch(() => null);
+				if (!r) return;
+				msg.className = "hint " + (r.available ? "ns-ok" : "ns-bad");
+				msg.textContent = r.available ? "✓ " + NS.t("available") : "✗ " + (r.reason || "");
+			}, 350);
+		});
+		f3.addEventListener("submit", async (e) => {
+			e.preventDefault(); const btn = f3.querySelector("button[type=submit],button:last-of-type"); NS.busy(btn, true);
+			const d = Object.fromEntries(new FormData(f3));
+			try {
+				const r = await NS.api("neotec_saas.saas_hub.api.signup.create_company", d);
+				state.tenant = r.tenant; state.invoice = r.invoice; state.amount = r.amount; save();
+				go(4); r.needs_payment ? showPay() : poll();
+			} catch (x) { NS.showErr(err(), x); } finally { NS.busy(btn, false); }
+		});
+	}
+
+	// ---- step 4
+	async function poll() {
+		document.getElementById("s4-provision").hidden = false; document.getElementById("s4-pay").hidden = true;
+		let r;
+		try { r = await NS.api("neotec_saas.saas_hub.api.account.provision_status", { tenant: state.tenant }, "GET"); }
+		catch (x) { NS.showErr(err(), x); return; }
+		document.getElementById("steps").innerHTML = (r.steps || []).map((s) =>
+			`<li><span class="ns-dot ${s.status}"></span><div><div>${NS.esc(s.step)}</div>${s.message ? `<div class="m">${NS.esc(s.message)}</div>` : ""}</div></li>`).join("");
+		if (r.status === "Active") {
+			const b = document.getElementById("btn-open"); b.hidden = false;
+			b.onclick = async () => { const o = await NS.api("neotec_saas.saas_hub.api.account.open_erp", { tenant: state.tenant }); sessionStorage.removeItem("ns_signup"); location.href = o.url; };
+			return;
+		}
+		if (r.status === "Failed") { NS.showErr(err(), NS.t("failed_setup")); return; }
+		setTimeout(poll, 5000);
+	}
+	async function showPay() {
+		document.getElementById("s4-provision").hidden = true; document.getElementById("s4-pay").hidden = false;
+		document.getElementById("pay-amount").textContent = NS.money(state.amount);
+		const d = await NS.api("neotec_saas.saas_hub.api.account.dashboard", {}, "GET");
+		const box = document.getElementById("gateways");
+		const opts = d.gateways.map((g, i) => `<label><input type="radio" name="gw" value="${NS.esc(g.name)}" ${i === 0 ? "checked" : ""}><div><div class="t">${NS.esc(NS.lang === "ar" ? g.display_name_ar || g.display_name : g.display_name || g.name)}</div></div></label>`);
+		if (+d.customer.wallet_balance >= +state.amount) opts.unshift(`<label><input type="radio" name="gw" value="__wallet" checked><div><div class="t">${NS.t("wallet")}</div><div class="s">${NS.money(d.customer.wallet_balance)}</div></div></label>`);
+		box.innerHTML = opts.join("");
+		document.getElementById("btn-pay").onclick = async (ev) => {
+			const gw = (box.querySelector("input:checked") || {}).value; if (!gw) return;
+			NS.busy(ev.target, true);
+			try {
+				const r = await NS.api("neotec_saas.saas_hub.api.account.pay_invoice", gw === "__wallet" ? { invoice: state.invoice, use_wallet: 1 } : { invoice: state.invoice, gateway: gw });
+				if (r.redirect) location.href = r.redirect; else poll();
+			} catch (x) { NS.showErr(err(), x); NS.busy(ev.target, false); }
+		};
+	}
+
+	document.addEventListener("DOMContentLoaded", () => {
+		if (!document.getElementById("f1")) return;
+		if (LOGGED_IN && HAS_CUSTOMER) {
+			if (state.step === 4 && state.tenant) { go(4); state.invoice ? showPay() : poll(); }
+			else { go(3); syncPlan(); }
+		} else if (state.step === 2 && state.request) { go(2); setupOtp(); }
+		else go(1);
+	});
+})();
+</script>
+{% endblock %}

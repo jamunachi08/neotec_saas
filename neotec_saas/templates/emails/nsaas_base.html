@@ -1,0 +1,14 @@
+{%- set lang = (language or (customer and customer.language) or "en") -%}
+{%- set rtl = lang == "ar" -%}
+<div dir="{{ 'rtl' if rtl else 'ltr' }}" lang="{{ lang }}" style="font-family:Tahoma,Arial,sans-serif;max-width:560px;margin:auto;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;text-align:{{ 'right' if rtl else 'left' }}">
+<div style="background:#0f766e;color:#fff;padding:16px 22px;font-size:18px;font-weight:700">{{ (brand_ar if rtl and brand_ar else brand) or "Neotec Cloud" }}</div>
+<div style="padding:22px;color:#1f2937;font-size:14px;line-height:1.7">
+{% if rtl %}<div dir="rtl" style="text-align:right">{% block ar %}{% endblock %}</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:18px 0">
+<div dir="ltr" style="text-align:left;color:#6b7280;font-size:13px">{{ self.en() }}</div>
+{% else %}<div dir="ltr" style="text-align:left">{% block en %}{% endblock %}</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:18px 0">
+<div dir="rtl" style="text-align:right;color:#6b7280;font-size:13px">{{ self.ar() }}</div>{% endif %}
+</div>
+<div style="background:#f3f4f6;color:#6b7280;padding:10px 22px;font-size:12px">{{ brand or "Neotec Cloud" }} · ERPNext · ZATCA</div>
+</div>

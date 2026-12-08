@@ -1,0 +1,36 @@
+{%- set lang = "ar" if cust.language == "ar" else "en" -%}
+{%- set rtl = lang == "ar" -%}
+{%- macro L(en, ar) -%}{{ (ar ~ " / " ~ en) if rtl else (en ~ " / " ~ ar) }}{%- endmacro -%}
+<!DOCTYPE html>
+<html dir="{{ 'rtl' if rtl else 'ltr' }}" lang="{{ lang }}"><head><meta charset="utf-8"><title>{{ inv.name }}</title>
+<style>
+body{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;color:#0f172a;margin:32px;font-size:13px}
+h1{font-size:20px;margin:0;color:#0f766e}.muted{color:#64748b}
+table{width:100%;border-collapse:collapse;margin-top:16px}th{background:#0f766e;color:#fff;padding:8px;text-align:start}
+td{padding:8px;border-bottom:1px solid #e2e8f0;text-align:start}.num{text-align:end;direction:ltr;unicode-bidi:embed}
+.top{display:flex;justify-content:space-between;gap:20px}.ltr{direction:ltr;unicode-bidi:embed}
+.tot{width:50%;margin-inline-start:auto}.tot td{border:none;padding:4px 8px}.g td{font-weight:700;font-size:15px;border-top:2px solid #0f766e}
+@media print{.np{display:none}}
+</style></head><body>
+<div class="top">
+ <div><h1>{{ s.seller_name or (s.brand_name_ar if rtl and s.brand_name_ar else s.brand_name) }}</h1>
+  <div class="muted">{{ s.seller_address or "" }}</div>
+  {% if s.seller_vat_number %}<div>{{ L("VAT No.", "الرقم الضريبي") }}: <b class="ltr">{{ s.seller_vat_number }}</b></div>{% endif %}
+  {% if s.seller_cr_number %}<div>{{ L("CR", "السجل التجاري") }}: <span class="ltr">{{ s.seller_cr_number }}</span></div>{% endif %}</div>
+ <div style="text-align:center"><div style="font-size:16px;font-weight:700">{{ L("Tax Invoice", "فاتورة ضريبية") if cust.vat_number else L("Simplified Tax Invoice", "فاتورة ضريبية مبسطة") }}</div>
+  <div class="ltr">{{ inv.name }}</div><div class="muted ltr">{{ inv.posting_date }}</div></div>
+ <div>{% if qr %}<img src="{{ qr }}" style="width:120px">{% endif %}</div>
+</div>
+<p><b>{{ L("Bill to", "العميل") }}:</b> {{ cust.company_name or cust.full_name }}{% if cust.vat_number %} · {{ L("VAT No.", "الرقم الضريبي") }} <span class="ltr">{{ cust.vat_number }}</span>{% endif %}<br><span class="ltr">{{ cust.email }}</span></p>
+<table><tr><th>{{ L("Description", "الوصف") }}</th><th class="num">{{ L("Qty", "الكمية") }}</th><th class="num">{{ L("Rate", "السعر") }}</th><th class="num">{{ L("Amount", "المبلغ") }}</th></tr>
+{% for it in inv.items %}<tr><td>{{ it.description }}</td><td class="num">{{ it.qty }}</td><td class="num">{{ "%.2f"|format(it.rate) }}</td><td class="num">{{ "%.2f"|format(it.amount) }}</td></tr>{% endfor %}
+</table>
+<table class="tot">
+{% if inv.discount_amount %}<tr><td>{{ L("Discount", "الخصم") }}</td><td class="num">-{{ "%.2f"|format(inv.discount_amount) }}</td></tr>{% endif %}
+<tr><td>{{ L("Total excl. VAT", "الإجمالي قبل الضريبة") }}</td><td class="num">{{ "%.2f"|format(inv.net_total) }}</td></tr>
+<tr><td>{{ L("VAT", "ضريبة القيمة المضافة") }} {{ inv.vat_rate }}%</td><td class="num">{{ "%.2f"|format(inv.vat_amount) }}</td></tr>
+<tr class="g"><td>{{ L("Total", "الإجمالي") }} ({{ inv.currency }})</td><td class="num">{{ "%.2f"|format(inv.grand_total) }}</td></tr>
+<tr><td>{{ L("Status", "الحالة") }}</td><td class="num">{{ _(inv.status) }}</td></tr>
+</table>
+<p class="np"><button onclick="window.print()">{{ "طباعة" if rtl else "Print" }}</button></p>
+</body></html>

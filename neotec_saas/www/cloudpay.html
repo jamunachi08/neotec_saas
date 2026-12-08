@@ -1,0 +1,19 @@
+{% extends "templates/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block head_include %}{% include "templates/includes/nsaas_head.html" %}
+<script>var wpwlOptions = { style: "card", locale: (localStorage.getItem("ns_lang") || "en") === "ar" ? "ar" : "en", paymentTarget: "_top" };</script>
+<script src="{{ widget_host }}/v1/paymentWidgets.js?checkoutId={{ checkout_id }}"></script>
+{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="ns-body" style="min-height:100vh">
+{% include "templates/includes/nsaas_shell.html" %}
+<div class="ns-wrap"><div class="ns-card ns-narrow">
+	<h2 data-i18n="pay_title">Complete payment</h2>
+	<p><span data-i18n="total">Total</span>: <b class="amt" data-v="{{ payment.amount }}"></b></p>
+	<form action="{{ return_url }}" class="paymentWidgets" data-brands="{{ brands }}"></form>
+</div></div>
+</div>
+<script>document.addEventListener("DOMContentLoaded", () => document.querySelectorAll(".amt").forEach((a) => (a.textContent = NS.money(a.dataset.v))));</script>
+{% endblock %}

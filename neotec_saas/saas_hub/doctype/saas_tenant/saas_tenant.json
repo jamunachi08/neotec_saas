@@ -1,0 +1,308 @@
+{
+ "actions": [],
+ "autoname": "format:TEN-{#####}",
+ "creation": "2026-12-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company_name",
+  "company_abbr",
+  "subdomain",
+  "customer",
+  "plan",
+  "subscription",
+  "column_break_1",
+  "status",
+  "tenancy_mode",
+  "provisioner",
+  "pool_site",
+  "site_name",
+  "site_url",
+  "section_break_1",
+  "admin_email",
+  "admin_full_name",
+  "language",
+  "column_break_2",
+  "vat_number",
+  "cr_number",
+  "city",
+  "section_break_2",
+  "steps",
+  "remote_job",
+  "provisioned_on",
+  "last_error",
+  "section_break_3",
+  "tenant_secret",
+  "admin_password",
+  "section_break_4",
+  "usage_users",
+  "usage_companies",
+  "usage_storage_mb",
+  "column_break_3",
+  "usage_invoices",
+  "zatca_status",
+  "usage_synced_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "company_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Company Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company_abbr",
+   "fieldtype": "Data",
+   "label": "Abbreviation"
+  },
+  {
+   "fieldname": "subdomain",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Subdomain",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "SaaS Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "plan",
+   "fieldtype": "Link",
+   "label": "Plan",
+   "options": "SaaS Plan"
+  },
+  {
+   "fieldname": "subscription",
+   "fieldtype": "Link",
+   "label": "Subscription",
+   "options": "SaaS Subscription",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Pending\nProvisioning\nActive\nSuspended\nFailed\nArchived",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tenancy_mode",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Tenancy Mode",
+   "options": "Dedicated Database\nShared Database"
+  },
+  {
+   "fieldname": "provisioner",
+   "fieldtype": "Select",
+   "label": "Provisioner",
+   "options": "Frappe Cloud\nLocal Bench\nShared Pool\nManual"
+  },
+  {
+   "depends_on": "eval:doc.tenancy_mode=='Shared Database'",
+   "fieldname": "pool_site",
+   "fieldtype": "Link",
+   "label": "Pool Site",
+   "options": "SaaS Pool Site"
+  },
+  {
+   "fieldname": "site_name",
+   "fieldtype": "Data",
+   "label": "Site Name"
+  },
+  {
+   "fieldname": "site_url",
+   "fieldtype": "Data",
+   "label": "Site URL"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Administrator"
+  },
+  {
+   "fieldname": "admin_email",
+   "fieldtype": "Data",
+   "label": "Admin Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "admin_full_name",
+   "fieldtype": "Data",
+   "label": "Admin Full Name"
+  },
+  {
+   "default": "en",
+   "fieldname": "language",
+   "fieldtype": "Select",
+   "label": "Language",
+   "options": "en\nar"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vat_number",
+   "fieldtype": "Data",
+   "label": "VAT Number"
+  },
+  {
+   "fieldname": "cr_number",
+   "fieldtype": "Data",
+   "label": "CR Number"
+  },
+  {
+   "default": "Riyadh",
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Provisioning"
+  },
+  {
+   "fieldname": "steps",
+   "fieldtype": "Table",
+   "label": "Steps",
+   "options": "SaaS Provision Step"
+  },
+  {
+   "fieldname": "remote_job",
+   "fieldtype": "Data",
+   "label": "Remote Job",
+   "read_only": 1
+  },
+  {
+   "fieldname": "provisioned_on",
+   "fieldtype": "Datetime",
+   "label": "Provisioned On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Small Text",
+   "label": "Last Error",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Security"
+  },
+  {
+   "fieldname": "tenant_secret",
+   "fieldtype": "Password",
+   "label": "Shared Secret"
+  },
+  {
+   "description": "Local Bench only",
+   "fieldname": "admin_password",
+   "fieldtype": "Password",
+   "label": "Site Administrator Password"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Usage"
+  },
+  {
+   "fieldname": "usage_users",
+   "fieldtype": "Int",
+   "label": "Users",
+   "read_only": 1
+  },
+  {
+   "fieldname": "usage_companies",
+   "fieldtype": "Int",
+   "label": "Companies",
+   "read_only": 1
+  },
+  {
+   "fieldname": "usage_storage_mb",
+   "fieldtype": "Float",
+   "label": "Storage (MB)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "usage_invoices",
+   "fieldtype": "Int",
+   "label": "Sales Invoices",
+   "read_only": 1
+  },
+  {
+   "fieldname": "zatca_status",
+   "fieldtype": "Data",
+   "label": "ZATCA Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "usage_synced_on",
+   "fieldtype": "Datetime",
+   "label": "Synced On",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-09 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS Hub",
+ "name": "SaaS Tenant",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "SaaS Admin",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "company_name,subdomain,admin_email",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "company_name",
+ "track_changes": 1
+}

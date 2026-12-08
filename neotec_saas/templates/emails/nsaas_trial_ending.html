@@ -1,0 +1,5 @@
+{% extends "templates/emails/nsaas_base.html" %}
+{% block en %}<p>Hello {{ customer.full_name }},</p><p>Your free trial ends on {{ subscription.trial_end }}. Add a payment or top up your wallet to keep working without interruption.</p>
+<p style="text-align:center"><a href="{{ account_url }}" style="display:inline-block;background:#0f766e;color:#fff;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:600">Choose a plan</a></p>{% endblock %}
+{% block ar %}<p>مرحباً {{ customer.full_name }}،</p><p>تنتهي تجربتك المجانية في {{ subscription.trial_end }}. ادفع أو اشحن محفظتك لمواصلة العمل دون انقطاع.</p>
+<p style="text-align:center"><a href="{{ account_url }}" style="display:inline-block;background:#0f766e;color:#fff;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:600">اختر باقة</a></p>{% endblock %}

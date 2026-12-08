@@ -1,0 +1,1682 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: neotec_saas 1.0.1\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+msgid "1100 = Standard + Simplified, 1000 = Standard (B2B) only, 0100 = Simplified (B2C) only"
+msgstr "1100 = قياسية + مبسطة، 1000 = قياسية (بين المنشآت) فقط، 0100 = مبسطة (للمستهلكين) فقط"
+
+msgid "A ZATCA standard (B2B) invoice needs the buyer's {0}. Complete the customer and address, or set Invoice Type to Simplified."
+msgstr "الفاتورة الضريبية القياسية (بين المنشآت) تتطلب من بيانات المشتري: {0}. أكمل بيانات العميل والعنوان، أو اجعل نوع الفاتورة مبسطة."
+
+msgid "A paid invoice cannot be changed"
+msgstr "لا يمكن تعديل فاتورة مدفوعة"
+
+msgid "API Key"
+msgstr "مفتاح API"
+
+msgid "API Methods (override only if Frappe Cloud renames them)"
+msgstr "دوال API (غيّرها فقط إذا أعادت Frappe Cloud تسميتها)"
+
+msgid "API Secret"
+msgstr "السر السري لـ API"
+
+msgid "Abbreviation"
+msgstr "الاختصار"
+
+msgid "Accept New Tenants"
+msgstr "قبول مستأجرين جدد"
+
+msgid "Account blocked. Contact support."
+msgstr "الحساب موقوف. تواصل مع الدعم."
+
+msgid "Account exists"
+msgstr "الحساب موجود"
+
+msgid "Active"
+msgstr "نشط"
+
+msgid "Add Domain"
+msgstr "إضافة نطاق"
+
+msgid "Add at least one item"
+msgstr "أضف بنداً واحداً على الأقل"
+
+msgid "Additional No"
+msgstr "الرقم الإضافي"
+
+msgid "Additional companies are created from your account page."
+msgstr "تُنشأ الشركات الإضافية من صفحة حسابك."
+
+msgid "Adjust Wallet"
+msgstr "تعديل المحفظة"
+
+msgid "Admin Email"
+msgstr "بريد المسؤول"
+
+msgid "Admin Full Name"
+msgstr "الاسم الكامل للمسؤول"
+
+msgid "Admin User"
+msgstr "المستخدم المسؤول"
+
+msgid "Administrator"
+msgstr "مدير النظام"
+
+msgid "Allow Self Signup"
+msgstr "السماح بالتسجيل الذاتي"
+
+msgid "Allowed Tenancy"
+msgstr "نوع الاستضافة المسموح"
+
+msgid "Already taken"
+msgstr "محجوز مسبقاً"
+
+msgid "Already verified. Please log in."
+msgstr "تم التحقق مسبقاً. يرجى تسجيل الدخول."
+
+msgid "Amount"
+msgstr "المبلغ"
+
+msgid "Amount (negative to debit)"
+msgstr "المبلغ (بالسالب للخصم)"
+
+msgid "Amount cannot be zero"
+msgstr "لا يمكن أن يكون المبلغ صفراً"
+
+msgid "Apps On Dedicated Sites"
+msgstr "التطبيقات على المواقع المستقلة"
+
+msgid "Archive Site"
+msgstr "أرشفة الموقع"
+
+msgid "Archived"
+msgstr "مؤرشف"
+
+msgid "Attempts"
+msgstr "المحاولات"
+
+msgid "Auto"
+msgstr "تلقائي"
+
+msgid "Auto Renew"
+msgstr "التجديد التلقائي"
+
+msgid "Balance After"
+msgstr "الرصيد بعد العملية"
+
+msgid "Bank Card"
+msgstr "بطاقة بنكية"
+
+msgid "Bank Details (IBAN etc.)"
+msgstr "البيانات البنكية (الآيبان وغيره)"
+
+msgid "Bank Transfer"
+msgstr "تحويل بنكي"
+
+msgid "Base URL"
+msgstr "الرابط الأساسي"
+
+msgid "Bench Group (Release Group)"
+msgstr "مجموعة Bench (مجموعة الإصدار)"
+
+msgid "Bench Path"
+msgstr "مسار Bench"
+
+msgid "Billing"
+msgstr "الفوترة"
+
+msgid "Billing / Account URL"
+msgstr "رابط الفوترة / الحساب"
+
+msgid "Billing Address"
+msgstr "عنوان الفوترة"
+
+msgid "Billing Cycle"
+msgstr "دورة الفوترة"
+
+msgid "Block Submit If Clearance Fails"
+msgstr "منع الاعتماد إذا فشل التخليص"
+
+msgid "Blocked"
+msgstr "موقوف"
+
+msgid "Both"
+msgstr "كلاهما"
+
+msgid "Branch / Unit Name"
+msgstr "اسم الفرع / الوحدة"
+
+msgid "Brand & Portal"
+msgstr "العلامة والبوابة"
+
+msgid "Brand Name"
+msgstr "اسم العلامة التجارية"
+
+msgid "Brand Name (Arabic)"
+msgstr "اسم العلامة التجارية (عربي)"
+
+msgid "Brands (HyperPay)"
+msgstr "العلامات (HyperPay)"
+
+msgid "Building No (4 digits)"
+msgstr "رقم المبنى (4 أرقام)"
+
+msgid "Building No (ZATCA)"
+msgstr "رقم المبنى (الزكاة)"
+
+msgid "Building number must be exactly 4 digits."
+msgstr "يجب أن يتكون رقم المبنى من 4 أرقام بالضبط."
+
+msgid "CR Number"
+msgstr "رقم السجل التجاري"
+
+msgid "Cancelled"
+msgstr "ملغي"
+
+msgid "Cancelled On"
+msgstr "تاريخ الإلغاء"
+
+msgid "Cash"
+msgstr "نقداً"
+
+msgid "Certificate Expires"
+msgstr "انتهاء الشهادة"
+
+msgid "Chain"
+msgstr "السلسلة"
+
+msgid "Check With Gateway"
+msgstr "التحقق من بوابة الدفع"
+
+msgid "Checkout URL"
+msgstr "رابط الدفع"
+
+msgid "Choose a payment method"
+msgstr "اختر طريقة الدفع"
+
+msgid "Choose a plan"
+msgstr "اختر باقة"
+
+msgid "Choose at least one role"
+msgstr "اختر دوراً واحداً على الأقل"
+
+msgid "City"
+msgstr "المدينة"
+
+msgid "Claimed On"
+msgstr "تاريخ الربط"
+
+msgid "Cleared"
+msgstr "معتمدة (مخلصة)"
+
+msgid "Cleared XML (from ZATCA)"
+msgstr "ملف XML المعتمد (من الهيئة)"
+
+msgid "Cleared with Warnings"
+msgstr "معتمدة مع تحذيرات"
+
+msgid "Cluster / Region"
+msgstr "المنطقة"
+
+msgid "Code"
+msgstr "الرمز"
+
+msgid "Code expired. Request a new code."
+msgstr "انتهت صلاحية الرمز. اطلب رمزاً جديداً."
+
+msgid "Commercial Registration / Other ID"
+msgstr "السجل التجاري / معرّف آخر"
+
+msgid "Companies"
+msgstr "الشركات"
+
+msgid "Company"
+msgstr "الشركة"
+
+msgid "Company Name"
+msgstr "اسم الشركة"
+
+msgid "Company limit reached"
+msgstr "تم بلوغ الحد الأقصى للشركات"
+
+msgid "Complete the seller's registered address (street, building no, district, postal code) and CR number first - they are sent to ZATCA."
+msgstr "أكمل العنوان المسجل للبائع (الشارع، رقم المبنى، الحي، الرمز البريدي) ورقم السجل التجاري أولاً، فهي تُرسل إلى الهيئة."
+
+msgid "Compliance"
+msgstr "الامتثال"
+
+msgid "Compliance CSID"
+msgstr "شهادة الامتثال (CSID)"
+
+msgid "Compliance CSID Issued"
+msgstr "صدرت شهادة الامتثال"
+
+msgid "Compliance Passed"
+msgstr "اجتاز فحص الامتثال"
+
+msgid "Compliance Request ID"
+msgstr "رقم طلب الامتثال"
+
+msgid "Compliance Secret (encrypted)"
+msgstr "سر الامتثال (مشفّر)"
+
+msgid "Compliance check passed: {0}{1}"
+msgstr "تم اجتياز فحص الامتثال: {0}{1}"
+
+msgid "Confirm the money is in the bank account?"
+msgstr "هل تؤكد وصول المبلغ إلى الحساب البنكي؟"
+
+msgid "Connect"
+msgstr "ربط"
+
+msgid "Connect to ZATCA"
+msgstr "الربط مع هيئة الزكاة"
+
+msgid "Connect to ZATCA ({0})"
+msgstr "الربط مع هيئة الزكاة ({0})"
+
+msgid "Connected to ZATCA"
+msgstr "تم الربط مع هيئة الزكاة"
+
+msgid "Connecting to ZATCA"
+msgstr "جارٍ الربط مع هيئة الزكاة"
+
+msgid "Control Plane"
+msgstr "لوحة التحكم المركزية"
+
+msgid "Control Plane = sells & provisions. Dedicated Tenant = a customer site. Shared Pool = many customer companies in one database."
+msgstr "لوحة التحكم المركزية = تبيع وتجهّز الأنظمة. مستأجر مستقل = موقع عميل. مجمّع مشترك = شركات عملاء متعددة في قاعدة بيانات واحدة."
+
+msgid "Control Plane URL"
+msgstr "رابط لوحة التحكم المركزية"
+
+msgid "Copy this secret now"
+msgstr "انسخ هذا السر الآن"
+
+msgid "Country"
+msgstr "الدولة"
+
+msgid "Coupon"
+msgstr "كود الخصم"
+
+msgid "Create ERPNext Sales Invoice On Payment"
+msgstr "إنشاء فاتورة مبيعات في ERPNext عند الدفع"
+
+msgid "Create Site"
+msgstr "إنشاء موقع"
+
+msgid "Create the site, install neotec_saas, run Claim from the site, then fill Site URL and Shared Secret here."
+msgstr "أنشئ الموقع وثبّت neotec_saas ونفّذ الربط من الموقع، ثم أدخل رابط الموقع والسر المشترك هنا."
+
+msgid "Credentials"
+msgstr "بيانات الاعتماد"
+
+msgid "Credit"
+msgstr "آجل / دائن"
+
+msgid "Credit / Debit Note Reason"
+msgstr "سبب إشعار الدائن / المدين"
+
+msgid "Credit Note"
+msgstr "إشعار دائن"
+
+msgid "Currency"
+msgstr "العملة"
+
+msgid "Current Period End"
+msgstr "نهاية الفترة الحالية"
+
+msgid "Current Period Start"
+msgstr "بداية الفترة الحالية"
+
+msgid "Custom Domain Suffix"
+msgstr "لاحقة النطاق المخصص"
+
+msgid "Customer"
+msgstr "العميل"
+
+msgid "Customer Type is Company"
+msgstr "نوع العميل شركة"
+
+msgid "Customer has VAT number"
+msgstr "للعميل رقم ضريبي"
+
+msgid "Customer {0} not found"
+msgstr "العميل {0} غير موجود"
+
+msgid "Customers & Tenants"
+msgstr "العملاء والمستأجرون"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Debit"
+msgstr "مدين"
+
+msgid "Debit Note"
+msgstr "إشعار مدين"
+
+msgid "Dedicated Database"
+msgstr "قاعدة بيانات مستقلة"
+
+msgid "Dedicated Site Provisioner"
+msgstr "مجهّز المواقع المستقلة"
+
+msgid "Dedicated Tenant"
+msgstr "مستأجر مستقل"
+
+msgid "Default Device For Company"
+msgstr "الجهاز الافتراضي للشركة"
+
+msgid "Default Tenancy Mode"
+msgstr "نوع الاستضافة الافتراضي"
+
+msgid "Default Trial Days"
+msgstr "أيام التجربة الافتراضية"
+
+msgid "Description"
+msgstr "الوصف"
+
+msgid "Device"
+msgstr "الجهاز"
+
+msgid "Device Name"
+msgstr "اسم الجهاز"
+
+msgid "Disable"
+msgstr "تعطيل"
+
+msgid "Discount"
+msgstr "الخصم"
+
+msgid "Discount Type"
+msgstr "نوع الخصم"
+
+msgid "Discount Value"
+msgstr "قيمة الخصم"
+
+msgid "Display Order"
+msgstr "ترتيب العرض"
+
+msgid "District"
+msgstr "الحي"
+
+msgid "District (ZATCA)"
+msgstr "الحي (الزكاة)"
+
+msgid "Domain {0} added - Frappe Cloud verifies DNS and issues TLS automatically"
+msgstr "تمت إضافة النطاق {0}، وستتحقق Frappe Cloud من DNS وتصدر شهادة TLS تلقائياً"
+
+msgid "Done"
+msgstr "تم"
+
+msgid "Done. Device is active - invoices will now be signed and sent to ZATCA."
+msgstr "تم. الجهاز نشط، وستُوقَّع الفواتير وتُرسل إلى الهيئة من الآن."
+
+msgid "Downgrade At Renewal To"
+msgstr "التخفيض عند التجديد إلى"
+
+msgid "Download XML"
+msgstr "تنزيل XML"
+
+msgid "Draft"
+msgstr "مسودة"
+
+msgid "Due Date"
+msgstr "تاريخ الاستحقاق"
+
+msgid "EGS Serial"
+msgstr "الرقم التسلسلي لوحدة الفوترة"
+
+msgid "EGS Unit"
+msgstr "وحدة الفوترة الإلكترونية"
+
+msgid "ERPNext Company"
+msgstr "شركة ERPNext"
+
+msgid "ERPNext Posting"
+msgstr "الترحيل إلى ERPNext"
+
+msgid "ERPNext Sales Invoice"
+msgstr "فاتورة مبيعات ERPNext"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "Email OTP Expiry (minutes)"
+msgstr "صلاحية رمز البريد (بالدقائق)"
+
+msgid "Enable"
+msgstr "تفعيل"
+
+msgid "Enabled"
+msgstr "مفعّل"
+
+msgid "Enter the 6-digit OTP from the Fatoora portal (fatoora.zatca.gov.sa > Onboard new solution unit)."
+msgstr "أدخل رمز OTP المكوّن من 6 أرقام من بوابة فاتورة (fatoora.zatca.gov.sa > تسجيل وحدة حل جديدة)."
+
+msgid "Enter your company name"
+msgstr "أدخل اسم شركتك"
+
+msgid "Enter your name and a valid email"
+msgstr "أدخل اسمك وبريداً إلكترونياً صحيحاً"
+
+msgid "Entity ID (HyperPay)"
+msgstr "معرّف الكيان (HyperPay)"
+
+msgid "Environment"
+msgstr "البيئة"
+
+msgid "Expires On"
+msgstr "ينتهي في"
+
+msgid "FAILED: {0}"
+msgstr "فشل: {0}"
+
+msgid "Failed"
+msgstr "فشل"
+
+msgid "Fatoora Device"
+msgstr "جهاز فاتورة"
+
+msgid "Fatoora Invoice"
+msgstr "سجل فاتورة الزكاة"
+
+msgid "Fatoora Manager"
+msgstr "مسؤول الفوترة الإلكترونية"
+
+msgid "Fatoora QR image generation failed"
+msgstr "فشل إنشاء صورة رمز QR"
+
+msgid "Fatoora Tax Invoice"
+msgstr "الفاتورة الضريبية (فاتورة)"
+
+msgid "Features (one per line)"
+msgstr "المزايا (ميزة في كل سطر)"
+
+msgid "Features - Arabic (one per line)"
+msgstr "المزايا بالعربية (ميزة في كل سطر)"
+
+msgid "Finished"
+msgstr "انتهى"
+
+msgid "First Invoice Only"
+msgstr "الفاتورة الأولى فقط"
+
+msgid "Frappe Cloud API key/secret not set in SaaS Settings"
+msgstr "لم يتم إدخال مفتاح/سر Frappe Cloud في إعدادات المنصة"
+
+msgid "Frappe Cloud status: {0}"
+msgstr "حالة Frappe Cloud: {0}"
+
+msgid "Free Plan"
+msgstr "باقة مجانية"
+
+msgid "Full Name"
+msgstr "الاسم الكامل"
+
+msgid "Gateway"
+msgstr "بوابة الدفع"
+
+msgid "Gateway Data"
+msgstr "بيانات البوابة"
+
+msgid "Gateway Name"
+msgstr "اسم البوابة"
+
+msgid "Gateway Reference"
+msgstr "مرجع البوابة"
+
+msgid "Generate Shared Secret"
+msgstr "إنشاء سر مشترك"
+
+msgid "Generate a new secret? The control plane must be updated with it."
+msgstr "إنشاء سر جديد؟ يجب تحديثه في لوحة التحكم المركزية."
+
+msgid "Generating private key and CSR"
+msgstr "جارٍ إنشاء المفتاح الخاص وطلب الشهادة"
+
+msgid "Get Site"
+msgstr "جلب الموقع"
+
+msgid "Grace Days Before Suspension"
+msgstr "أيام السماح قبل الإيقاف"
+
+msgid "Grand Total"
+msgstr "الإجمالي النهائي"
+
+msgid "HMAC secret shared with the control plane. Generate on a Shared Pool site and paste it into the SaaS Pool Site record."
+msgstr "سر HMAC مشترك مع لوحة التحكم المركزية. أنشئه على موقع المجمّع المشترك والصقه في سجل موقع المجمّع."
+
+msgid "Hello"
+msgstr "مرحباً"
+
+msgid "Highlight As Most Popular"
+msgstr "إبرازها كالأكثر طلباً"
+
+msgid "ID Type"
+msgstr "نوع المعرّف"
+
+msgid "IP Address"
+msgstr "عنوان IP"
+
+msgid "Includes ZATCA Phase 2"
+msgstr "تشمل المرحلة الثانية للفوترة"
+
+msgid "Incorrect code"
+msgstr "الرمز غير صحيح"
+
+msgid "Industry"
+msgstr "النشاط"
+
+msgid "Initiated"
+msgstr "بدأت"
+
+msgid "Insufficient wallet balance"
+msgstr "رصيد المحفظة غير كافٍ"
+
+msgid "Invalid coupon code"
+msgstr "كود الخصم غير صالح"
+
+msgid "Invalid login link"
+msgstr "رابط الدخول غير صالح"
+
+msgid "Invalid signature"
+msgstr "التوقيع غير صالح"
+
+msgid "Invitation sent"
+msgstr "تم إرسال الدعوة"
+
+msgid "Invite User"
+msgstr "دعوة مستخدم"
+
+msgid "Invoice"
+msgstr "فاتورة"
+
+msgid "Invoice Counter (ICV)"
+msgstr "عداد الفواتير (ICV)"
+
+msgid "Invoice Hash"
+msgstr "بصمة الفاتورة"
+
+msgid "Invoice Types"
+msgstr "أنواع الفواتير"
+
+msgid "Invoice is required"
+msgstr "الفاتورة مطلوبة"
+
+msgid "Invoice {0} for {1} {2} is due on {3}."
+msgstr "الفاتورة {0} بمبلغ {1} {2} مستحقة في {3}."
+
+msgid "Invoice {0} is due"
+msgstr "الفاتورة {0} مستحقة"
+
+msgid "Invoices"
+msgstr "الفواتير"
+
+msgid "Items"
+msgstr "البنود"
+
+msgid "Kind"
+msgstr "الفئة"
+
+msgid "Label On Checkout"
+msgstr "النص في صفحة الدفع"
+
+msgid "Label On Checkout (Arabic)"
+msgstr "النص في صفحة الدفع (عربي)"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Last Attempt"
+msgstr "آخر محاولة"
+
+msgid "Last Error"
+msgstr "آخر خطأ"
+
+msgid "Last Gateway Response"
+msgstr "آخر رد من البوابة"
+
+msgid "Last Login"
+msgstr "آخر دخول"
+
+msgid "Leave empty to use this device for all invoices of the company"
+msgstr "اتركه فارغاً لاستخدام هذا الجهاز لكل فواتير الشركة"
+
+msgid "Limits"
+msgstr "الحدود"
+
+msgid "Limits (dedicated tenant)"
+msgstr "الحدود (مستأجر مستقل)"
+
+msgid "Link To Control Plane"
+msgstr "الربط بلوحة التحكم المركزية"
+
+msgid "Local Bench"
+msgstr "Bench محلي"
+
+msgid "Local Bench only"
+msgstr "لـ Bench المحلي فقط"
+
+msgid "Log"
+msgstr "السجل"
+
+msgid "Log in to <b>fatoora.zatca.gov.sa</b> → Onboard New Solution Unit/Device → generate an OTP (valid 1 hour) and paste it here."
+msgstr "سجّل الدخول إلى <b>fatoora.zatca.gov.sa</b> ← تسجيل وحدة/جهاز حل جديد ← أنشئ رمز OTP (صالح لساعة) والصقه هنا."
+
+msgid "Login As Administrator"
+msgstr "الدخول كمدير النظام"
+
+msgid "Login link already used"
+msgstr "تم استخدام رابط الدخول مسبقاً"
+
+msgid "Login link expired. Open your ERP again from your account page."
+msgstr "انتهت صلاحية رابط الدخول. افتح نظامك مجدداً من صفحة حسابك."
+
+msgid "Manage subscription"
+msgstr "إدارة الاشتراك"
+
+msgid "Manual"
+msgstr "يدوي"
+
+msgid "Manual adjustment by {0}"
+msgstr "تعديل يدوي بواسطة {0}"
+
+msgid "MariaDB Root Password"
+msgstr "كلمة مرور MariaDB الرئيسية"
+
+msgid "Mark Transfer Received"
+msgstr "تأكيد استلام التحويل"
+
+msgid "Marketing"
+msgstr "التسويق"
+
+msgid "Max Companies"
+msgstr "الحد الأقصى للشركات"
+
+msgid "Max Redemptions (0 = unlimited)"
+msgstr "الحد الأقصى للاستخدام (0 = غير محدود)"
+
+msgid "Max Storage (MB)"
+msgstr "الحد الأقصى للتخزين (ميجابايت)"
+
+msgid "Max Tenants"
+msgstr "الحد الأقصى للمستأجرين"
+
+msgid "Max Users"
+msgstr "الحد الأقصى للمستخدمين"
+
+msgid "Message"
+msgstr "الرسالة"
+
+msgid "Method"
+msgstr "الطريقة"
+
+msgid "Mirrors every paid SaaS Invoice into ERPNext (and through Fatoora to ZATCA)."
+msgstr "ينسخ كل فاتورة اشتراك مدفوعة إلى ERPNext (ومنها إلى الهيئة عبر فاتورة)."
+
+msgid "Mobile"
+msgstr "الجوال"
+
+msgid "Mobile number is required"
+msgstr "رقم الجوال مطلوب"
+
+msgid "Mode of Payment"
+msgstr "طريقة الدفع"
+
+msgid "Monthly"
+msgstr "شهري"
+
+msgid "Monthly Price"
+msgstr "السعر الشهري"
+
+msgid "My Team"
+msgstr "فريقي"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Net Total"
+msgstr "الصافي"
+
+msgid "New balance: {0}"
+msgstr "الرصيد الجديد: {0}"
+
+msgid "Next Billing Date"
+msgstr "تاريخ الفوترة القادم"
+
+msgid "Next step: connect ZATCA from Fatoora Device in your ERP (takes 2 minutes with your Fatoora OTP)."
+msgstr "الخطوة التالية: اربط الهيئة من شاشة جهاز فاتورة في نظامك (دقيقتان باستخدام رمز OTP من بوابة فاتورة)."
+
+msgid "No ZATCA record for this invoice"
+msgstr "لا يوجد سجل زكاة لهذه الفاتورة"
+
+msgid "No customer account for this login"
+msgstr "لا يوجد حساب عميل لهذا المستخدم"
+
+msgid "No shared pool site has capacity. Add a SaaS Pool Site."
+msgstr "لا يوجد موقع مجمّع مشترك بسعة متاحة. أضف موقع مجمّع."
+
+msgid "Not Defined"
+msgstr "غير محدد"
+
+msgid "Not Onboarded"
+msgstr "غير مربوط"
+
+msgid "Not permitted"
+msgstr "غير مسموح"
+
+msgid "OTP Hash"
+msgstr "بصمة الرمز"
+
+msgid "Onboarded On"
+msgstr "تاريخ الربط"
+
+msgid "Onboarding Log"
+msgstr "سجل الربط"
+
+msgid "Only For Plan"
+msgstr "لباقة محددة فقط"
+
+msgid "Only your company administrator can manage users"
+msgstr "مسؤول شركتك فقط يمكنه إدارة المستخدمين"
+
+msgid "Open ERP As Admin"
+msgstr "فتح النظام كمسؤول"
+
+msgid "Open Pricing Page"
+msgstr "فتح صفحة الأسعار"
+
+msgid "Open Signup Page"
+msgstr "فتح صفحة التسجيل"
+
+msgid "Open my ERP"
+msgstr "افتح نظامي"
+
+msgid "Optional, e.g. neotec.cloud - adds <subdomain>.neotec.cloud as a custom domain (needs wildcard CNAME)."
+msgstr "اختياري، مثل neotec.cloud، يضيف <subdomain>.neotec.cloud كنطاق مخصص (يتطلب سجل CNAME شاملاً)."
+
+msgid "Other"
+msgstr "أخرى"
+
+msgid "Outstanding"
+msgstr "المتبقي"
+
+msgid "Overdue"
+msgstr "متأخرة"
+
+msgid "POS Profile (optional)"
+msgstr "ملف نقطة البيع (اختياري)"
+
+msgid "Page not available"
+msgstr "الصفحة غير متاحة"
+
+msgid "Paid"
+msgstr "مدفوعة"
+
+msgid "Paid On"
+msgstr "تاريخ الدفع"
+
+msgid "Paid invoices cannot be deleted. Issue a credit instead."
+msgstr "لا يمكن حذف الفواتير المدفوعة. أصدر إشعاراً دائناً بدلاً من ذلك."
+
+msgid "Password must be at least 8 characters"
+msgstr "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل"
+
+msgid "Past Due"
+msgstr "متأخر السداد"
+
+msgid "Pay now"
+msgstr "ادفع الآن"
+
+msgid "Payload"
+msgstr "المحتوى"
+
+msgid "Payment is overdue. Pay now to avoid interruption."
+msgstr "الدفعة متأخرة. ادفع الآن لتجنب انقطاع الخدمة."
+
+msgid "Payment link is invalid or already used"
+msgstr "رابط الدفع غير صالح أو مستخدم مسبقاً"
+
+msgid "Payment method {0} is disabled"
+msgstr "طريقة الدفع {0} معطلة"
+
+msgid "Payment of {0}"
+msgstr "سداد {0}"
+
+msgid "Payment received - {0}"
+msgstr "تم استلام الدفعة - {0}"
+
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+msgid "Percentage"
+msgstr "نسبة مئوية"
+
+msgid "Percentage must be between 0 and 100"
+msgstr "يجب أن تكون النسبة بين 0 و100"
+
+msgid "Period End"
+msgstr "نهاية الفترة"
+
+msgid "Period Start"
+msgstr "بداية الفترة"
+
+msgid "Phase"
+msgstr "المرحلة"
+
+msgid "Phase 1"
+msgstr "المرحلة الأولى"
+
+msgid "Phase 1 (Generation)"
+msgstr "المرحلة الأولى (الإصدار)"
+
+msgid "Phase 2 (Integration)"
+msgstr "المرحلة الثانية (الربط والتكامل)"
+
+msgid "Plan"
+msgstr "الباقة"
+
+msgid "Plan Being Bought"
+msgstr "الباقة المشتراة"
+
+msgid "Plan Name"
+msgstr "اسم الباقة"
+
+msgid "Plan Name (Arabic)"
+msgstr "اسم الباقة (عربي)"
+
+msgid "Plan Prices Include VAT"
+msgstr "أسعار الباقات شاملة الضريبة"
+
+msgid "Plan not available"
+msgstr "الباقة غير متاحة"
+
+msgid "Platform Role"
+msgstr "دور المنصة"
+
+msgid "Please log in"
+msgstr "يرجى تسجيل الدخول"
+
+msgid "Pool Site"
+msgstr "موقع المجمّع"
+
+msgid "Portal Base URL"
+msgstr "رابط البوابة الأساسي"
+
+msgid "Postal Code (5 digits)"
+msgstr "الرمز البريدي (5 أرقام)"
+
+msgid "Postal code must be exactly 5 digits."
+msgstr "يجب أن يتكون الرمز البريدي من 5 أرقام بالضبط."
+
+msgid "Posted On"
+msgstr "تاريخ القيد"
+
+msgid "Previous Hash"
+msgstr "البصمة السابقة"
+
+msgid "Previous Invoice Hash (PIH)"
+msgstr "بصمة الفاتورة السابقة (PIH)"
+
+msgid "Price Per Cycle (before VAT)"
+msgstr "السعر لكل دورة (قبل الضريبة)"
+
+msgid "Privacy URL"
+msgstr "رابط سياسة الخصوصية"
+
+msgid "Private Key (encrypted)"
+msgstr "المفتاح الخاص (مشفّر)"
+
+msgid "Processed"
+msgstr "تمت المعالجة"
+
+msgid "Production"
+msgstr "الإنتاج"
+
+msgid "Production CSID"
+msgstr "شهادة الإنتاج (CSID)"
+
+msgid "Production Secret (encrypted)"
+msgstr "سر الإنتاج (مشفّر)"
+
+msgid "Profile ID (PayTabs)"
+msgstr "معرّف الملف (PayTabs)"
+
+msgid "Provider"
+msgstr "المزوّد"
+
+msgid "Provisioned On"
+msgstr "تاريخ التجهيز"
+
+msgid "Provisioner"
+msgstr "المجهّز"
+
+msgid "Provisioning"
+msgstr "جارٍ التجهيز"
+
+msgid "Provisioning restarted"
+msgstr "أُعيد بدء التجهيز"
+
+msgid "Public URL of this control plane, e.g. https://cloud.neotec.ai"
+msgstr "الرابط العام للوحة التحكم المركزية، مثل https://cloud.neotec.ai"
+
+msgid "Publishable Key"
+msgstr "المفتاح العام"
+
+msgid "Purpose"
+msgstr "الغرض"
+
+msgid "QR (TLV base64)"
+msgstr "رمز QR (TLV base64)"
+
+msgid "Qty"
+msgstr "الكمية"
+
+msgid "Queued"
+msgstr "في قائمة الانتظار"
+
+msgid "Rate"
+msgstr "السعر"
+
+msgid "Re-onboard (new OTP)"
+msgstr "إعادة الربط (رمز OTP جديد)"
+
+msgid "Re-onboard the device with a new OTP before expiry to keep issuing invoices."
+msgstr "أعد ربط الجهاز برمز OTP جديد قبل انتهاء الشهادة لمواصلة إصدار الفواتير."
+
+msgid "Read Only"
+msgstr "للقراءة فقط"
+
+msgid "Read-only"
+msgstr "للقراءة فقط"
+
+msgid "Record Offline Payment"
+msgstr "تسجيل دفعة خارجية"
+
+msgid "Redemptions"
+msgstr "مرات الاستخدام"
+
+msgid "Reference"
+msgstr "المرجع"
+
+msgid "Reference (bank transfer no. etc.)"
+msgstr "المرجع (رقم التحويل البنكي وغيره)"
+
+msgid "Reference Type"
+msgstr "نوع المرجع"
+
+msgid "Region"
+msgstr "المنطقة"
+
+msgid "Region Endpoint (PayTabs)"
+msgstr "رابط المنطقة (PayTabs)"
+
+msgid "Rejected"
+msgstr "مرفوضة"
+
+msgid "Remarks"
+msgstr "ملاحظات"
+
+msgid "Remote Job"
+msgstr "المهمة البعيدة"
+
+msgid "Replay detected"
+msgstr "تم رصد طلب مكرر"
+
+msgid "Report Simplified Invoices Immediately"
+msgstr "الإبلاغ عن الفواتير المبسطة فوراً"
+
+msgid "Reported"
+msgstr "مُبلّغ عنها"
+
+msgid "Reported with Warnings"
+msgstr "مُبلّغ عنها مع تحذيرات"
+
+msgid "Request expired"
+msgstr "انتهت صلاحية الطلب"
+
+msgid "Requesting compliance CSID with OTP"
+msgstr "جارٍ طلب شهادة الامتثال برمز OTP"
+
+msgid "Requesting production CSID"
+msgstr "جارٍ طلب شهادة الإنتاج"
+
+msgid "Require Mobile Number"
+msgstr "رقم الجوال إلزامي"
+
+msgid "Resend to ZATCA"
+msgstr "إعادة الإرسال للهيئة"
+
+msgid "Reserved Subdomains"
+msgstr "النطاقات الفرعية المحجوزة"
+
+msgid "Restore access"
+msgstr "استعادة الوصول"
+
+msgid "Roles"
+msgstr "الأدوار"
+
+msgid "Roles Given To Tenant Admins"
+msgstr "الأدوار الممنوحة لمسؤولي المستأجرين"
+
+msgid "Root Domain"
+msgstr "النطاق الرئيسي"
+
+msgid "Row {0}: item {1} has 0% VAT. Select a ZATCA Exemption Reason (VATEX code) on the invoice."
+msgstr "السطر {0}: الصنف {1} ضريبته 0%. اختر سبب الإعفاء (رمز VATEX) في الفاتورة."
+
+msgid "Running"
+msgstr "قيد التنفيذ"
+
+msgid "SaaS -> ERPNext posting failed for {0}"
+msgstr "فشل ترحيل {0} من المنصة إلى ERPNext"
+
+msgid "SaaS Admin"
+msgstr "مسؤول المنصة"
+
+msgid "SaaS Coupon"
+msgstr "كود خصم المنصة"
+
+msgid "SaaS Customer"
+msgstr "عميل المنصة"
+
+msgid "SaaS Hub"
+msgstr "منصة الاشتراكات"
+
+msgid "SaaS Invoice"
+msgstr "فاتورة اشتراك"
+
+msgid "SaaS Invoice Item"
+msgstr "بند فاتورة اشتراك"
+
+msgid "SaaS Payment"
+msgstr "دفعة اشتراك"
+
+msgid "SaaS Payment Gateway"
+msgstr "بوابة دفع المنصة"
+
+msgid "SaaS Plan"
+msgstr "باقة المنصة"
+
+msgid "SaaS Pool Site"
+msgstr "موقع المجمّع المشترك"
+
+msgid "SaaS Provision Step"
+msgstr "خطوة التجهيز"
+
+msgid "SaaS Settings"
+msgstr "إعدادات المنصة"
+
+msgid "SaaS Signup Request"
+msgstr "طلب تسجيل"
+
+msgid "SaaS Subscription"
+msgstr "اشتراك"
+
+msgid "SaaS Tenant"
+msgstr "مستأجر"
+
+msgid "SaaS Tenant Company"
+msgstr "شركة المستأجر"
+
+msgid "SaaS Wallet Transaction"
+msgstr "حركة المحفظة"
+
+msgid "Sales Invoices"
+msgstr "فواتير المبيعات"
+
+msgid "Sales Taxes Template"
+msgstr "قالب ضرائب المبيعات"
+
+msgid "Sandbox"
+msgstr "بيئة المطورين"
+
+msgid "Sandbox uses the fixed OTP 123345."
+msgstr "بيئة المطورين تستخدم الرمز الثابت 123345."
+
+msgid "Scheme"
+msgstr "البروتوكول"
+
+msgid "Secret / Server Key / Access Token"
+msgstr "المفتاح السري / مفتاح الخادم / رمز الوصول"
+
+msgid "Security"
+msgstr "الأمان"
+
+msgid "Self-hosted Bench"
+msgstr "Bench مستضاف ذاتياً"
+
+msgid "Seller (as registered with ZATCA)"
+msgstr "البائع (كما هو مسجل لدى الهيئة)"
+
+msgid "Seller Address"
+msgstr "عنوان البائع"
+
+msgid "Seller CR Number"
+msgstr "رقم السجل التجاري للبائع"
+
+msgid "Seller Legal Name"
+msgstr "الاسم القانوني للبائع"
+
+msgid "Seller VAT Number"
+msgstr "الرقم الضريبي للبائع"
+
+msgid "Send to ZATCA again"
+msgstr "إعادة الإرسال للهيئة"
+
+msgid "Set a monthly or yearly price, or tick Free Plan"
+msgstr "أدخل سعراً شهرياً أو سنوياً، أو اختر باقة مجانية"
+
+msgid "Setting up company, chart of accounts and ZATCA defaults..."
+msgstr "جارٍ تجهيز الشركة ودليل الحسابات وإعدادات الزكاة..."
+
+msgid "Settings Tenants May Not Change"
+msgstr "إعدادات لا يمكن للمستأجرين تعديلها"
+
+msgid "Setup"
+msgstr "الإعداد"
+
+msgid "Shared Database"
+msgstr "قاعدة بيانات مشتركة"
+
+msgid "Shared Pool"
+msgstr "مجمّع مشترك"
+
+msgid "Shared Pool Isolation"
+msgstr "عزل المجمّع المشترك"
+
+msgid "Shared Secret"
+msgstr "السر المشترك"
+
+msgid "Short Description"
+msgstr "وصف مختصر"
+
+msgid "Short Description (Arabic)"
+msgstr "وصف مختصر (عربي)"
+
+msgid "Show On Pricing Page"
+msgstr "العرض في صفحة الأسعار"
+
+msgid "Shown to customers as <subdomain>.<root domain>"
+msgstr "يظهر للعملاء بالشكل <subdomain>.<root domain>"
+
+msgid "Signed XML"
+msgstr "ملف XML الموقّع"
+
+msgid "Signups are closed"
+msgstr "التسجيل مغلق"
+
+msgid "Simplified"
+msgstr "مبسطة"
+
+msgid "Simulation"
+msgstr "بيئة المحاكاة"
+
+msgid "Site Administrator Password"
+msgstr "كلمة مرور مدير الموقع"
+
+msgid "Site Name"
+msgstr "اسم الموقع"
+
+msgid "Site Plan"
+msgstr "باقة الموقع"
+
+msgid "Site Suffix"
+msgstr "لاحقة الموقع"
+
+msgid "Site URL"
+msgstr "رابط الموقع"
+
+msgid "Site not linked"
+msgstr "الموقع غير مربوط"
+
+msgid "Site {0} requested"
+msgstr "تم طلب الموقع {0}"
+
+msgid "Skipped"
+msgstr "تم التخطي"
+
+msgid "Sort Order"
+msgstr "ترتيب الفرز"
+
+msgid "Standalone"
+msgstr "مستقل"
+
+msgid "Standalone: only the ZATCA (Fatoora) features are active."
+msgstr "مستقل: مزايا الفوترة الإلكترونية (فاتورة) فقط مفعّلة."
+
+msgid "Standard"
+msgstr "قياسية"
+
+msgid "Start / Retry Provisioning"
+msgstr "بدء / إعادة التجهيز"
+
+msgid "Started"
+msgstr "بدأ"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Step"
+msgstr "الخطوة"
+
+msgid "Steps"
+msgstr "الخطوات"
+
+msgid "Storage (MB)"
+msgstr "التخزين (ميجابايت)"
+
+msgid "Street"
+msgstr "الشارع"
+
+msgid "Subdomain"
+msgstr "النطاق الفرعي"
+
+msgid "Subdomain already taken"
+msgstr "النطاق الفرعي محجوز مسبقاً"
+
+msgid "Subdomain must be 4-32 characters: lowercase letters, digits and hyphens, starting with a letter."
+msgstr "يجب أن يكون النطاق الفرعي من 4 إلى 32 حرفاً: أحرف إنجليزية صغيرة وأرقام وشرطات، ويبدأ بحرف."
+
+msgid "Subscription"
+msgstr "الاشتراك"
+
+msgid "Subscription Item"
+msgstr "صنف الاشتراك"
+
+msgid "Subscription suspended"
+msgstr "الاشتراك موقوف"
+
+msgid "Support Email"
+msgstr "بريد الدعم"
+
+msgid "Suspended"
+msgstr "موقوف"
+
+msgid "Synced On"
+msgstr "تاريخ المزامنة"
+
+msgid "Tax Details"
+msgstr "البيانات الضريبية"
+
+msgid "Team"
+msgstr "الفريق"
+
+msgid "Tenancy"
+msgstr "الاستضافة"
+
+msgid "Tenancy Mode"
+msgstr "نوع الاستضافة"
+
+msgid "Tenant"
+msgstr "المستأجر"
+
+msgid "Tenant Admin"
+msgstr "مسؤول المستأجر"
+
+msgid "Tenant ID"
+msgstr "معرّف المستأجر"
+
+msgid "Tenants"
+msgstr "المستأجرون"
+
+msgid "Terms URL"
+msgstr "رابط الشروط"
+
+msgid "Test Mode"
+msgstr "وضع الاختبار"
+
+msgid "The code expires in {0} minutes. If you did not request it, ignore this email."
+msgstr "تنتهي صلاحية الرمز خلال {0} دقائق. إن لم تطلبه فتجاهل هذه الرسالة."
+
+msgid "This Site As Tenant"
+msgstr "هذا الموقع كمستأجر"
+
+msgid "This device has signed invoices and cannot be deleted."
+msgstr "هذا الجهاز لديه فواتير موقّعة ولا يمكن حذفه."
+
+msgid "This email already has an account"
+msgstr "لهذا البريد حساب مسبقاً"
+
+msgid "This email is already registered. Please log in."
+msgstr "هذا البريد مسجل مسبقاً. يرجى تسجيل الدخول."
+
+msgid "This invoice was already {0} by ZATCA and cannot be cancelled. Issue a Credit Note (Return) instead."
+msgstr "هذه الفاتورة {0} لدى الهيئة ولا يمكن إلغاؤها. أصدر إشعاراً دائناً (مرتجع) بدلاً من ذلك."
+
+msgid "This plan is not available for your hosting type"
+msgstr "هذه الباقة غير متاحة لنوع استضافتك"
+
+msgid "This site hosts many customer companies in one database. Paste the shared secret into the SaaS Pool Site record on the control plane."
+msgstr "يستضيف هذا الموقع شركات عملاء متعددة في قاعدة بيانات واحدة. الصق السر المشترك في سجل موقع المجمّع على لوحة التحكم المركزية."
+
+msgid "This site is already linked to tenant {0}"
+msgstr "هذا الموقع مربوط مسبقاً بالمستأجر {0}"
+
+msgid "This site is not a shared pool"
+msgstr "هذا الموقع ليس مجمّعاً مشتركاً"
+
+msgid "This site is not linked to a control plane"
+msgstr "هذا الموقع غير مربوط بلوحة تحكم مركزية"
+
+msgid "This site is one customer's ERP, managed by {0}."
+msgstr "هذا الموقع هو نظام أحد العملاء، ويُدار بواسطة {0}."
+
+msgid "This site sells plans, takes payments and provisions customer ERPs. Customers sign up at <a href='/saas'>/saas</a>."
+msgstr "يبيع هذا الموقع الباقات ويستلم المدفوعات ويجهّز أنظمة العملاء. يسجّل العملاء من <a href='/saas'>/saas</a>."
+
+msgid "This subdomain is reserved"
+msgstr "هذا النطاق الفرعي محجوز"
+
+msgid "Tip: keep a wallet balance and renewals are paid automatically."
+msgstr "نصيحة: احتفظ برصيد في المحفظة لتُدفع التجديدات تلقائياً."
+
+msgid "Too many attempts. Request a new code."
+msgstr "محاولات كثيرة. اطلب رمزاً جديداً."
+
+msgid "Top-up amount must be between 10 and 100,000"
+msgstr "يجب أن يكون مبلغ الشحن بين 10 و100,000"
+
+msgid "Total With VAT"
+msgstr "الإجمالي شامل الضريبة"
+
+msgid "Totals"
+msgstr "الإجماليات"
+
+msgid "Treat As Standard (B2B) When"
+msgstr "اعتبارها قياسية (بين المنشآت) عندما"
+
+msgid "Trial"
+msgstr "تجربة"
+
+msgid "Trial Days"
+msgstr "أيام التجربة"
+
+msgid "Trial Ends"
+msgstr "تنتهي التجربة"
+
+msgid "Trial: {0} days left on the {1} plan."
+msgstr "تجربة: متبقٍ {0} يوماً على باقة {1}."
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "Unknown tenant {0}"
+msgstr "مستأجر غير معروف {0}"
+
+msgid "Unpaid"
+msgstr "غير مدفوعة"
+
+msgid "Upgrade"
+msgstr "ترقية"
+
+msgid "Upgrade to {0} for remaining {1} days"
+msgstr "ترقية إلى {0} للأيام المتبقية ({1} يوماً)"
+
+msgid "Usage"
+msgstr "الاستخدام"
+
+msgid "Use MADA on a separate gateway record with the mada entity ID"
+msgstr "استخدم مدى في سجل بوابة منفصل بمعرّف كيان مدى"
+
+msgid "Use the wallet API (or 'Adjust Wallet' on the customer) to post wallet transactions."
+msgstr "استخدم واجهة المحفظة (أو \"تعديل المحفظة\" من العميل) لتسجيل حركات المحفظة."
+
+msgid "User"
+msgstr "المستخدم"
+
+msgid "User limit reached"
+msgstr "تم بلوغ الحد الأقصى للمستخدمين"
+
+msgid "User not found or disabled"
+msgstr "المستخدم غير موجود أو معطّل"
+
+msgid "Users"
+msgstr "المستخدمون"
+
+msgid "VAT"
+msgstr "ضريبة القيمة المضافة"
+
+msgid "VAT %"
+msgstr "نسبة الضريبة %"
+
+msgid "VAT Exemption Reason (for 0% lines)"
+msgstr "سبب الإعفاء الضريبي (لبنود 0%)"
+
+msgid "VAT Number"
+msgstr "الرقم الضريبي"
+
+msgid "VAT Number (15 digits)"
+msgstr "الرقم الضريبي (15 رقماً)"
+
+msgid "VAT Rate %"
+msgstr "نسبة ضريبة القيمة المضافة %"
+
+msgid "VAT number must be 15 digits, starting and ending with 3"
+msgstr "يجب أن يتكون الرقم الضريبي من 15 رقماً يبدأ وينتهي بالرقم 3"
+
+msgid "VAT number must be 15 digits, starting and ending with 3."
+msgstr "يجب أن يتكون الرقم الضريبي من 15 رقماً يبدأ وينتهي بالرقم 3."
+
+msgid "VAT number or other ID (Customer > ZATCA ID)"
+msgstr "الرقم الضريبي أو معرّف آخر (العميل > معرّف الزكاة)"
+
+msgid "VAT number, environment and invoice types are locked after onboarding. Create a new device instead."
+msgstr "الرقم الضريبي والبيئة وأنواع الفواتير مقفلة بعد الربط. أنشئ جهازاً جديداً بدلاً من ذلك."
+
+msgid "Valid From"
+msgstr "صالح من"
+
+msgid "Valid Till"
+msgstr "صالح حتى"
+
+msgid "Valid Until"
+msgstr "صالح حتى"
+
+msgid "Value for the X-Press-Team header"
+msgstr "قيمة ترويسة X-Press-Team"
+
+msgid "Verified"
+msgstr "تم التحقق"
+
+msgid "View"
+msgstr "عرض"
+
+msgid "View invoices"
+msgstr "عرض الفواتير"
+
+msgid "Wallet"
+msgstr "المحفظة"
+
+msgid "Wallet Adjustment"
+msgstr "تعديل المحفظة"
+
+msgid "Wallet Balance"
+msgstr "رصيد المحفظة"
+
+msgid "Wallet Ledger"
+msgstr "دفتر المحفظة"
+
+msgid "Wallet Top-up"
+msgstr "شحن المحفظة"
+
+msgid "Wallet amount must be positive"
+msgstr "يجب أن يكون مبلغ المحفظة موجباً"
+
+msgid "Wallet top-up"
+msgstr "شحن المحفظة"
+
+msgid "Wallet transactions are immutable"
+msgstr "لا يمكن تعديل حركات المحفظة"
+
+msgid "Wallet transactions cannot be deleted"
+msgstr "لا يمكن حذف حركات المحفظة"
+
+msgid "We received your payment for invoice {0}: {1} {2} (incl. VAT {3})."
+msgstr "استلمنا دفعتك للفاتورة {0}: {1} {2} (منها ضريبة {3})."
+
+msgid "Yearly"
+msgstr "سنوي"
+
+msgid "Yearly Price"
+msgstr "السعر السنوي"
+
+msgid "You already have companies being set up. Please wait for them to finish."
+msgstr "لديك شركات قيد التجهيز. يرجى الانتظار حتى تكتمل."
+
+msgid "You cannot disable yourself"
+msgstr "لا يمكنك تعطيل حسابك"
+
+msgid "Your ERP for {0} is ready."
+msgstr "نظام {0} جاهز."
+
+msgid "Your ERP has been suspended"
+msgstr "تم إيقاف نظامك"
+
+msgid "Your ERP has been suspended because an invoice is overdue. Your data is safe - pay the open invoice and access is restored immediately."
+msgstr "تم إيقاف نظامك بسبب فاتورة متأخرة. بياناتك محفوظة، وسيعود الوصول فور سداد الفاتورة."
+
+msgid "Your ERP is not ready yet"
+msgstr "نظامك غير جاهز بعد"
+
+msgid "Your ERP is ready"
+msgstr "نظامك جاهز"
+
+msgid "Your free trial ends on {0}. Add a payment or top up your wallet to keep working without interruption."
+msgstr "تنتهي تجربتك المجانية في {0}. ادفع أو اشحن محفظتك لمواصلة العمل دون انقطاع."
+
+msgid "Your subscription ended - data is read-only."
+msgstr "انتهى اشتراكك، والبيانات للقراءة فقط."
+
+msgid "Your subscription is suspended."
+msgstr "اشتراكك موقوف."
+
+msgid "Your subscription is suspended. Renew it to continue: {0}"
+msgstr "اشتراكك موقوف. جدّده للمتابعة: {0}"
+
+msgid "Your subscription is {0}. Data is read-only until it is renewed."
+msgstr "حالة اشتراكك: {0}. البيانات للقراءة فقط حتى التجديد."
+
+msgid "Your subscription renews in {0} days."
+msgstr "يتجدد اشتراكك خلال {0} يوماً."
+
+msgid "Your trial ends on {0}"
+msgstr "تنتهي تجربتك في {0}"
+
+msgid "Your trial has ended."
+msgstr "انتهت فترة التجربة."
+
+msgid "Your verification code is"
+msgstr "رمز التحقق الخاص بك هو"
+
+msgid "Your {0} plan allows {1} companies. Upgrade your plan to add more."
+msgstr "باقة {0} تسمح بـ {1} شركات. رقِّ باقتك لإضافة المزيد."
+
+msgid "Your {0} plan allows {1} users. Upgrade your plan to add more."
+msgstr "باقة {0} تسمح بـ {1} مستخدمين. رقِّ باقتك لإضافة المزيد."
+
+msgid "ZATCA"
+msgstr "هيئة الزكاة والضريبة والجمارك"
+
+msgid "ZATCA (Fatoora)"
+msgstr "الفوترة الإلكترونية (فاتورة)"
+
+msgid "ZATCA - buyer details missing"
+msgstr "الزكاة - بيانات المشتري ناقصة"
+
+msgid "ZATCA Buyer ID Number"
+msgstr "رقم معرّف المشتري (الزكاة)"
+
+msgid "ZATCA Buyer ID Type"
+msgstr "نوع معرّف المشتري (الزكاة)"
+
+msgid "ZATCA E-Invoicing"
+msgstr "الفوترة الإلكترونية"
+
+msgid "ZATCA Environment"
+msgstr "بيئة الهيئة"
+
+msgid "ZATCA Invoice Type"
+msgstr "نوع فاتورة الزكاة"
+
+msgid "ZATCA Log"
+msgstr "سجل الزكاة"
+
+msgid "ZATCA Payment Means"
+msgstr "وسيلة الدفع (الزكاة)"
+
+msgid "ZATCA QR"
+msgstr "رمز QR للزكاة"
+
+msgid "ZATCA QR (Phase 1 TLV)"
+msgstr "رمز QR للزكاة (المرحلة الأولى)"
+
+msgid "ZATCA Record"
+msgstr "سجل الزكاة"
+
+msgid "ZATCA Response"
+msgstr "رد الهيئة"
+
+msgid "ZATCA Status"
+msgstr "حالة الزكاة"
+
+msgid "ZATCA UUID"
+msgstr "المعرّف الفريد (الزكاة)"
+
+msgid "ZATCA certificate for {0} expires on {1}"
+msgstr "شهادة الزكاة للجهاز {0} تنتهي في {1}"
+
+msgid "ZATCA clearance failed: {0}"
+msgstr "فشل التخليص لدى الهيئة: {0}"
+
+msgid "ZATCA device {0} is not onboarded yet (status: {1}). Open it and click 'Connect to ZATCA'."
+msgstr "جهاز الزكاة {0} غير مربوط بعد (الحالة: {1}). افتحه واضغط \"الربط مع هيئة الزكاة\"."
+
+msgid "ZATCA onboarding failed"
+msgstr "فشل الربط مع الهيئة"
+
+msgid "ZATCA send failed"
+msgstr "فشل الإرسال للهيئة"
+
+msgid "ZATCA: {0}"
+msgstr "الزكاة: {0}"
+
+msgid "a control plane"
+msgstr "لوحة تحكم مركزية"
+
+msgid "building number"
+msgstr "رقم المبنى"
+
+msgid "city"
+msgstr "المدينة"
+
+msgid "customer name"
+msgstr "اسم العميل"
+
+msgid "district"
+msgstr "الحي"
+
+msgid "nginx not regenerated ({0}). With a wildcard server block this is not required."
+msgstr "لم يُعَد إنشاء إعدادات nginx ({0}). مع إعداد خادم شامل لا يلزم ذلك."
+
+msgid "postal code"
+msgstr "الرمز البريدي"
+
+msgid "street (Address Line 1)"
+msgstr "الشارع (سطر العنوان 1)"
+
+msgid "tenant_id missing"
+msgstr "معرّف المستأجر مفقود"
+
+msgid "{0} opened the tenant ERP via support login"
+msgstr "فتح {0} نظام المستأجر عبر دخول الدعم"
+
+msgid "{0} plan - {1} ({2} to {3})"
+msgstr "باقة {0} - {1} (من {2} إلى {3})"
+

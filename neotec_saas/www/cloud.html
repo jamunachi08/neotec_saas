@@ -1,0 +1,190 @@
+{% extends "templates/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block head_include %}{% include "templates/includes/nsaas_head.html" %}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="ns-body" style="min-height:100vh">
+{% include "templates/includes/nsaas_shell.html" %}
+<div class="ns-wrap" style="padding-bottom:60px">
+	<div class="ns-dash-head">
+		<div><h1 style="margin:0;font-size:26px" id="hello"></h1><div class="ns-muted" id="sub-hello"></div></div>
+		<a class="ns-btn ns-btn-primary" href="/signup" data-i18n="new_company">Add company</a>
+	</div>
+	<div class="ns-kpis">
+		<div class="ns-kpi"><div class="l" data-i18n="wallet_bal">Wallet balance</div><div class="v" id="k-wallet">–</div>
+			<button class="ns-btn ns-btn-ghost ns-btn-sm ns-mt" id="btn-topup" data-i18n="topup">Top up</button></div>
+		<div class="ns-kpi"><div class="l" data-i18n="companies_h">Companies</div><div class="v" id="k-ten">–</div></div>
+		<div class="ns-kpi"><div class="l" data-i18n="invoices">Open invoices</div><div class="v" id="k-due">–</div></div>
+	</div>
+	<div class="ns-tabs">
+		<button class="on" data-tab="t-companies" data-i18n="companies_h">My companies</button>
+		<button data-tab="t-invoices" data-i18n="invoices">Invoices</button>
+		<button data-tab="t-wallet" data-i18n="wallet_h">Wallet</button>
+		<button data-tab="t-profile" data-i18n="profile">Profile</button>
+	</div>
+	<div id="t-companies"></div>
+	<div id="t-invoices" hidden></div>
+	<div id="t-wallet" hidden></div>
+	<div id="t-profile" hidden>
+		<form class="ns-card" id="fprof" style="max-width:640px">
+			<div class="ns-row">
+				<div class="ns-field"><label data-i18n="full_name"></label><input class="ns-input" name="full_name"></div>
+				<div class="ns-field"><label data-i18n="mobile"></label><input class="ns-input" name="mobile" dir="ltr"></div>
+			</div>
+			<div class="ns-row">
+				<div class="ns-field"><label data-i18n="company_name"></label><input class="ns-input" name="company_name"></div>
+				<div class="ns-field"><label data-i18n="vat"></label><input class="ns-input" name="vat_number" dir="ltr"></div>
+			</div>
+			<div class="ns-field"><label data-i18n="cr"></label><input class="ns-input" name="cr_number" dir="ltr"></div>
+			<button class="ns-btn ns-btn-primary" data-i18n="save">Save</button>
+		</form>
+	</div>
+</div>
+</div>
+{% if bank %}
+<template id="bank-tpl">
+	<h3 data-i18n="bank_title">Bank transfer details</h3>
+	<p><b>{{ bank.name }}</b> · <span class="amt" data-v="{{ bank.amount }}"></span></p>
+	<div class="ns-pre">{{ bank.details or "" }}</div>
+	<p class="ns-muted ns-mt" data-i18n="bank_note"></p>
+	<button class="ns-btn ns-btn-primary ns-block" onclick="NS.closeModal()" data-i18n="close">Close</button>
+</template>
+{% endif %}
+<script>
+(function () {
+	let D = null;
+	const q = new URLSearchParams(location.search);
+
+	document.querySelectorAll(".ns-tabs button").forEach((b) => b.addEventListener("click", () => {
+		document.querySelectorAll(".ns-tabs button").forEach((x) => x.classList.toggle("on", x === b));
+		["t-companies", "t-invoices", "t-wallet", "t-profile"].forEach((id) => (document.getElementById(id).hidden = id !== b.dataset.tab));
+	}));
+
+	const pill = (s) => `<span class="ns-pill ${NS.esc(s)}">${NS.esc(s)}</span>`;
+	const planName = (p) => { const x = D.plans.find((y) => y.name === p); return x ? (NS.lang === "ar" ? x.plan_name_ar || x.plan_name : x.plan_name) : p || ""; };
+
+	function render() {
+		if (!D) return;
+		const c = D.customer;
+		document.getElementById("hello").textContent = (NS.lang === "ar" ? "مرحباً " : "Hello ") + (c.full_name || "");
+		document.getElementById("sub-hello").textContent = c.email;
+		document.getElementById("k-wallet").textContent = NS.money(c.wallet_balance);
+		document.getElementById("k-ten").textContent = D.tenants.length;
+		document.getElementById("k-due").textContent = D.invoices.filter((i) => ["Unpaid", "Overdue"].includes(i.status)).length;
+
+		// companies
+		document.getElementById("t-companies").innerHTML = D.tenants.length ? D.tenants.map((t) => {
+			const s = t.sub || {};
+			const until = s.status === "Trial" ? `${NS.t("trial_ends")}: ${s.trial_end || "-"}` : s.next_billing_date ? `${NS.t("renews")}: ${s.next_billing_date}` : "";
+			const steps = (t.steps || []).map((x) => `<li><span class="ns-dot ${x.status}"></span><div><div>${NS.esc(x.step)}</div>${x.message ? `<div class="m">${NS.esc(x.message)}</div>` : ""}</div></li>`).join("");
+			return `<div class="ns-tenant">
+				<div class="ns-tenant-head"><div><h3>${NS.esc(t.company_name)}</h3>
+					<div class="ns-meta"><span dir="ltr">${NS.esc(t.site_url || t.subdomain)}</span><span>${NS.t("plan_l")}: <b>${NS.esc(planName(t.plan))}</b></span><span>${NS.esc(until)}</span>
+					${s.pending_plan ? `<span>→ ${NS.esc(planName(s.pending_plan))}</span>` : ""}</div></div>
+					<div>${pill(t.status)} ${s.status && s.status !== t.status ? pill(s.status) : ""}</div></div>
+				${steps ? `<ul class="ns-plist ns-mt">${steps}</ul>` : ""}
+				<div class="ns-actions">
+					${["Active", "Suspended"].includes(t.status) ? `<button class="ns-btn ns-btn-primary ns-btn-sm" data-open="${t.name}">${NS.t("open_erp")}</button>` : ""}
+					${s.name ? `<button class="ns-btn ns-btn-ghost ns-btn-sm" data-plan="${s.name}" data-tenant="${t.name}">${NS.t("change_plan")}</button>
+					<button class="ns-btn ns-btn-ghost ns-btn-sm" data-renew="${s.name}" data-v="${s.auto_renew ? 0 : 1}">${NS.t("auto_renew")}: ${NS.t(s.auto_renew ? "on" : "off")}</button>` : ""}
+				</div></div>`;
+		}).join("") : `<p class="ns-muted">${NS.t("nothing")}</p>`;
+
+		// invoices
+		document.getElementById("t-invoices").innerHTML = D.invoices.length ? `<table class="ns-table"><thead><tr><th>#</th><th>${NS.t("date")}</th><th>${NS.t("due")}</th><th>${NS.t("total")}</th><th>${NS.t("status")}</th><th></th></tr></thead><tbody>` +
+			D.invoices.map((i) => `<tr><td>${NS.esc(i.name)}</td><td>${i.posting_date || ""}</td><td>${i.due_date || ""}</td><td>${NS.money(i.grand_total, i.currency)}</td><td>${pill(i.status)}</td>
+				<td style="white-space:nowrap">${["Unpaid", "Overdue"].includes(i.status) ? `<button class="ns-btn ns-btn-primary ns-btn-sm" data-pay="${i.name}" data-amt="${i.grand_total}">${NS.t("pay")}</button> ` : ""}
+				<button class="ns-btn ns-btn-ghost ns-btn-sm" data-view="${i.name}">${NS.t("view")}</button></td></tr>`).join("") + "</tbody></table>"
+			: `<p class="ns-muted">${NS.t("nothing")}</p>`;
+
+		// wallet
+		document.getElementById("t-wallet").innerHTML = D.wallet.length ? `<table class="ns-table"><thead><tr><th>${NS.t("date")}</th><th>${NS.t("type")}</th><th>${NS.t("amount")}</th><th>${NS.t("balance")}</th><th>${NS.t("remarks")}</th></tr></thead><tbody>` +
+			D.wallet.map((w) => `<tr><td>${(w.posting_datetime || "").slice(0, 16)}</td><td>${NS.esc(w.transaction_type)}</td><td>${NS.money(w.amount)}</td><td>${NS.money(w.balance_after)}</td><td>${NS.esc(w.remarks || "")}</td></tr>`).join("") + "</tbody></table>"
+			: `<p class="ns-muted">${NS.t("nothing")}</p>`;
+
+		const f = document.getElementById("fprof");
+		["full_name", "mobile", "company_name", "vat_number", "cr_number"].forEach((k) => { if (document.activeElement !== f[k]) f[k].value = c[k] || ""; });
+		bind();
+	}
+
+	function gatewayPicker(includeWallet, amount) {
+		const opts = D.gateways.map((g, i) => `<label><input type="radio" name="gw" value="${NS.esc(g.name)}" ${i === 0 && !includeWallet ? "checked" : ""}><div><div class="t">${NS.esc(NS.lang === "ar" ? g.display_name_ar || g.display_name : g.display_name || g.name)}</div></div></label>`);
+		if (includeWallet && +D.customer.wallet_balance >= +amount) opts.unshift(`<label><input type="radio" name="gw" value="__wallet" checked><div><div class="t">${NS.t("wallet")}</div><div class="s">${NS.money(D.customer.wallet_balance)}</div></div></label>`);
+		return `<div class="ns-pick">${opts.join("")}</div>`;
+	}
+
+	function bind() {
+		document.querySelectorAll("[data-open]").forEach((b) => (b.onclick = async () => {
+			NS.busy(b, true);
+			try { const r = await NS.api("neotec_saas.saas_hub.api.account.open_erp", { tenant: b.dataset.open }); window.open(r.url, "_blank"); }
+			catch (x) { NS.toast(x.message); } finally { NS.busy(b, false); }
+		}));
+		document.querySelectorAll("[data-renew]").forEach((b) => (b.onclick = async () => {
+			await NS.api("neotec_saas.saas_hub.api.account.set_auto_renew", { subscription: b.dataset.renew, auto_renew: b.dataset.v }).catch((x) => NS.toast(x.message));
+			load();
+		}));
+		document.querySelectorAll("[data-pay]").forEach((b) => (b.onclick = () => {
+			const m = NS.modal(`<h3>${NS.t("pay_title")}</h3><p>${NS.t("total")}: <b>${NS.money(b.dataset.amt)}</b></p>${gatewayPicker(true, b.dataset.amt)}<div class="ns-err" id="merr"></div><button class="ns-btn ns-btn-primary ns-block ns-mt" id="mgo">${NS.t("pay_now")}</button>`);
+			m.querySelector("#mgo").onclick = async (ev) => {
+				const gw = (m.querySelector("input:checked") || {}).value; if (!gw) return; NS.busy(ev.target, true);
+				try {
+					const r = await NS.api("neotec_saas.saas_hub.api.account.pay_invoice", gw === "__wallet" ? { invoice: b.dataset.pay, use_wallet: 1 } : { invoice: b.dataset.pay, gateway: gw });
+					if (r.redirect) location.href = r.redirect; else { NS.closeModal(); NS.toast(NS.t("paid_ok")); load(); }
+				} catch (x) { NS.showErr(m.querySelector("#merr"), x); NS.busy(ev.target, false); }
+			};
+		}));
+		document.querySelectorAll("[data-view]").forEach((b) => (b.onclick = async () => {
+			const html = await NS.api("neotec_saas.saas_hub.api.account.invoice_print", { invoice: b.dataset.view }, "GET");
+			const w = window.open("", "_blank"); w.document.write(html); w.document.close();
+		}));
+		document.querySelectorAll("[data-plan]").forEach((b) => (b.onclick = () => {
+			const t = D.tenants.find((x) => x.name === b.dataset.tenant) || {};
+			const opts = D.plans.filter((p) => p.tenancy_modes === "Both" || p.tenancy_modes === t.tenancy_mode)
+				.map((p) => `<label><input type="radio" name="np" value="${NS.esc(p.name)}" ${p.name === t.plan ? "checked" : ""}><div><div class="t">${NS.esc(NS.lang === "ar" ? p.plan_name_ar || p.plan_name : p.plan_name)}</div><div class="s">${NS.money(p.monthly_price)} ${NS.t("per_month")}</div></div></label>`).join("");
+			const m = NS.modal(`<h3>${NS.t("change_plan")}</h3><div class="ns-pick">${opts}</div>
+				<div class="ns-field ns-mt"><label>${NS.t("cycle")}</label><select class="ns-select" id="ncyc"><option value="Monthly">${NS.t("monthly")}</option><option value="Yearly" ${(t.sub || {}).billing_cycle === "Yearly" ? "selected" : ""}>${NS.t("yearly")}</option></select></div>
+				<p class="ns-muted">${NS.t("upgrade_note")}</p><div class="ns-err" id="merr"></div>
+				<button class="ns-btn ns-btn-primary ns-block" id="mgo">${NS.t("continue")}</button>`);
+			m.querySelector("#mgo").onclick = async (ev) => {
+				NS.busy(ev.target, true);
+				try {
+					const r = await NS.api("neotec_saas.saas_hub.api.account.change_plan", { subscription: b.dataset.plan, plan: m.querySelector("input:checked").value, billing_cycle: m.querySelector("#ncyc").value });
+					NS.closeModal(); NS.toast(r.invoice ? `${r.invoice}: ${NS.money(r.amount)}` : NS.t("saved")); load();
+					if (r.invoice && r.status !== "Paid") document.querySelector('[data-tab="t-invoices"]').click();
+				} catch (x) { NS.showErr(m.querySelector("#merr"), x); NS.busy(ev.target, false); }
+			};
+		}));
+	}
+
+	document.getElementById("btn-topup").onclick = () => {
+		const m = NS.modal(`<h3>${NS.t("topup")}</h3><div class="ns-field"><label>${NS.t("amount")}</label><input class="ns-input" id="tamt" type="number" min="10" step="1" value="500" dir="ltr"></div>${gatewayPicker(false)}<div class="ns-err" id="merr"></div><button class="ns-btn ns-btn-primary ns-block ns-mt" id="mgo">${NS.t("continue")}</button>`);
+		m.querySelector("#mgo").onclick = async (ev) => {
+			const gw = (m.querySelector("input:checked") || {}).value; if (!gw) return; NS.busy(ev.target, true);
+			try { const r = await NS.api("neotec_saas.saas_hub.api.account.topup", { amount: m.querySelector("#tamt").value, gateway: gw }); location.href = r.redirect; }
+			catch (x) { NS.showErr(m.querySelector("#merr"), x); NS.busy(ev.target, false); }
+		};
+	};
+
+	document.getElementById("fprof").addEventListener("submit", async (e) => {
+		e.preventDefault();
+		try { await NS.api("neotec_saas.saas_hub.api.account.update_profile", Object.fromEntries(new FormData(e.target))); NS.toast(NS.t("saved")); load(); }
+		catch (x) { NS.toast(x.message); }
+	});
+
+	async function load() {
+		try { D = await NS.api("neotec_saas.saas_hub.api.account.dashboard", {}, "GET"); render(); }
+		catch (x) { NS.toast(x.message); return; }
+		if (D.tenants.some((t) => ["Pending", "Provisioning"].includes(t.status))) setTimeout(load, 8000);
+	}
+	document.addEventListener("ns:lang", render);
+	document.addEventListener("DOMContentLoaded", () => {
+		load();
+		const st = q.get("status");
+		if (st) NS.toast(NS.t(st === "Paid" ? "paid_ok" : st === "Failed" ? "paid_fail" : "paid_pending"), 6000);
+		const tpl = document.getElementById("bank-tpl");
+		if (tpl) { const m = NS.modal(tpl.innerHTML); NS.applyLang(); m.querySelectorAll(".amt").forEach((a) => (a.textContent = NS.money(a.dataset.v))); }
+	});
+})();
+</script>
+{% endblock %}

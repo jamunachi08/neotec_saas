@@ -1,0 +1,398 @@
+{
+ "actions": [],
+ "autoname": "format:EGS-{#####}",
+ "creation": "2026-12-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "device_name",
+  "company",
+  "pos_profile",
+  "is_default",
+  "column_break_1",
+  "phase",
+  "environment",
+  "status",
+  "certificate_expiry",
+  "section_break_1",
+  "seller_name",
+  "vat_number",
+  "crn",
+  "crn_scheme",
+  "column_break_2",
+  "street",
+  "building_no",
+  "additional_no",
+  "district",
+  "city",
+  "postal_code",
+  "section_break_2",
+  "branch_name",
+  "industry",
+  "invoice_types",
+  "column_break_3",
+  "egs_serial",
+  "b2b_rule",
+  "block_on_clearance_failure",
+  "report_immediately",
+  "section_break_3",
+  "icv",
+  "last_invoice_hash",
+  "onboarded_on",
+  "column_break_4",
+  "compliance_request_id",
+  "section_break_4",
+  "csr",
+  "compliance_token",
+  "production_token",
+  "private_key_enc",
+  "compliance_secret_enc",
+  "production_secret_enc",
+  "section_break_5",
+  "onboarding_log"
+ ],
+ "fields": [
+  {
+   "fieldname": "device_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Device Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "description": "Leave empty to use this device for all invoices of the company",
+   "fieldname": "pos_profile",
+   "fieldtype": "Link",
+   "label": "POS Profile (optional)",
+   "options": "POS Profile"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_default",
+   "fieldtype": "Check",
+   "label": "Default Device For Company"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Phase 2 (Integration)",
+   "fieldname": "phase",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Phase",
+   "options": "Phase 2 (Integration)\nPhase 1 (Generation)"
+  },
+  {
+   "default": "Simulation",
+   "fieldname": "environment",
+   "fieldtype": "Select",
+   "label": "ZATCA Environment",
+   "options": "Sandbox\nSimulation\nProduction"
+  },
+  {
+   "default": "Not Onboarded",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Not Onboarded\nCompliance CSID Issued\nCompliance Passed\nActive\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "certificate_expiry",
+   "fieldtype": "Datetime",
+   "label": "Certificate Expires",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Seller (as registered with ZATCA)"
+  },
+  {
+   "fieldname": "seller_name",
+   "fieldtype": "Data",
+   "label": "Seller Legal Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vat_number",
+   "fieldtype": "Data",
+   "label": "VAT Number (15 digits)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "crn",
+   "fieldtype": "Data",
+   "label": "Commercial Registration / Other ID",
+   "reqd": 1
+  },
+  {
+   "default": "CRN",
+   "fieldname": "crn_scheme",
+   "fieldtype": "Select",
+   "label": "ID Type",
+   "options": "CRN\nMOM\nMLS\n700\nSAG\nOTH"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "street",
+   "fieldtype": "Data",
+   "label": "Street",
+   "reqd": 1
+  },
+  {
+   "fieldname": "building_no",
+   "fieldtype": "Data",
+   "label": "Building No (4 digits)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "additional_no",
+   "fieldtype": "Data",
+   "label": "Additional No"
+  },
+  {
+   "fieldname": "district",
+   "fieldtype": "Data",
+   "label": "District",
+   "reqd": 1
+  },
+  {
+   "default": "Riyadh",
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City",
+   "reqd": 1
+  },
+  {
+   "fieldname": "postal_code",
+   "fieldtype": "Data",
+   "label": "Postal Code (5 digits)",
+   "reqd": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "EGS Unit"
+  },
+  {
+   "default": "Main Branch",
+   "fieldname": "branch_name",
+   "fieldtype": "Data",
+   "label": "Branch / Unit Name"
+  },
+  {
+   "default": "Retail",
+   "fieldname": "industry",
+   "fieldtype": "Data",
+   "label": "Industry"
+  },
+  {
+   "default": "1100",
+   "description": "1100 = Standard + Simplified, 1000 = Standard (B2B) only, 0100 = Simplified (B2C) only",
+   "fieldname": "invoice_types",
+   "fieldtype": "Select",
+   "label": "Invoice Types",
+   "options": "1100\n1000\n0100"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "egs_serial",
+   "fieldtype": "Data",
+   "label": "EGS Serial",
+   "read_only": 1
+  },
+  {
+   "default": "Customer has VAT number",
+   "fieldname": "b2b_rule",
+   "fieldtype": "Select",
+   "label": "Treat As Standard (B2B) When",
+   "options": "Customer has VAT number\nCustomer Type is Company"
+  },
+  {
+   "default": "1",
+   "fieldname": "block_on_clearance_failure",
+   "fieldtype": "Check",
+   "label": "Block Submit If Clearance Fails"
+  },
+  {
+   "default": "1",
+   "fieldname": "report_immediately",
+   "fieldtype": "Check",
+   "label": "Report Simplified Invoices Immediately"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Chain"
+  },
+  {
+   "fieldname": "icv",
+   "fieldtype": "Int",
+   "label": "Invoice Counter (ICV)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_invoice_hash",
+   "fieldtype": "Data",
+   "label": "Previous Invoice Hash (PIH)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "onboarded_on",
+   "fieldtype": "Datetime",
+   "label": "Onboarded On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "compliance_request_id",
+   "fieldtype": "Data",
+   "label": "Compliance Request ID",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Credentials",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "csr",
+   "fieldtype": "Long Text",
+   "label": "CSR",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "compliance_token",
+   "fieldtype": "Long Text",
+   "label": "Compliance CSID",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "production_token",
+   "fieldtype": "Long Text",
+   "label": "Production CSID",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "private_key_enc",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Private Key (encrypted)",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "compliance_secret_enc",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Compliance Secret (encrypted)",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "production_secret_enc",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Production Secret (encrypted)",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Onboarding Log"
+  },
+  {
+   "fieldname": "onboarding_log",
+   "fieldtype": "Long Text",
+   "label": "Log",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-09 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fatoora",
+ "name": "Fatoora Device",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fatoora Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "device_name",
+ "track_changes": 1
+}

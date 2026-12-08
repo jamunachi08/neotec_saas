@@ -1,0 +1,98 @@
+{% extends "templates/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block head_include %}{% include "templates/includes/nsaas_head.html" %}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="ns-body">
+{% include "templates/includes/nsaas_shell.html" %}
+
+<header class="ns-hero">
+	<div class="ns-wrap">
+		<h1 data-en="Run your Saudi business on ERPNext — ZATCA-ready in minutes"
+			data-ar="أدِر أعمالك في السعودية على ERPNext — جاهز لهيئة الزكاة خلال دقائق">Run your Saudi business on ERPNext — ZATCA-ready in minutes</h1>
+		<p data-en="Sign up, name your company and start invoicing. Accounting, sales, inventory, POS and HR in Arabic and English, with Fatoora Phase 1 & 2 built in."
+			data-ar="سجّل، أدخل اسم شركتك وابدأ الفوترة. محاسبة ومبيعات ومخزون ونقاط بيع وموارد بشرية بالعربية والإنجليزية، مع الفوترة الإلكترونية (فاتورة) للمرحلتين الأولى والثانية.">Sign up, name your company and start invoicing.</p>
+		<a class="ns-btn ns-btn-primary ns-btn-lg" href="/signup" data-i18n="start_trial">Start free trial</a>
+		<div class="ns-badges">
+			<span class="ns-badge"><b>ZATCA</b> <span data-en="Phase 1 & 2" data-ar="المرحلة 1 و 2">Phase 1 & 2</span></span>
+			<span class="ns-badge"><b>mada</b> · Apple Pay · Visa · STC Pay</span>
+			<span class="ns-badge"><b data-en="Own database" data-ar="قاعدة بيانات مستقلة">Own database</b> <span data-en="or economical shared" data-ar="أو مشتركة اقتصادية">or economical shared</span></span>
+			<span class="ns-badge"><b>عربي</b> / English</span>
+		</div>
+	</div>
+</header>
+
+<section class="ns-section" style="padding-top:20px">
+	<div class="ns-wrap ns-center">
+		<div class="ns-toggle" id="cycle">
+			<button class="on" data-cycle="Monthly" data-i18n="monthly">Monthly</button>
+			<button data-cycle="Yearly"><span data-i18n="yearly">Yearly</span><span class="ns-save" data-i18n="save2">2 months free</span></button>
+		</div>
+		<div class="ns-plans" style="text-align:start">
+			{% for p in plans %}
+			<div class="ns-plan {{ 'hl' if p.highlight else '' }}">
+				{% if p.highlight %}<span class="ns-pop" data-en="Most popular" data-ar="الأكثر طلباً">Most popular</span>{% endif %}
+				<h3 data-en="{{ p.plan_name }}" data-ar="{{ p.plan_name_ar or p.plan_name }}">{{ p.plan_name }}</h3>
+				<div class="ns-desc" data-en="{{ p.description or '' }}" data-ar="{{ p.description_ar or p.description or '' }}">{{ p.description or '' }}</div>
+				<div class="ns-price" data-monthly="{{ p.monthly_price or 0 }}" data-yearly="{{ p.yearly_price or 0 }}" data-free="{{ p.is_free }}">
+					<span class="amt"></span> <small class="per"></small>
+				</div>
+				<div class="ns-vatnote" data-i18n="{{ 'incl_vat' if prices_include_vat else 'excl_vat' }}"></div>
+				<div class="ns-limits">
+					<span class="ns-chip">{{ p.max_users }} <span data-i18n="users">users</span></span>
+					<span class="ns-chip">{{ p.max_companies }} <span data-i18n="companies">companies</span></span>
+					<span class="ns-chip">{{ (p.max_storage_mb / 1024)|round(0)|int }} <span data-i18n="storage">GB</span></span>
+				</div>
+				<ul class="feat" data-lang="en">{% for f in p.features_en_list %}<li>{{ f }}</li>{% endfor %}</ul>
+				<ul class="feat" data-lang="ar" style="display:none">{% for f in p.features_ar_list or p.features_en_list %}<li>{{ f }}</li>{% endfor %}</ul>
+				<a class="ns-btn {{ 'ns-btn-primary' if p.highlight else 'ns-btn-ghost' }} ns-block plan-link" href="/signup?plan={{ p.name|urlencode }}" data-i18n="start_trial">Start free trial</a>
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+</section>
+
+<section class="ns-section" style="background:#fff">
+	<div class="ns-wrap">
+		<h2 data-en="Live in three steps" data-ar="ابدأ في ثلاث خطوات">Live in three steps</h2>
+		<div class="ns-steps3">
+			<div class="ns-step3"><div class="n">1</div><b data-en="Create your account" data-ar="أنشئ حسابك">Create your account</b>
+				<p class="ns-muted" data-en="Email, mobile and a password. We verify your email with a one-time code." data-ar="البريد والجوال وكلمة المرور، ونتحقق من بريدك برمز لمرة واحدة.">Email, mobile and a password.</p></div>
+			<div class="ns-step3"><div class="n">2</div><b data-en="Name your company" data-ar="أدخل اسم شركتك">Name your company</b>
+				<p class="ns-muted" data-en="Pick a plan and an address. Chart of accounts, VAT 15% and ZATCA settings are prepared for you." data-ar="اختر الباقة والعنوان. نجهز دليل الحسابات وضريبة 15% وإعدادات هيئة الزكاة تلقائياً.">Pick a plan and an address.</p></div>
+			<div class="ns-step3"><div class="n">3</div><b data-en="Connect ZATCA & invoice" data-ar="اربط فاتورة وابدأ الفوترة">Connect ZATCA & invoice</b>
+				<p class="ns-muted" data-en="Paste the OTP from the Fatoora portal once. Every invoice is then signed, cleared or reported automatically." data-ar="الصق رمز OTP من بوابة فاتورة مرة واحدة، وبعدها تُوقّع كل فاتورة وتُعتمد أو يُبلّغ عنها تلقائياً.">Paste the OTP once.</p></div>
+		</div>
+	</div>
+</section>
+
+<footer class="ns-footer"><div class="ns-wrap">
+	<span>© {{ frappe.utils.nowdate()[:4] }} {{ brand }}</span>
+	<span><a href="{{ terms_url }}">Terms</a> · <a href="{{ privacy_url }}">Privacy</a>{% if support_email %} · <a href="mailto:{{ support_email }}">{{ support_email }}</a>{% endif %}</span>
+</div></footer>
+</div>
+<script>
+(function () {
+	let cycle = "Monthly";
+	function render() {
+		document.querySelectorAll(".ns-price").forEach((el) => {
+			const free = el.dataset.free === "1";
+			const v = cycle === "Yearly" ? el.dataset.yearly : el.dataset.monthly;
+			el.querySelector(".amt").textContent = free ? NS.t("free") : NS.money(v);
+			el.querySelector(".per").textContent = free ? "" : NS.t(cycle === "Yearly" ? "per_year" : "per_month");
+		});
+		document.querySelectorAll(".plan-link").forEach((a) => {
+			const u = new URL(a.href, location.origin); u.searchParams.set("cycle", cycle); a.href = u.pathname + u.search;
+		});
+		document.querySelectorAll("ul.feat").forEach((ul) => (ul.style.display = ul.dataset.lang === NS.lang ? "" : "none"));
+	}
+	document.querySelectorAll("#cycle button").forEach((b) => b.addEventListener("click", () => {
+		document.querySelectorAll("#cycle button").forEach((x) => x.classList.remove("on"));
+		b.classList.add("on"); cycle = b.dataset.cycle; render();
+	}));
+	document.addEventListener("ns:lang", render);
+	document.addEventListener("DOMContentLoaded", render);
+})();
+</script>
+{% endblock %}

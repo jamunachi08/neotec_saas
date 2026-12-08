@@ -1,0 +1,15 @@
+<nav class="ns-nav">
+	<div class="ns-wrap">
+		<a class="ns-logo" href="/saas"><i></i><span data-en="{{ brand }}" data-ar="{{ brand_ar }}">{{ brand }}</span></a>
+		<div class="ns-nav-actions">
+			<button class="ns-btn ns-btn-ghost ns-btn-sm" data-lang-toggle data-i18n="lang_switch">العربية</button>
+			{% if logged_in %}
+			<a class="ns-btn ns-btn-ghost ns-btn-sm ns-hide-sm" href="/cloud" data-i18n="my_account">My account</a>
+			<a class="ns-btn ns-btn-ghost ns-btn-sm" href="/api/method/logout?redirect-to=/saas" data-i18n="logout">Log out</a>
+			{% else %}
+			<a class="ns-btn ns-btn-ghost ns-btn-sm" href="/login?redirect-to=/cloud" data-i18n="login">Log in</a>
+			<a class="ns-btn ns-btn-primary ns-btn-sm ns-hide-sm" href="/signup" data-i18n="start_trial">Start free trial</a>
+			{% endif %}
+		</div>
+	</div>
+</nav>

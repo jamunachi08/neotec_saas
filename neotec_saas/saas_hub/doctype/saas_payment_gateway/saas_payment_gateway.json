@@ -1,0 +1,164 @@
+{
+ "actions": [],
+ "autoname": "field:gateway_name",
+ "creation": "2026-12-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "gateway_name",
+  "provider",
+  "enabled",
+  "sandbox",
+  "priority",
+  "column_break_1",
+  "display_name",
+  "display_name_ar",
+  "section_break_1",
+  "publishable_key",
+  "secret_key",
+  "column_break_2",
+  "profile_id",
+  "region_url",
+  "entity_id",
+  "brands",
+  "section_break_2",
+  "bank_details"
+ ],
+ "fields": [
+  {
+   "fieldname": "gateway_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Gateway Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "provider",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Provider",
+   "options": "Moyasar\nTap\nPayTabs\nHyperPay\nBank Transfer",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "default": "1",
+   "fieldname": "sandbox",
+   "fieldtype": "Check",
+   "label": "Test Mode"
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Int",
+   "label": "Display Order"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Pay by card (mada / Visa / Mastercard / Apple Pay)",
+   "fieldname": "display_name",
+   "fieldtype": "Data",
+   "label": "Label On Checkout"
+  },
+  {
+   "default": "الدفع بالبطاقة (مدى / فيزا / ماستركارد / Apple Pay)",
+   "fieldname": "display_name_ar",
+   "fieldtype": "Data",
+   "label": "Label On Checkout (Arabic)"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Credentials"
+  },
+  {
+   "fieldname": "publishable_key",
+   "fieldtype": "Data",
+   "label": "Publishable Key"
+  },
+  {
+   "fieldname": "secret_key",
+   "fieldtype": "Password",
+   "label": "Secret / Server Key / Access Token"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.provider=='PayTabs'",
+   "fieldname": "profile_id",
+   "fieldtype": "Data",
+   "label": "Profile ID (PayTabs)"
+  },
+  {
+   "default": "https://secure.paytabs.sa",
+   "depends_on": "eval:doc.provider=='PayTabs'",
+   "fieldname": "region_url",
+   "fieldtype": "Data",
+   "label": "Region Endpoint (PayTabs)"
+  },
+  {
+   "depends_on": "eval:doc.provider=='HyperPay'",
+   "fieldname": "entity_id",
+   "fieldtype": "Data",
+   "label": "Entity ID (HyperPay)"
+  },
+  {
+   "default": "VISA MASTER",
+   "depends_on": "eval:doc.provider=='HyperPay'",
+   "description": "Use MADA on a separate gateway record with the mada entity ID",
+   "fieldname": "brands",
+   "fieldtype": "Data",
+   "label": "Brands (HyperPay)"
+  },
+  {
+   "collapsible": 0,
+   "depends_on": "eval:doc.provider=='Bank Transfer'",
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Bank Transfer"
+  },
+  {
+   "fieldname": "bank_details",
+   "fieldtype": "Text",
+   "label": "Bank Details (IBAN etc.)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-09 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS Hub",
+ "name": "SaaS Payment Gateway",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "gateway_name"
+}
