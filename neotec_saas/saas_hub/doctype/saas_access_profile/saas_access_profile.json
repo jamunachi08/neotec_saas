@@ -1,0 +1,258 @@
+{
+ "actions": [],
+ "autoname": "field:profile_key",
+ "creation": "2026-12-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "profile_key",
+  "title",
+  "title_ar",
+  "icon",
+  "app_module",
+  "column_break_1",
+  "enabled",
+  "is_admin",
+  "view_only",
+  "managed",
+  "sort_order",
+  "nsaas_tenant",
+  "section_break_1",
+  "roles",
+  "section_break_2",
+  "restrict_company",
+  "restrict_branch",
+  "restrict_warehouse",
+  "column_break_2",
+  "restrict_cost_center",
+  "restrict_territory",
+  "restrict_pos_profile",
+  "section_break_3",
+  "conflicts_with",
+  "section_break_4",
+  "description",
+  "column_break_3",
+  "description_ar"
+ ],
+ "fields": [
+  {
+   "description": "Short code, e.g. cashier",
+   "fieldname": "profile_key",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Profile Key",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "title_ar",
+   "fieldtype": "Data",
+   "label": "Title (Arabic)"
+  },
+  {
+   "fieldname": "icon",
+   "fieldtype": "Data",
+   "label": "Icon"
+  },
+  {
+   "description": "Offered only when this module is on. Empty = always offered",
+   "fieldname": "app_module",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Module",
+   "options": "SaaS App Module"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "description": "Can manage users, seats and settings",
+   "fieldname": "is_admin",
+   "fieldtype": "Check",
+   "label": "Company Administrator"
+  },
+  {
+   "description": "May use a free view-only seat when the plan has them",
+   "fieldname": "view_only",
+   "fieldtype": "Check",
+   "label": "View-only"
+  },
+  {
+   "description": "Set on customer sites for profiles that come from the control plane",
+   "fieldname": "managed",
+   "fieldtype": "Check",
+   "label": "Managed By Provider",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Sort Order"
+  },
+  {
+   "fieldname": "nsaas_tenant",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "SaaS Tenant",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Roles"
+  },
+  {
+   "fieldname": "roles",
+   "fieldtype": "Table",
+   "label": "Roles Given",
+   "options": "SaaS Access Profile Role",
+   "reqd": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Restrictions The Customer May Set"
+  },
+  {
+   "default": "1",
+   "fieldname": "restrict_company",
+   "fieldtype": "Check",
+   "label": "Company"
+  },
+  {
+   "fieldname": "restrict_branch",
+   "fieldtype": "Check",
+   "label": "Branch"
+  },
+  {
+   "fieldname": "restrict_warehouse",
+   "fieldtype": "Check",
+   "label": "Warehouse"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "restrict_cost_center",
+   "fieldtype": "Check",
+   "label": "Cost Center"
+  },
+  {
+   "fieldname": "restrict_territory",
+   "fieldtype": "Check",
+   "label": "Territory"
+  },
+  {
+   "fieldname": "restrict_pos_profile",
+   "fieldtype": "Check",
+   "label": "POS Profile"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Segregation Of Duties"
+  },
+  {
+   "fieldname": "conflicts_with",
+   "fieldtype": "Table MultiSelect",
+   "label": "Should Not Be Combined With",
+   "options": "SaaS Access Profile Link"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Description"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "description_ar",
+   "fieldtype": "Small Text",
+   "label": "Description (Arabic)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-09 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS Hub",
+ "name": "SaaS Access Profile",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "SaaS Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Tenant Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "All"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

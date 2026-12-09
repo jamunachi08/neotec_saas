@@ -12,8 +12,14 @@ msgstr "1100 = قياسية + مبسطة، 1000 = قياسية (بين المن�
 msgid "A ZATCA standard (B2B) invoice needs the buyer's {0}. Complete the customer and address, or set Invoice Type to Simplified."
 msgstr "الفاتورة الضريبية القياسية (بين المنشآت) تتطلب من بيانات المشتري: {0}. أكمل بيانات العميل والعنوان، أو اجعل نوع الفاتورة مبسطة."
 
+msgid "A module cannot depend on itself"
+msgstr "لا يمكن أن تعتمد الوحدة على نفسها"
+
 msgid "A paid invoice cannot be changed"
 msgstr "لا يمكن تعديل فاتورة مدفوعة"
+
+msgid "A profile with this name already exists"
+msgstr "توجد صلاحية بهذا الاسم مسبقاً"
 
 msgid "A reminder is sent 30 days before"
 msgstr "يُرسل تذكير قبل 30 يوماً"
@@ -69,6 +75,27 @@ msgstr "مقبولة لدى الهيئة"
 msgid "Accepted with warnings - review the response"
 msgstr "مقبولة مع تحذيرات - راجع رد الهيئة"
 
+msgid "Access"
+msgstr "الصلاحيات"
+
+msgid "Access Conflicts"
+msgstr "تعارض الصلاحيات"
+
+msgid "Access Ends On"
+msgstr "تنتهي الصلاحية في"
+
+msgid "Access Profile"
+msgstr "ملف صلاحيات"
+
+msgid "Access Profiles"
+msgstr "ملفات الصلاحيات"
+
+msgid "Access ended on {0}"
+msgstr "انتهت الصلاحية في {0}"
+
+msgid "Account Owner"
+msgstr "مالك الحساب"
+
 msgid "Account blocked. Contact support."
 msgstr "الحساب موقوف. تواصل مع الدعم."
 
@@ -84,8 +111,29 @@ msgstr "نشط"
 msgid "Add Domain"
 msgstr "إضافة نطاق"
 
+msgid "Add User"
+msgstr "إضافة مستخدم"
+
 msgid "Add at least one item"
 msgstr "أضف بنداً واحداً على الأقل"
+
+msgid "Add at least one role"
+msgstr "أضف دوراً واحداً على الأقل"
+
+msgid "Add-on"
+msgstr "إضافة"
+
+msgid "Add-on Pricing"
+msgstr "تسعير الإضافة"
+
+msgid "Add-ons Per Cycle (before VAT)"
+msgstr "الإضافات لكل دورة (قبل الضريبة)"
+
+msgid "Added On"
+msgstr "تاريخ الإضافة"
+
+msgid "Added automatically when this module is chosen"
+msgstr "تُضاف تلقائياً عند اختيار هذه الوحدة"
 
 msgid "Additional No"
 msgstr "الرقم الإضافي"
@@ -117,8 +165,23 @@ msgstr "اسم المساعد"
 msgid "Agent Name (Arabic)"
 msgstr "اسم المساعد (عربي)"
 
+msgid "All users in use"
+msgstr "جميع المستخدمين مستخدَمون"
+
+msgid "All users of your plan are in use, so this user cannot get full access. Buy more users first."
+msgstr "جميع مستخدمي باقتك مستخدَمون، لذلك لا يمكن منح هذا المستخدم صلاحيات كاملة. اشترِ مستخدمين إضافيين أولاً."
+
+msgid "All users of your plan are in use. This user is saved and will be activated automatically when you buy more users."
+msgstr "جميع مستخدمي باقتك مستخدَمون. تم حفظ هذا المستخدم وسيُفعَّل تلقائياً عند شراء مستخدمين إضافيين."
+
+msgid "All {0} users of your plan are in use. Buy more users from your account page and they are activated at once: {1}"
+msgstr "جميع مستخدمي باقتك ({0}) مستخدَمون. اشترِ مستخدمين إضافيين من صفحة حسابك ويتم تفعيلهم فوراً: {1}"
+
 msgid "Allow Self Signup"
 msgstr "السماح بالتسجيل الذاتي"
+
+msgid "Allow limiting by"
+msgstr "السماح بالتقييد حسب"
 
 msgid "Allowed Tenancy"
 msgstr "نوع الاستضافة المسموح"
@@ -137,6 +200,9 @@ msgstr "المبلغ (بالسالب للخصم)"
 
 msgid "Amount cannot be zero"
 msgstr "لا يمكن أن يكون المبلغ صفراً"
+
+msgid "An ERPNext role name, e.g. Accounts User"
+msgstr "اسم دور في ERPNext، مثل Accounts User"
 
 msgid "An emoji or short symbol"
 msgstr "رمز تعبيري أو رمز قصير"
@@ -255,6 +321,9 @@ msgstr "عنوان الفوترة"
 msgid "Billing Cycle"
 msgstr "دورة الفوترة"
 
+msgid "Block Conflicting Access Profiles"
+msgstr "منع ملفات الصلاحيات المتعارضة"
+
 msgid "Block Submit If Clearance Fails"
 msgstr "منع الاعتماد إذا فشل التخليص"
 
@@ -263,6 +332,9 @@ msgstr "موقوف"
 
 msgid "Both"
 msgstr "كلاهما"
+
+msgid "Branch"
+msgstr "الفرع"
 
 msgid "Branch / Unit Name"
 msgstr "اسم الفرع / الوحدة"
@@ -306,11 +378,17 @@ msgstr "نص الزر"
 msgid "Button Text (Arabic)"
 msgstr "نص الزر (عربي)"
 
+msgid "Buy more users"
+msgstr "شراء مستخدمين إضافيين"
+
 msgid "CR Expiry Date"
 msgstr "تاريخ انتهاء السجل التجاري"
 
 msgid "CR Number"
 msgstr "رقم السجل التجاري"
+
+msgid "Can manage users, seats and settings"
+msgstr "يدير المستخدمين والمقاعد والإعدادات"
 
 msgid "Cancelled"
 msgstr "ملغي"
@@ -323,6 +401,9 @@ msgstr "خلفية البطاقات"
 
 msgid "Cash"
 msgstr "نقداً"
+
+msgid "Category"
+msgstr "الفئة"
 
 msgid "Certificate Expires"
 msgstr "انتهاء الشهادة"
@@ -342,6 +423,9 @@ msgstr "التحقق من بوابة الدفع"
 msgid "Check before saving"
 msgstr "راجع قبل الحفظ"
 
+msgid "Check this access"
+msgstr "راجع هذه الصلاحيات"
+
 msgid "Checkout URL"
 msgstr "رابط الدفع"
 
@@ -354,11 +438,17 @@ msgstr "اختر باقة"
 msgid "Choose an item for: {0}"
 msgstr "اختر صنفاً للبند: {0}"
 
+msgid "Choose at least one access profile"
+msgstr "اختر ملف صلاحيات واحداً على الأقل"
+
 msgid "Choose at least one role"
 msgstr "اختر دوراً واحداً على الأقل"
 
 msgid "Choose the supplier"
 msgstr "اختر المورد"
+
+msgid "Circular dependency between modules"
+msgstr "اعتماد دائري بين الوحدات"
 
 msgid "City"
 msgstr "المدينة"
@@ -387,6 +477,12 @@ msgstr "انتهت صلاحية الرمز. اطلب رمزاً جديداً."
 msgid "Colours"
 msgstr "الألوان"
 
+msgid "Comma separated, e.g. Retail, Restaurants & Cafes"
+msgstr "مفصولة بفواصل، مثل Retail, Restaurants & Cafes"
+
+msgid "Comma separated. Empty = any"
+msgstr "مفصولة بفواصل. فارغ = أي عنوان"
+
 msgid "Commercial Registration / Other ID"
 msgstr "السجل التجاري / معرّف آخر"
 
@@ -401,6 +497,9 @@ msgstr "الشركات"
 
 msgid "Company"
 msgstr "الشركة"
+
+msgid "Company Administrator"
+msgstr "مدير الشركة"
 
 msgid "Company Name"
 msgstr "اسم الشركة"
@@ -437,6 +536,9 @@ msgstr "تم اجتياز فحص الامتثال: {0}{1}"
 
 msgid "Confirm the money is in the bank account?"
 msgstr "هل تؤكد وصول المبلغ إلى الحساب البنكي؟"
+
+msgid "Conflicting access"
+msgstr "صلاحيات متعارضة"
 
 msgid "Connect"
 msgstr "ربط"
@@ -486,8 +588,23 @@ msgstr "نسخ"
 msgid "Copy this secret now"
 msgstr "انسخ هذا السر الآن"
 
+msgid "Core (always included)"
+msgstr "أساسية (مشمولة دائماً)"
+
+msgid "Core modules are always included and cannot have an add-on price"
+msgstr "الوحدات الأساسية مشمولة دائماً ولا يمكن تسعيرها كإضافة"
+
+msgid "Core modules are always included. Leave empty and untick Sell Add-on Modules to include every module."
+msgstr "الوحدات الأساسية مشمولة دائماً. اتركها فارغة وألغِ بيع الوحدات الإضافية لتشمل الباقة جميع الوحدات."
+
+msgid "Core modules cannot be removed"
+msgstr "لا يمكن إزالة الوحدات الأساسية"
+
 msgid "Corner Roundness (px)"
 msgstr "استدارة الزوايا (بكسل)"
+
+msgid "Cost Center"
+msgstr "مركز التكلفة"
 
 msgid "Could not write site config ({0}); the secret stays in the database"
 msgstr "تعذّرت كتابة إعدادات الموقع ({0})؛ سيبقى السر في قاعدة البيانات"
@@ -497,6 +614,9 @@ msgstr "الدولة"
 
 msgid "Coupon"
 msgstr "كود الخصم"
+
+msgid "Create"
+msgstr "إنشاء"
 
 msgid "Create ERPNext Sales Invoice On Payment"
 msgstr "إنشاء فاتورة مبيعات في ERPNext عند الدفع"
@@ -570,6 +690,9 @@ msgstr "لاحقة النطاق المخصص"
 msgid "Customer"
 msgstr "العميل"
 
+msgid "Customer Picks Modules At Signup"
+msgstr "العميل يختار الوحدات عند التسجيل"
+
 msgid "Customer Type is Company"
 msgstr "نوع العميل شركة"
 
@@ -584,6 +707,9 @@ msgstr "العملاء والمستأجرون"
 
 msgid "Customers can extend their trial once by this many days from their account page. 0 = off"
 msgstr "يمكن للعملاء تمديد تجربتهم مرة واحدة بهذا العدد من الأيام من صفحة حسابهم. 0 = متوقف"
+
+msgid "Customers on a paid plan can try this add-on free once. 0 = no trial"
+msgstr "يمكن لعملاء الباقات المدفوعة تجربة هذه الإضافة مجاناً مرة واحدة. 0 = بدون تجربة"
 
 msgid "Date"
 msgstr "التاريخ"
@@ -615,6 +741,9 @@ msgstr "مجهّز المواقع المستقلة"
 msgid "Dedicated Tenant"
 msgstr "مستأجر مستقل"
 
+msgid "Default"
+msgstr "افتراضي"
+
 msgid "Default Agent"
 msgstr "المساعد الافتراضي"
 
@@ -624,14 +753,32 @@ msgstr "الجهاز الافتراضي للشركة"
 msgid "Default Item For Scanned Lines Without A Match"
 msgstr "الصنف الافتراضي للبنود الممسوحة دون تطابق"
 
+msgid "Default Language For New Users"
+msgstr "اللغة الافتراضية للمستخدمين الجدد"
+
 msgid "Default Tenancy Mode"
 msgstr "نوع الاستضافة الافتراضي"
 
 msgid "Default Trial Days"
 msgstr "أيام التجربة الافتراضية"
 
+msgid "Department"
+msgstr "القسم"
+
+msgid "Describe the job (optional)"
+msgstr "صف الوظيفة (اختياري)"
+
+msgid "Describe the job first"
+msgstr "صف الوظيفة أولاً"
+
+msgid "Describe the job in a few words"
+msgstr "صف الوظيفة ببضع كلمات"
+
 msgid "Description"
 msgstr "الوصف"
+
+msgid "Description (Arabic)"
+msgstr "الوصف (بالعربية)"
 
 msgid "Device"
 msgstr "الجهاز"
@@ -641,6 +788,9 @@ msgstr "اسم الجهاز"
 
 msgid "Disable"
 msgstr "تعطيل"
+
+msgid "Disabled"
+msgstr "معطّل"
 
 msgid "Discount"
 msgstr "الخصم"
@@ -705,6 +855,9 @@ msgstr "وحدة الفوترة الإلكترونية"
 msgid "ERPNext Company"
 msgstr "شركة ERPNext"
 
+msgid "ERPNext Modules"
+msgstr "وحدات ERPNext"
+
 msgid "ERPNext Modules Included"
 msgstr "وحدات ERPNext المشمولة"
 
@@ -713,6 +866,12 @@ msgstr "الترحيل إلى ERPNext"
 
 msgid "ERPNext Sales Invoice"
 msgstr "فاتورة مبيعات ERPNext"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Edit User"
+msgstr "تعديل المستخدم"
 
 msgid "Edit Website & Theme"
 msgstr "تعديل الموقع والمظهر"
@@ -728,6 +887,9 @@ msgstr "إرسال ملخص أعمال يومي بالذكاء الاصطناع�
 
 msgid "Email OTP Expiry (minutes)"
 msgstr "صلاحية رمز البريد (بالدقائق)"
+
+msgid "Email is required"
+msgstr "البريد الإلكتروني مطلوب"
 
 msgid "Enable"
 msgstr "تفعيل"
@@ -768,11 +930,35 @@ msgstr "مدّدها العميل"
 msgid "Extra <head> HTML (analytics etc.)"
 msgstr "كود HTML إضافي داخل head (التحليلات وغيرها)"
 
+msgid "Extra ERPNext Modules (advanced)"
+msgstr "وحدات ERPNext إضافية (متقدم)"
+
 msgid "Extra Free Days"
 msgstr "أيام مجانية إضافية"
 
 msgid "Extra Free Days For The New Customer"
 msgstr "أيام مجانية إضافية للعميل الجديد"
+
+msgid "Extra User - Monthly Price"
+msgstr "المستخدم الإضافي - السعر الشهري"
+
+msgid "Extra User - Yearly Price"
+msgstr "المستخدم الإضافي - السعر السنوي"
+
+msgid "Extra Users"
+msgstr "مستخدمون إضافيون"
+
+msgid "Extra Users Bought"
+msgstr "المستخدمون الإضافيون المشتراة"
+
+msgid "Extra Users From Next Renewal"
+msgstr "المستخدمون الإضافيون من التجديد القادم"
+
+msgid "Extra users ({0} to {1})"
+msgstr "مستخدمون إضافيون (من {0} إلى {1})"
+
+msgid "Extra users and add-on modules need a paid plan"
+msgstr "المستخدمون الإضافيون والوحدات الإضافية تتطلب باقة مدفوعة"
 
 msgid "FAILED: {0}"
 msgstr "فشل: {0}"
@@ -825,11 +1011,20 @@ msgstr "عنوان المزايا"
 msgid "Features Title (Arabic)"
 msgstr "عنوان المزايا (عربي)"
 
+msgid "Finance"
+msgstr "المالية"
+
 msgid "Finished"
 msgstr "انتهى"
 
 msgid "First Invoice Only"
 msgstr "الفاتورة الأولى فقط"
+
+msgid "First Name"
+msgstr "الاسم الأول"
+
+msgid "Flag Users Inactive For (days)"
+msgstr "تنبيه عن المستخدمين غير النشطين لمدة (أيام)"
 
 msgid "Font"
 msgstr "الخط"
@@ -842,6 +1037,12 @@ msgstr "نص التذييل"
 
 msgid "Footer Text (Arabic)"
 msgstr "نص التذييل (عربي)"
+
+msgid "For pick-N plans: the customer picks this many of the included modules"
+msgstr "لباقات الاختيار: يختار العميل هذا العدد من الوحدات المشمولة"
+
+msgid "For temporary staff, auditors or consultants"
+msgstr "للموظفين المؤقتين أو المدققين أو المستشارين"
 
 msgid "Frappe Cloud API key/secret not set in SaaS Settings"
 msgstr "لم يتم إدخال مفتاح/سر Frappe Cloud في إعدادات المنصة"
@@ -861,6 +1062,12 @@ msgstr "أشهر مجانية"
 msgid "Free Plan"
 msgstr "باقة مجانية"
 
+msgid "Free Trial Days For Active Customers"
+msgstr "أيام التجربة المجانية للعملاء النشطين"
+
+msgid "Free View-only Users"
+msgstr "مستخدمو العرض فقط المجانيون"
+
 msgid "Free days added"
 msgstr "تمت إضافة الأيام المجانية"
 
@@ -869,6 +1076,9 @@ msgstr "تُضاف الأيام المجانية للاشتراكات التجر
 
 msgid "From Date"
 msgstr "من تاريخ"
+
+msgid "Full"
+msgstr "كامل"
 
 msgid "Full Name"
 msgstr "الاسم الكامل"
@@ -908,6 +1118,15 @@ msgstr "الإجمالي النهائي"
 
 msgid "Grant Free Days"
 msgstr "منح أيام مجانية"
+
+msgid "Grant Users / Modules"
+msgstr "منح مستخدمين / وحدات"
+
+msgid "Granted"
+msgstr "ممنوح"
+
+msgid "Granted {0} users and modules {1}: {2}"
+msgstr "تم منح {0} مستخدمين والوحدات {1}: {2}"
 
 msgid "HMAC secret shared with the control plane. Generate on a Shared Pool site and paste it into the SaaS Pool Site record."
 msgstr "سر HMAC مشترك مع لوحة التحكم المركزية. أنشئه على موقع المجمّع المشترك والصقه في سجل موقع المجمّع."
@@ -971,6 +1190,21 @@ msgstr "عنوان IP"
 
 msgid "Icon"
 msgstr "الأيقونة"
+
+msgid "Import Users From Excel"
+msgstr "استيراد المستخدمين من Excel"
+
+msgid "In sync"
+msgstr "متزامن"
+
+msgid "Inactive users are listed on My Team so you can free their seat"
+msgstr "يظهر المستخدمون غير النشطين في صفحة فريقي لتتمكن من تحرير مقاعدهم"
+
+msgid "Inactive {0}+ days"
+msgstr "غير نشط منذ {0}+ يوماً"
+
+msgid "Included"
+msgstr "مشمول"
 
 msgid "Includes Neotec AI"
 msgstr "تشمل Neotec AI"
@@ -1047,6 +1281,12 @@ msgstr "الصنف"
 msgid "Items"
 msgstr "البنود"
 
+msgid "Job Description (for AI suggestion)"
+msgstr "وصف الوظيفة (لاقتراح الذكاء الاصطناعي)"
+
+msgid "Job Title"
+msgstr "المسمى الوظيفي"
+
 msgid "Keep Working 3 Days After Trial Ends"
 msgstr "متابعة العمل 3 أيام بعد انتهاء التجربة"
 
@@ -1080,6 +1320,12 @@ msgstr "آخر رد من البوابة"
 msgid "Last Login"
 msgstr "آخر دخول"
 
+msgid "Last Name"
+msgstr "اسم العائلة"
+
+msgid "Last Sync"
+msgstr "آخر مزامنة"
+
 msgid "Leave empty to allow every enabled payment method"
 msgstr "اتركه فارغاً للسماح بكل طرق الدفع المفعّلة"
 
@@ -1088,6 +1334,12 @@ msgstr "اتركه فارغاً لتشمل كل الوحدات"
 
 msgid "Leave empty to use this device for all invoices of the company"
 msgstr "اتركه فارغاً لاستخدام هذا الجهاز لكل فواتير الشركة"
+
+msgid "Limit Access To"
+msgstr "قصر الوصول على"
+
+msgid "Limit To"
+msgstr "قصر على"
 
 msgid "Limits"
 msgstr "الحدود"
@@ -1119,8 +1371,23 @@ msgstr "السجل"
 msgid "Log in to <b>fatoora.zatca.gov.sa</b> → Onboard New Solution Unit/Device → generate an OTP (valid 1 hour) and paste it here."
 msgstr "سجّل الدخول إلى <b>fatoora.zatca.gov.sa</b> ← تسجيل وحدة/جهاز حل جديد ← أنشئ رمز OTP (صالح لساعة) والصقه هنا."
 
+msgid "Login Allowed From Hour (0-23)"
+msgstr "الدخول مسموح من الساعة (0-23)"
+
+msgid "Login Allowed Until Hour (0-23)"
+msgstr "الدخول مسموح حتى الساعة (0-23)"
+
 msgid "Login As Administrator"
 msgstr "الدخول كمدير النظام"
+
+msgid "Login Only From IP Addresses"
+msgstr "الدخول فقط من عناوين IP"
+
+msgid "Login Rules"
+msgstr "قواعد الدخول"
+
+msgid "Login hours must be between 0 and 23"
+msgstr "يجب أن تكون ساعات الدخول بين 0 و 23"
 
 msgid "Login link already used"
 msgstr "تم استخدام رابط الدخول مسبقاً"
@@ -1133,6 +1400,9 @@ msgstr "الشعار"
 
 msgid "Manage subscription"
 msgstr "إدارة الاشتراك"
+
+msgid "Managed By Provider"
+msgstr "يديرها مزوّد الخدمة"
 
 msgid "Managed by control plane"
 msgstr "تديره لوحة التحكم المركزية"
@@ -1158,6 +1428,12 @@ msgstr "التسويق"
 msgid "Max Companies"
 msgstr "الحد الأقصى للشركات"
 
+msgid "Max Extra Users (0 = no limit)"
+msgstr "الحد الأقصى للمستخدمين الإضافيين (0 = بلا حد)"
+
+msgid "Max Included Modules The Customer Can Pick (0 = all)"
+msgstr "أقصى عدد من الوحدات المشمولة يختارها العميل (0 = الكل)"
+
 msgid "Max Redemptions (0 = unlimited)"
 msgstr "الحد الأقصى للاستخدام (0 = غير محدود)"
 
@@ -1172,6 +1448,9 @@ msgstr "الحد الأقصى للمستخدمين"
 
 msgid "May Prepare Drafts Of"
 msgstr "يمكنه تجهيز مسودات لـ"
+
+msgid "May use a free view-only seat when the plan has them"
+msgstr "يمكنه استخدام مقعد عرض فقط مجاني إذا كانت الباقة تتضمنه"
 
 msgid "Message"
 msgstr "الرسالة"
@@ -1197,14 +1476,47 @@ msgstr "النموذج"
 msgid "Module"
 msgstr "الوحدة"
 
+msgid "Module Key"
+msgstr "رمز الوحدة"
+
+msgid "Module Key: lowercase letters, digits and _ only"
+msgstr "رمز الوحدة: أحرف إنجليزية صغيرة وأرقام و _ فقط"
+
+msgid "Module {0} for the remaining {1} days"
+msgstr "الوحدة {0} عن الأيام المتبقية ({1})"
+
+msgid "Module: {0} ({1} to {2})"
+msgstr "الوحدة: {0} (من {1} إلى {2})"
+
+msgid "Modules"
+msgstr "الوحدات"
+
+msgid "Modules (JSON)"
+msgstr "الوحدات (JSON)"
+
+msgid "Modules Bought"
+msgstr "الوحدات المشتراة"
+
+msgid "Modules Included"
+msgstr "الوحدات المشمولة"
+
 msgid "Modules Included In Plan"
 msgstr "الوحدات المشمولة في الباقة"
+
+msgid "Modules on your plan"
+msgstr "الوحدات في باقتك"
 
 msgid "Monthly"
 msgstr "شهري"
 
 msgid "Monthly Price"
 msgstr "السعر الشهري"
+
+msgid "Monthly Price As Add-on"
+msgstr "السعر الشهري كإضافة"
+
+msgid "More"
+msgstr "المزيد"
 
 msgid "My Team"
 msgstr "فريقي"
@@ -1214,6 +1526,12 @@ msgstr "الاسم"
 
 msgid "Need attention"
 msgstr "تحتاج متابعة"
+
+msgid "Needs Frappe App"
+msgstr "تتطلب تطبيق Frappe"
+
+msgid "Needs These Modules"
+msgstr "تتطلب هذه الوحدات"
 
 msgid "Neotec AI"
 msgstr "Neotec AI"
@@ -1241,6 +1559,9 @@ msgstr "Neotec AI يكتب…"
 
 msgid "Net Total"
 msgstr "الصافي"
+
+msgid "New Access Profile"
+msgstr "ملف صلاحيات جديد"
 
 msgid "New Subscriptions Only"
 msgstr "الاشتراكات الجديدة فقط"
@@ -1272,17 +1593,26 @@ msgstr "لا يوجد حساب عميل لهذا المستخدم"
 msgid "No shared pool site has capacity. Add a SaaS Pool Site."
 msgstr "لا يوجد موقع مجمّع مشترك بسعة متاحة. أضف موقع مجمّع."
 
+msgid "No user limit on this site"
+msgstr "لا يوجد حد للمستخدمين على هذا الموقع"
+
 msgid "Not Defined"
 msgstr "غير محدد"
 
 msgid "Not Onboarded"
 msgstr "غير مربوط"
 
+msgid "Not available on your plan any more: {0}"
+msgstr "لم تعد متاحة في باقتك: {0}"
+
 msgid "Not cleared - do not share with buyer"
 msgstr "غير معتمدة - لا ترسلها للمشتري"
 
 msgid "Not permitted"
 msgstr "غير مسموح"
+
+msgid "Nothing to add"
+msgstr "لا يوجد ما يُضاف"
 
 msgid "OTP Hash"
 msgstr "بصمة الرمز"
@@ -1298,6 +1628,9 @@ msgstr "خصم العرض"
 
 msgid "Offer Name"
 msgstr "اسم العرض"
+
+msgid "Offered only when this module is on. Empty = always offered"
+msgstr "تُعرض فقط عند تفعيل هذه الوحدة. فارغ = تُعرض دائماً"
 
 msgid "Offers"
 msgstr "العروض"
@@ -1347,8 +1680,17 @@ msgstr "فتح صفحة التسجيل"
 msgid "Open my ERP"
 msgstr "افتح نظامي"
 
+msgid "Operations"
+msgstr "العمليات"
+
 msgid "Optional, e.g. neotec.cloud - adds <subdomain>.neotec.cloud as a custom domain (needs wildcard CNAME)."
 msgstr "اختياري، مثل neotec.cloud، يضيف <subdomain>.neotec.cloud كنطاق مخصص (يتطلب سجل CNAME شاملاً)."
+
+msgid "Optional. Normally leave empty and use the module catalog below."
+msgstr "اختياري. اتركه فارغاً عادةً واستخدم قائمة الوحدات أدناه."
+
+msgid "Optional: limit this user to specific branches, warehouses or POS profiles. Leave empty for all."
+msgstr "اختياري: اقصر هذا المستخدم على فروع أو مستودعات أو نقاط بيع محددة. اتركه فارغاً للكل."
 
 msgid "Other"
 msgstr "أخرى"
@@ -1368,8 +1710,14 @@ msgstr "أُضيفت الدفعة الزائدة للفاتورة {0} إلى ا�
 msgid "Own provider"
 msgstr "مزوّد خاص"
 
+msgid "Owner"
+msgstr "المالك"
+
 msgid "PDF/A-3 with XML"
 msgstr "ملف PDF/A-3 مع XML"
+
+msgid "POS Profile"
+msgstr "ملف نقطة البيع"
 
 msgid "POS Profile (optional)"
 msgstr "ملف نقطة البيع (اختياري)"
@@ -1401,6 +1749,9 @@ msgstr "متأخر السداد"
 msgid "Pay now"
 msgstr "ادفع الآن"
 
+msgid "Pay your open invoice first - changes are available once your subscription is active."
+msgstr "ادفع فاتورتك المفتوحة أولاً – التغييرات متاحة بعد تفعيل اشتراكك."
+
 msgid "Pay your open invoice first - plan changes are available once your subscription is active."
 msgstr "ادفع فاتورتك المفتوحة أولاً، فتغيير الباقة متاح بعد تفعيل الاشتراك."
 
@@ -1430,6 +1781,9 @@ msgstr "تم استلام الدفعة - {0}"
 
 msgid "Pending"
 msgstr "قيد الانتظار"
+
+msgid "People"
+msgstr "الموارد البشرية"
 
 msgid "Percentage"
 msgstr "نسبة مئوية"
@@ -1512,6 +1866,9 @@ msgstr "يجب أن يتكون الرمز البريدي من 5 أرقام با�
 msgid "Posted On"
 msgstr "تاريخ القيد"
 
+msgid "Pre-selected For Business Types"
+msgstr "محددة مسبقاً لأنواع النشاط"
+
 msgid "Previous Hash"
 msgstr "البصمة السابقة"
 
@@ -1521,8 +1878,14 @@ msgstr "بصمة الفاتورة السابقة (PIH)"
 msgid "Price Of One Pack (before VAT)"
 msgstr "سعر الحزمة الواحدة (قبل الضريبة)"
 
+msgid "Price Per Cycle"
+msgstr "السعر لكل دورة"
+
 msgid "Price Per Cycle (before VAT)"
 msgstr "السعر لكل دورة (قبل الضريبة)"
+
+msgid "Price Per Extra User"
+msgstr "سعر المستخدم الإضافي"
 
 msgid "Pricing Title"
 msgstr "عنوان الأسعار"
@@ -1556,6 +1919,12 @@ msgstr "سر الإنتاج (مشفّر)"
 
 msgid "Profile ID (PayTabs)"
 msgstr "معرّف الملف (PayTabs)"
+
+msgid "Profile Key"
+msgstr "رمز الصلاحية"
+
+msgid "Profile Key: lowercase letters, digits and _ only"
+msgstr "رمز الصلاحية: أحرف إنجليزية صغيرة وأرقام و _ فقط"
 
 msgid "Provider"
 msgstr "المزوّد"
@@ -1626,6 +1995,9 @@ msgstr "تسجيل دفعة خارجية"
 msgid "Redemptions"
 msgstr "مرات الاستخدام"
 
+msgid "Reduce Users At Renewal"
+msgstr "تقليل المستخدمين عند التجديد"
+
 msgid "Reference"
 msgstr "المرجع"
 
@@ -1671,6 +2043,12 @@ msgstr "ملاحظات"
 msgid "Remote Job"
 msgstr "المهمة البعيدة"
 
+msgid "Remove this profile from your users first"
+msgstr "أزل هذه الصلاحية من المستخدمين أولاً"
+
+msgid "Removing At Renewal"
+msgstr "تُزال عند التجديد"
+
 msgid "Renew the CR and update it on the ZATCA device {0} so invoices keep the right seller ID."
 msgstr "جدّد السجل التجاري وحدّثه في جهاز الزكاة {0} لتبقى بيانات البائع صحيحة في الفواتير."
 
@@ -1713,14 +2091,23 @@ msgstr "مطاعم ومقاهي"
 msgid "Restore access"
 msgstr "استعادة الوصول"
 
+msgid "Restrictions The Customer May Set"
+msgstr "القيود التي يمكن للعميل تحديدها"
+
 msgid "Retail"
 msgstr "تجزئة"
 
 msgid "Role"
 msgstr "الدور"
 
+msgid "Role {0} cannot be used in an access profile"
+msgstr "لا يمكن استخدام الدور {0} في ملف صلاحيات"
+
 msgid "Roles"
 msgstr "الأدوار"
+
+msgid "Roles Given"
+msgstr "الأدوار الممنوحة"
 
 msgid "Roles Given To Tenant Admins"
 msgstr "الأدوار الممنوحة لمسؤولي المستأجرين"
@@ -1743,8 +2130,23 @@ msgstr "فشل ترحيل {0} من المنصة إلى ERPNext"
 msgid "SaaS AI Usage"
 msgstr "استخدام الذكاء الاصطناعي"
 
+msgid "SaaS Access Profile"
+msgstr "ملف صلاحيات SaaS"
+
+msgid "SaaS Access Profile Link"
+msgstr "ربط ملف صلاحيات SaaS"
+
+msgid "SaaS Access Profile Role"
+msgstr "دور ملف صلاحيات SaaS"
+
 msgid "SaaS Admin"
 msgstr "مسؤول المنصة"
+
+msgid "SaaS App Module"
+msgstr "وحدة تطبيق SaaS"
+
+msgid "SaaS App Module Link"
+msgstr "ربط وحدة تطبيق SaaS"
 
 msgid "SaaS Coupon"
 msgstr "كود خصم المنصة"
@@ -1797,6 +2199,18 @@ msgstr "طلب تسجيل"
 msgid "SaaS Subscription"
 msgstr "اشتراك"
 
+msgid "SaaS Subscription Module"
+msgstr "وحدة الاشتراك"
+
+msgid "SaaS Team Member"
+msgstr "عضو الفريق"
+
+msgid "SaaS Team Member Profile"
+msgstr "صلاحية عضو الفريق"
+
+msgid "SaaS Team Member Restriction"
+msgstr "قيد عضو الفريق"
+
 msgid "SaaS Tenant"
 msgstr "مستأجر"
 
@@ -1818,6 +2232,9 @@ msgstr "عنصر الموقع"
 msgid "SaaS Website Link"
 msgstr "رابط الموقع"
 
+msgid "Sales"
+msgstr "المبيعات"
+
 msgid "Sales Invoices"
 msgstr "فواتير المبيعات"
 
@@ -1832,6 +2249,9 @@ msgstr "بيئة المطورين"
 
 msgid "Sandbox uses the fixed OTP 123345."
 msgstr "بيئة المطورين تستخدم الرمز الثابت 123345."
+
+msgid "Save"
+msgstr "حفظ"
 
 msgid "Scan a supplier invoice"
 msgstr "مسح فاتورة مورد"
@@ -1848,6 +2268,9 @@ msgstr "وصف محركات البحث"
 msgid "Search Description (Arabic)"
 msgstr "وصف محركات البحث (عربي)"
 
+msgid "Seat"
+msgstr "المقعد"
+
 msgid "Secret / Server Key / Access Token"
 msgstr "المفتاح السري / مفتاح الخادم / رمز الوصول"
 
@@ -1857,11 +2280,17 @@ msgstr "الأقسام"
 msgid "Security"
 msgstr "الأمان"
 
+msgid "Segregation Of Duties"
+msgstr "الفصل بين المهام"
+
 msgid "Self-hosted Bench"
 msgstr "Bench مستضاف ذاتياً"
 
 msgid "Self-service Trial Extension (days)"
 msgstr "التمديد الذاتي للتجربة (أيام)"
+
+msgid "Sell Other Modules As Add-ons"
+msgstr "بيع الوحدات الأخرى كإضافات"
 
 msgid "Seller (as registered with ZATCA)"
 msgstr "البائع (كما هو مسجل لدى الهيئة)"
@@ -1881,6 +2310,9 @@ msgstr "الاسم القانوني للبائع (عربي)"
 msgid "Seller VAT Number"
 msgstr "الرقم الضريبي للبائع"
 
+msgid "Send Welcome Email To New Users"
+msgstr "إرسال بريد ترحيبي للمستخدمين الجدد"
+
 msgid "Send to ZATCA again"
 msgstr "إعادة الإرسال للهيئة"
 
@@ -1890,8 +2322,14 @@ msgstr "خدمات"
 msgid "Set a monthly or yearly price, or tick Free Plan"
 msgstr "أدخل سعراً شهرياً أو سنوياً، أو اختر باقة مجانية"
 
+msgid "Set on customer sites for profiles that come from the control plane"
+msgstr "يُحدد في مواقع العملاء للصلاحيات القادمة من لوحة التحكم"
+
 msgid "Set the AI provider in SaaS Settings > AI"
 msgstr "حدّد مزوّد الذكاء الاصطناعي في إعدادات المنصة > الذكاء الاصطناعي"
+
+msgid "Set when the customer reduces users; applied at renewal"
+msgstr "يُحدد عندما يقلل العميل المستخدمين؛ ويُطبَّق عند التجديد"
 
 msgid "Setting up company, chart of accounts and ZATCA defaults..."
 msgstr "جارٍ تجهيز الشركة ودليل الحسابات وإعدادات الزكاة..."
@@ -1919,6 +2357,15 @@ msgstr "وصف مختصر"
 
 msgid "Short Description (Arabic)"
 msgstr "وصف مختصر (عربي)"
+
+msgid "Short code, e.g. cashier"
+msgstr "رمز قصير، مثل cashier"
+
+msgid "Short code, e.g. inventory"
+msgstr "رمز قصير، مثل inventory"
+
+msgid "Should Not Be Combined With"
+msgstr "لا يُجمع مع"
 
 msgid "Show Announcement Bar"
 msgstr "إظهار شريط الإعلانات"
@@ -1992,6 +2439,9 @@ msgstr "حدث خطأ. حاول مرة أخرى."
 msgid "Sort Order"
 msgstr "ترتيب الفرز"
 
+msgid "Source"
+msgstr "المصدر"
+
 msgid "Standalone"
 msgstr "مستقل"
 
@@ -2052,6 +2502,9 @@ msgstr "أسئلة مقترحة (سؤال في كل سطر)"
 msgid "Suggested Questions - Arabic (one per line)"
 msgstr "أسئلة مقترحة بالعربية (سؤال في كل سطر)"
 
+msgid "Suggestion applied. Review it before saving."
+msgstr "تم تطبيق الاقتراح. راجعه قبل الحفظ."
+
 msgid "Supplier"
 msgstr "المورد"
 
@@ -2079,6 +2532,12 @@ msgstr "فاتورة ضريبية"
 msgid "Team"
 msgstr "الفريق"
 
+msgid "Team Policy"
+msgstr "سياسة الفريق"
+
+msgid "Temporary access: the user is disabled automatically after this date"
+msgstr "وصول مؤقت: يُعطَّل المستخدم تلقائياً بعد هذا التاريخ"
+
 msgid "Tenancy"
 msgstr "الاستضافة"
 
@@ -2103,6 +2562,9 @@ msgstr "المستأجرون"
 msgid "Terms URL"
 msgstr "رابط الشروط"
 
+msgid "Territory"
+msgstr "المنطقة"
+
 msgid "Test Mode"
 msgstr "وضع الاختبار"
 
@@ -2118,14 +2580,29 @@ msgstr "لون النص"
 msgid "The AI could not read this invoice. Try a clearer image."
 msgstr "لم يتمكن الذكاء الاصطناعي من قراءة الفاتورة. جرّب صورة أوضح."
 
+msgid "The AI could not suggest access for this description. Pick the profiles yourself."
+msgstr "لم يتمكن الذكاء الاصطناعي من اقتراح صلاحيات لهذا الوصف. اختر الصلاحيات بنفسك."
+
 msgid "The AI provider is not configured (SaaS Settings > AI)"
 msgstr "مزوّد الذكاء الاصطناعي غير مُعدّ (إعدادات المنصة > الذكاء الاصطناعي)"
 
 msgid "The AI service is busy or unavailable. Please try again in a moment."
 msgstr "خدمة الذكاء الاصطناعي مشغولة أو غير متاحة. حاول بعد قليل."
 
+msgid "The account owner cannot be disabled"
+msgstr "لا يمكن تعطيل مالك الحساب"
+
+msgid "The account owner cannot be removed"
+msgstr "لا يمكن حذف مالك الحساب"
+
+msgid "The chosen access profiles do not allow limiting by {0}"
+msgstr "ملفات الصلاحيات المختارة لا تسمح بالتقييد حسب {0}"
+
 msgid "The code expires in {0} minutes. If you did not request it, ignore this email."
 msgstr "تنتهي صلاحية الرمز خلال {0} دقائق. إن لم تطلبه فتجاهل هذه الرسالة."
+
+msgid "The free trial of this module was already used"
+msgstr "تم استخدام التجربة المجانية لهذه الوحدة مسبقاً"
 
 msgid "The tenant of a record cannot be changed"
 msgstr "لا يمكن تغيير المستأجر المالك للسجل"
@@ -2133,8 +2610,14 @@ msgstr "لا يمكن تغيير المستأجر المالك للسجل"
 msgid "Theme"
 msgstr "المظهر"
 
+msgid "These access profiles are not available on your plan: {0}"
+msgstr "ملفات الصلاحيات هذه غير متاحة في باقتك: {0}"
+
 msgid "These invoices need attention (see the ZATCA Compliance Audit report):"
 msgstr "هذه الفواتير تحتاج متابعة (راجع تقرير تدقيق الامتثال للفوترة الإلكترونية):"
+
+msgid "These roles are not available on your plan: {0}"
+msgstr "هذه الأدوار غير متاحة في باقتك: {0}"
 
 msgid "These settings are managed by your provider and cannot be changed here."
 msgstr "هذه الإعدادات يديرها مزوّد الخدمة ولا يمكن تغييرها هنا."
@@ -2157,6 +2640,9 @@ msgstr "هذا الجهاز لديه فواتير موقّعة ولا يمكن �
 msgid "This email already has an account"
 msgstr "لهذا البريد حساب مسبقاً"
 
+msgid "This email already has an account with another company"
+msgstr "هذا البريد لديه حساب مع شركة أخرى"
+
 msgid "This email is already registered. Please log in."
 msgstr "هذا البريد مسجل مسبقاً. يرجى تسجيل الدخول."
 
@@ -2169,11 +2655,29 @@ msgstr "هذه الفاتورة ملغاة"
 msgid "This invoice was already {0} by ZATCA and cannot be cancelled. Issue a Credit Note (Return) instead."
 msgstr "هذه الفاتورة {0} لدى الهيئة ولا يمكن إلغاؤها. أصدر إشعاراً دائناً (مرتجع) بدلاً من ذلك."
 
+msgid "This module cannot be tried"
+msgstr "لا يمكن تجربة هذه الوحدة"
+
+msgid "This module has no free trial"
+msgstr "لا توجد تجربة مجانية لهذه الوحدة"
+
 msgid "This payment method is not available for your plan"
 msgstr "طريقة الدفع هذه غير متاحة لباقتك"
 
+msgid "This plan allows up to {0} extra users"
+msgstr "تسمح هذه الباقة بما يصل إلى {0} مستخدمين إضافيين"
+
+msgid "This plan includes {0} modules of your choice. You picked {1}."
+msgstr "تتضمن هذه الباقة {0} وحدات من اختيارك. لقد اخترت {1}."
+
 msgid "This plan is not available for your hosting type"
 msgstr "هذه الباقة غير متاحة لنوع استضافتك"
+
+msgid "This profile is managed by your provider and cannot be changed here."
+msgstr "هذه الصلاحية يديرها مزوّد الخدمة ولا يمكن تغييرها هنا."
+
+msgid "This profile is managed by your provider and cannot be deleted."
+msgstr "هذه الصلاحية يديرها مزوّد الخدمة ولا يمكن حذفها."
 
 msgid "This proposal has expired. Ask the assistant again."
 msgstr "انتهت صلاحية هذا الاقتراح. اسأل المساعد مرة أخرى."
@@ -2229,6 +2733,9 @@ msgstr "الأدوات"
 msgid "Top-up amount must be between 10 and 100,000"
 msgstr "يجب أن يكون مبلغ الشحن بين 10 و100,000"
 
+msgid "Total Users Allowed"
+msgstr "إجمالي المستخدمين المسموح بهم"
+
 msgid "Total With VAT"
 msgstr "الإجمالي شامل الضريبة"
 
@@ -2283,6 +2790,9 @@ msgstr "مستأجر غير معروف {0}"
 msgid "Unpaid"
 msgstr "غير مدفوعة"
 
+msgid "Until"
+msgstr "حتى"
+
 msgid "Update Site Config"
 msgstr "تحديث إعدادات الموقع"
 
@@ -2319,6 +2829,9 @@ msgstr "يُستخدم كاسم التسجيل المرسل للهيئة عند 
 msgid "User"
 msgstr "المستخدم"
 
+msgid "User is active"
+msgstr "المستخدم مفعّل"
+
 msgid "User language"
 msgstr "لغة المستخدم"
 
@@ -2330,6 +2843,18 @@ msgstr "المستخدم غير موجود أو معطّل"
 
 msgid "Users"
 msgstr "المستخدمون"
+
+msgid "Users & Modules (from control plane)"
+msgstr "المستخدمون والوحدات (من لوحة التحكم)"
+
+msgid "Users Included"
+msgstr "المستخدمون المشمولون"
+
+msgid "Users whose access profiles are all view-only do not use a paid seat, up to this number"
+msgstr "المستخدمون الذين صلاحياتهم كلها للعرض فقط لا يستهلكون مقعداً مدفوعاً، حتى هذا العدد"
+
+msgid "Users, Modules & Access"
+msgstr "المستخدمون والوحدات والصلاحيات"
 
 msgid "VAT"
 msgstr "ضريبة القيمة المضافة"
@@ -2376,6 +2901,9 @@ msgstr "لا يمكن أن يسبق تاريخ الانتهاء تاريخ ال�
 msgid "Valid Until"
 msgstr "صالح حتى"
 
+msgid "Value"
+msgstr "القيمة"
+
 msgid "Value for the X-Press-Team header"
 msgstr "قيمة ترويسة X-Press-Team"
 
@@ -2394,8 +2922,23 @@ msgstr "عرض الموقع"
 msgid "View invoices"
 msgstr "عرض الفواتير"
 
+msgid "View-only"
+msgstr "عرض فقط"
+
+msgid "View-only users"
+msgstr "مستخدمو العرض فقط"
+
 msgid "Vision Model (document scanning)"
 msgstr "نموذج الرؤية (مسح المستندات)"
+
+msgid "Waiting For Seat"
+msgstr "بانتظار مقعد"
+
+msgid "Waiting for a free user seat"
+msgstr "بانتظار مقعد مستخدم شاغر"
+
+msgid "Waiting for a seat"
+msgstr "بانتظار مقعد"
 
 msgid "Waiting to be reported"
 msgstr "بانتظار الإبلاغ"
@@ -2430,6 +2973,9 @@ msgstr "لا يمكن تعديل حركات المحفظة"
 msgid "Wallet transactions cannot be deleted"
 msgstr "لا يمكن حذف حركات المحفظة"
 
+msgid "Warehouse"
+msgstr "المستودع"
+
 msgid "We received your payment for invoice {0}: {1} {2} (incl. VAT {3})."
 msgstr "استلمنا دفعتك للفاتورة {0}: {1} {2} (منها ضريبة {3})."
 
@@ -2441,6 +2987,12 @@ msgstr "ماذا يفعل"
 
 msgid "What It Does (Arabic)"
 msgstr "ماذا يفعل (عربي)"
+
+msgid "What It Switches On"
+msgstr "ما تقوم بتفعيله"
+
+msgid "When off, a conflict is only a warning"
+msgstr "عند الإيقاف يكون التعارض تنبيهاً فقط"
 
 msgid "Wholesale & Distribution"
 msgstr "جملة وتوزيع"
@@ -2454,11 +3006,17 @@ msgstr "سنوي"
 msgid "Yearly Price"
 msgstr "السعر السنوي"
 
+msgid "Yearly Price As Add-on"
+msgstr "السعر السنوي كإضافة"
+
 msgid "You already have a company on every shared pool. Choose dedicated hosting for this company, or ask us to add a pool."
 msgstr "لديك شركة على كل المجمّعات المشتركة. اختر استضافة مستقلة لهذه الشركة أو اطلب منا إضافة مجمّع."
 
 msgid "You already have companies being set up. Please wait for them to finish."
 msgstr "لديك شركات قيد التجهيز. يرجى الانتظار حتى تكتمل."
+
+msgid "You already have this module"
+msgstr "لديك هذه الوحدة بالفعل"
 
 msgid "You are already on this plan"
 msgstr "أنت مشترك في هذه الباقة بالفعل"
@@ -2477,6 +3035,9 @@ msgstr "تم إيقاف نظامك"
 
 msgid "Your ERP has been suspended because an invoice is overdue. Your data is safe - pay the open invoice and access is restored immediately."
 msgstr "تم إيقاف نظامك بسبب فاتورة متأخرة. بياناتك محفوظة، وسيعود الوصول فور سداد الفاتورة."
+
+msgid "Your ERP is not active"
+msgstr "نظامك غير مفعّل"
 
 msgid "Your ERP is not ready yet"
 msgstr "نظامك غير جاهز بعد"
@@ -2622,6 +3183,15 @@ msgstr "الحي"
 msgid "e.g. Ramadan offer -30%"
 msgstr "مثال: عرض رمضان -30%"
 
+msgid "e.g. cashier at the Olaya branch, or accountant who approves payments"
+msgstr "مثال: كاشير في فرع العليا، أو محاسب يعتمد المدفوعات"
+
+msgid "e.g. hrms. Offered only on plans whose apps include it"
+msgstr "مثل hrms. تُعرض فقط في الباقات التي تتضمن هذا التطبيق"
+
+msgid "free"
+msgstr "مجاناً"
+
 msgid "lines"
 msgstr "بنود"
 
@@ -2637,11 +3207,29 @@ msgstr "الشارع (سطر العنوان 1)"
 msgid "tenant_id missing"
 msgstr "معرّف المستأجر مفقود"
 
+msgid "view-only"
+msgstr "عرض فقط"
+
+msgid "{0} and {1} should not be given to the same person"
+msgstr "لا ينبغي منح {0} و{1} للشخص نفسه"
+
+msgid "{0} extra users for the remaining {1} days"
+msgstr "{0} مستخدمين إضافيين عن الأيام المتبقية ({1})"
+
+msgid "{0} free"
+msgstr "{0} شاغر"
+
 msgid "{0} free days added: {1}"
 msgstr "تمت إضافة {0} أيام مجانية: {1}"
 
 msgid "{0} invoices are not yet accepted by ZATCA"
 msgstr "{0} فواتير لم تقبلها الهيئة بعد"
+
+msgid "{0} is not available on this plan"
+msgstr "{0} غير متاحة في هذه الباقة"
+
+msgid "{0} is not included in this plan. Choose a bigger plan to use it."
+msgstr "{0} غير مشمولة في هذه الباقة. اختر باقة أكبر لاستخدامها."
 
 msgid "{0} must be a colour like #0f766e"
 msgstr "يجب أن يكون {0} لوناً مثل #0f766e"
@@ -2649,6 +3237,21 @@ msgstr "يجب أن يكون {0} لوناً مثل #0f766e"
 msgid "{0} opened the tenant ERP via support login"
 msgstr "فتح {0} نظام المستأجر عبر دخول الدعم"
 
+msgid "{0} per user per month"
+msgstr "{0} لكل مستخدم شهرياً"
+
 msgid "{0} plan - {1} ({2} to {3})"
 msgstr "باقة {0} - {1} (من {2} إلى {3})"
+
+msgid "{0} users are active. Disable users first, then reduce."
+msgstr "يوجد {0} مستخدمين نشطين. عطّل بعض المستخدمين أولاً ثم قلّل العدد."
+
+msgid "{0} users are waiting for a free seat. They are activated automatically when you buy more users."
+msgstr "{0} مستخدمين بانتظار مقعد شاغر. يُفعَّلون تلقائياً عند شراء مستخدمين إضافيين."
+
+msgid "{0} users have not logged in for {1} days. Disable them to free their seats."
+msgstr "{0} مستخدمين لم يسجلوا الدخول منذ {1} يوماً. عطّلهم لتحرير مقاعدهم."
+
+msgid "✨ Suggest access"
+msgstr "✨ اقترح الصلاحيات"
 

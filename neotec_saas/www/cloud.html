@@ -87,6 +87,7 @@
 					${s.pending_plan ? `<span>→ ${NS.esc(planName(s.pending_plan))}</span>` : ""}</div></div>
 					<div>${pill(t.status)} ${s.status && s.status !== t.status ? pill(s.status) : ""}</div></div>
 				${steps ? `<ul class="ns-plist ns-mt">${steps}</ul>` : ""}
+				${seatsBlock(t)}
 				${t.ai && t.ai.enabled ? `<div class="ns-meta">✨ ${NS.t("ai_credits")}: <b>${t.ai.left}</b> ${NS.t("ai_left")} ${t.ai.extra ? `(+${t.ai.extra})` : ""}</div>` : ""}
 				<div class="ns-actions">
 					${["Active", "Suspended"].includes(t.status) ? `<button class="ns-btn ns-btn-primary ns-btn-sm" data-open="${t.name}">${NS.t("open_erp")}</button>` : ""}
@@ -121,6 +122,153 @@
 		bind();
 	}
 
+	const mtitle = (m) => (NS.lang === "ar" && m.title_ar) || m.title;
+	function seatsBlock(t) {
+		const st = t.seats; if (!st || !t.sub) return "";
+		const used = Math.min(st.used, st.total), pct = st.total ? Math.round((100 * used) / st.total) : 0;
+		const mods = (t.modules || []).filter((m) => m.source).map((m) =>
+			`<span class="ns-chip ${m.source === "Trial" ? "trial" : ""} ${m.status === "Removing At Renewal" ? "removing" : ""}" title="${NS.esc(m.trial_end ? NS.t("trial_until") + " " + m.trial_end : "")}">${NS.esc(m.icon || "")} ${NS.esc(mtitle(m))}</span>`).join("");
+		const live = ["Active", "Suspended"].includes(t.status), canBuy = ["Trial", "Active"].includes(t.sub.status);
+		return `<div class="ns-seats"><b>👥 ${NS.t("seats_used").replace("{0}", st.used).replace("{1}", st.total)}</b>
+			<div class="ns-bar"><span style="width:${pct}%"></span></div>
+			${st.pending !== null && st.pending !== undefined ? `<span class="ns-muted">→ ${st.included + st.pending} ${NS.t("at_renewal")}</span>` : ""}</div>
+			${mods ? `<div class="ns-chips">${mods}</div>` : ""}
+			<div class="ns-actions">
+				${canBuy ? `<button class="ns-btn ns-btn-primary ns-btn-sm" data-buyu="${t.name}">＋ ${NS.t("buy_users")}</button>` : ""}
+				${canBuy && st.extra ? `<button class="ns-btn ns-btn-ghost ns-btn-sm" data-redu="${t.name}">${NS.t("reduce_users")}</button>` : ""}
+				${canBuy && (t.modules || []).length ? `<button class="ns-btn ns-btn-ghost ns-btn-sm" data-mods="${t.name}">🧩 ${NS.t("modules")}</button>` : ""}
+				${live ? `<button class="ns-btn ns-btn-ghost ns-btn-sm" data-team="${t.name}">${NS.t("manage_team")}</button>` : ""}
+			</div>`;
+	}
+
+	async function payAddons(m, args, ev) {
+		const gw = (m.querySelector("input[name=gw]:checked") || {}).value;
+		NS.busy(ev.target, true);
+		try {
+			const r = await NS.api("neotec_saas.saas_hub.api.account.addons_buy", { ...args, use_wallet: gw === "__wallet" ? 1 : 0, gateway: gw && gw !== "__wallet" ? gw : "" });
+			if (r.redirect) { location.href = r.redirect; return; }
+			NS.closeModal();
+			NS.toast(r.done ? NS.t("activated") : `${r.invoice}: ${NS.money(r.amount)}`, 5000);
+			load();
+			if (!r.done && r.invoice) document.querySelector('[data-tab="t-invoices"]').click();
+		} catch (x) { NS.showErr(m.querySelector("#merr"), x); NS.busy(ev.target, false); }
+	}
+
+	function quoteNote(q) {
+		if (q.billed_at_trial_end) return NS.t("billed_later");
+		return q.amount ? `${NS.t("total")}: <b>${NS.money(q.amount)}</b> + VAT · ${NS.t("prorated").replace("{0}", q.days_left)}` : "";
+	}
+
+	function buyUsers(tid) {
+		const t = D.tenants.find((x) => x.name === tid); if (!t || !t.sub) return;
+		const st = t.seats;
+		const m = NS.modal(`<h3>＋ ${NS.t("buy_users")} · ${NS.esc(t.company_name)}</h3>
+			<p class="ns-muted">${NS.t("seats_used").replace("{0}", st.used).replace("{1}", st.total)} · ${NS.money(st.price)} ${NS.t("per_user")} ${NS.t(t.sub.billing_cycle === "Yearly" ? "per_year" : "per_month")}</p>
+			<div class="ns-field"><label>${NS.t("qty")}</label><div class="ns-step"><button type="button" class="ns-btn ns-btn-ghost ns-btn-sm" data-d="-1">−</button><input class="ns-input" id="bq" type="number" min="1" value="1" ${st.max_extra ? `max="${st.max_extra - st.extra}"` : ""} dir="ltr"><button type="button" class="ns-btn ns-btn-ghost ns-btn-sm" data-d="1">+</button></div></div>
+			<p id="bqn"></p><div id="bgw"></div><div class="ns-err" id="merr"></div>
+			<button class="ns-btn ns-btn-primary ns-block ns-mt" id="mgo">${NS.t("continue")}</button>`);
+		const inp = m.querySelector("#bq");
+		let q = null;
+		const refresh = async () => {
+			try {
+				q = await NS.api("neotec_saas.saas_hub.api.account.addons_quote", { subscription: t.sub.name, users: inp.value }, "GET");
+				m.querySelector("#bqn").innerHTML = quoteNote(q);
+				m.querySelector("#bgw").innerHTML = q.amount ? gatewayPicker(true, q.amount * 1.15) : "";
+				NS.hideErr(m.querySelector("#merr"));
+			} catch (x) { NS.showErr(m.querySelector("#merr"), x); }
+		};
+		m.querySelectorAll(".ns-step button").forEach((b) => (b.onclick = () => { inp.value = Math.max(1, (+inp.value || 1) + +b.dataset.d); refresh(); }));
+		inp.oninput = refresh; refresh();
+		m.querySelector("#mgo").onclick = (ev) => payAddons(m, { subscription: t.sub.name, users: inp.value }, ev);
+	}
+
+	function reduceUsers(tid) {
+		const t = D.tenants.find((x) => x.name === tid); if (!t) return;
+		const st = t.seats;
+		const m = NS.modal(`<h3>${NS.t("reduce_users")}</h3><p class="ns-muted">${NS.t("reduce_note")}</p>
+			<div class="ns-field"><label>${NS.t("extra_users")}</label><input class="ns-input" id="rq" type="number" min="0" max="${st.extra}" value="${Math.max(st.extra - 1, 0)}" dir="ltr"></div>
+			<div class="ns-err" id="merr"></div><button class="ns-btn ns-btn-primary ns-block" id="mgo">${NS.t("save")}</button>`);
+		m.querySelector("#mgo").onclick = async (ev) => {
+			NS.busy(ev.target, true);
+			try { await NS.api("neotec_saas.saas_hub.api.account.addons_reduce", { subscription: t.sub.name, users: m.querySelector("#rq").value }); NS.closeModal(); NS.toast(NS.t("saved")); load(); }
+			catch (x) { NS.showErr(m.querySelector("#merr"), x); NS.busy(ev.target, false); }
+		};
+	}
+
+	function modulesModal(tid) {
+		const t = D.tenants.find((x) => x.name === tid); if (!t) return;
+		const y = t.sub.billing_cycle === "Yearly";
+		const rows = t.modules.map((x) => {
+			let act = "";
+			if (x.is_core) act = `<span class="ns-muted">${NS.t("core")}</span>`;
+			else if (x.source && x.status === "Removing At Renewal") act = `<span class="ns-muted">${NS.t("removing")}</span>`;
+			else if (x.source === "Trial") act = `<span class="ns-muted">${NS.t("trial_until")} ${x.trial_end}</span> <button class="ns-btn ns-btn-primary ns-btn-sm" data-add="${x.key}">${NS.t("keep_it")}</button>`;
+			else if (x.source) act = x.source === "Granted" ? "" : `<button class="ns-btn ns-btn-ghost ns-btn-sm" data-rm="${x.key}">${NS.t("remove")}</button>`;
+			else act = `${x.can_trial ? `<button class="ns-btn ns-btn-ghost ns-btn-sm" data-try="${x.key}">${NS.t("try_free")}</button> ` : ""}<button class="ns-btn ns-btn-primary ns-btn-sm" data-add="${x.key}">${NS.t("add_module")}</button>`;
+			const price = x.included ? NS.t("included") : `${NS.money(x.price)} ${NS.t(y ? "per_year" : "per_month")}`;
+			return `<div class="row"><div><b>${NS.esc(x.icon || "")} ${NS.esc(mtitle(x))}</b><div class="ns-muted" style="font-size:12px">${NS.esc((NS.lang === "ar" && x.description_ar) || x.description || "")}</div><div style="font-size:12px">${price}</div></div><div style="white-space:nowrap">${act}</div></div>`;
+		}).join("");
+		const m = NS.modal(`<h3>🧩 ${NS.t("modules")} · ${NS.esc(t.company_name)}</h3><div class="ns-mlist">${rows}</div><div id="mpay"></div><div class="ns-err" id="merr"></div>`);
+		m.querySelectorAll("[data-try]").forEach((b) => (b.onclick = async () => {
+			try { const r = await NS.api("neotec_saas.saas_hub.api.account.module_trial", { subscription: t.sub.name, module: b.dataset.try }); NS.closeModal(); NS.toast(`${NS.t("trial_until")} ${r.trial_end}`); load(); }
+			catch (x) { NS.showErr(m.querySelector("#merr"), x); }
+		}));
+		m.querySelectorAll("[data-rm]").forEach((b) => (b.onclick = async () => {
+			try { const r = await NS.api("neotec_saas.saas_hub.api.account.addons_reduce", { subscription: t.sub.name, remove_modules: JSON.stringify([b.dataset.rm]) }); NS.closeModal(); NS.toast(r.effective === "now" ? NS.t("saved") : NS.t("removing")); load(); }
+			catch (x) { NS.showErr(m.querySelector("#merr"), x); }
+		}));
+		m.querySelectorAll("[data-add]").forEach((b) => (b.onclick = async () => {
+			try {
+				const q = await NS.api("neotec_saas.saas_hub.api.account.addons_quote", { subscription: t.sub.name, modules: JSON.stringify([b.dataset.add]) }, "GET");
+				const names = q.lines.map((l) => NS.esc(NS.lang === "ar" ? l.title_ar || l.title : l.title)).join(", ");
+				m.querySelector("#mpay").innerHTML = `<div class="ns-card ns-mt"><b>${names}</b><p>${quoteNote(q) || NS.t("included")}</p>${q.amount ? gatewayPicker(true, q.amount * 1.15) : ""}<button class="ns-btn ns-btn-primary ns-block ns-mt" id="mgo">${NS.t("continue")}</button></div>`;
+				m.querySelector("#mgo").onclick = (ev) => payAddons(m, { subscription: t.sub.name, modules: JSON.stringify(q.modules) }, ev);
+			} catch (x) { NS.showErr(m.querySelector("#merr"), x); }
+		}));
+	}
+
+	async function teamModal(tid) {
+		const t = D.tenants.find((x) => x.name === tid); if (!t) return;
+		const m = NS.modal(`<h3>👥 ${NS.t("team")} · ${NS.esc(t.company_name)}</h3><div id="tm">…</div><div class="ns-err" id="merr"></div>`);
+		let T;
+		try { T = await NS.api("neotec_saas.saas_hub.api.account.team", { tenant: tid }, "GET"); }
+		catch (x) { NS.showErr(m.querySelector("#merr"), x); return; }
+		const pt = (p) => (NS.lang === "ar" && p.title_ar) || p.title;
+		const prof = (names) => names.map((n) => { const p = T.profiles.find((x) => x.name === n); return `<span class="ns-chip">${NS.esc(p ? pt(p) : n)}</span>`; }).join(" ");
+		const s = T.seats;
+		m.querySelector("#tm").innerHTML = `<p class="ns-muted">${NS.t("seats_used").replace("{0}", s.full).replace("{1}", s.max_users || "∞")}</p>
+			<div class="ns-mlist">${T.members.map((u) => `<div class="row"><div><b>${NS.esc(u.full_name || "")}</b> <span class="ns-muted" dir="ltr">${NS.esc(u.email)}</span>
+				<div class="ns-chips">${prof(u.profiles)}</div></div><div style="white-space:nowrap">${pill(u.status)}
+				${u.is_owner ? "" : `<button class="ns-btn ns-btn-ghost ns-btn-sm" data-ue="${NS.esc(u.email)}" data-v="${u.enabled ? 0 : 1}">${NS.t(u.enabled ? "disable" : "enable")}</button>`}</div></div>`).join("")}</div>
+			<form id="fadd" class="ns-card ns-mt"><h4 style="margin-top:0">＋ ${NS.t("add_user")}</h4>
+				<div class="ns-row"><div class="ns-field"><label>${NS.t("first_name")}</label><input class="ns-input" name="first_name" required></div>
+				<div class="ns-field"><label>${NS.t("last_name")}</label><input class="ns-input" name="last_name"></div></div>
+				<div class="ns-row"><div class="ns-field"><label>${NS.t("email")}</label><input class="ns-input" name="email" type="email" required dir="ltr"></div>
+				<div class="ns-field"><label>${NS.t("mobile")}</label><input class="ns-input" name="mobile" dir="ltr"></div></div>
+				<div class="ns-row"><div class="ns-field"><label>${NS.t("job_title")}</label><input class="ns-input" name="job_title"></div>
+				<div class="ns-field"><label>${NS.t("language")}</label><select class="ns-select" name="language"><option value="ar">العربية</option><option value="en" ${NS.lang === "en" ? "selected" : ""}>English</option></select></div></div>
+				<div class="ns-field"><label>${NS.t("access_profiles")}</label><div class="ns-mods">${T.profiles.map((p) => `<label class="ns-mod"><input type="checkbox" name="p" value="${NS.esc(p.name)}"><div><div class="t">${NS.esc(p.icon || "")} ${NS.esc(pt(p))}</div><div class="s">${NS.esc((NS.lang === "ar" && p.description_ar) || p.description || "")}</div></div></label>`).join("")}</div>
+				<div class="hint">${NS.t("more_in_erp")}</div></div>
+				<button class="ns-btn ns-btn-primary ns-block">${NS.t("add_user")}</button></form>`;
+		m.querySelectorAll("[data-ue]").forEach((b) => (b.onclick = async () => {
+			try { await NS.api("neotec_saas.saas_hub.api.account.team_save", { tenant: tid, member: JSON.stringify({ email: b.dataset.ue, enabled: +b.dataset.v }) }); NS.closeModal(); teamModal(tid); load(); }
+			catch (x) { NS.showErr(m.querySelector("#merr"), x); }
+		}));
+		m.querySelector("#fadd").onsubmit = async (e) => {
+			e.preventDefault();
+			const f = e.target, d = Object.fromEntries(new FormData(f));
+			d.profiles = [...f.querySelectorAll("input[name=p]:checked")].map((x) => x.value); delete d.p;
+			if (!d.profiles.length) { NS.showErr(m.querySelector("#merr"), NS.t("access_profiles")); return; }
+			const btn = f.querySelector("button"); NS.busy(btn, true);
+			try {
+				const r = await NS.api("neotec_saas.saas_hub.api.account.team_save", { tenant: tid, member: JSON.stringify(d) });
+				NS.closeModal(); load();
+				if (r.status === "Waiting For Seat") { NS.toast(NS.t("user_saved_wait"), 7000); buyUsers(tid); }
+				else { NS.toast(NS.t("user_added"), 5000); teamModal(tid); }
+			} catch (x) { NS.showErr(m.querySelector("#merr"), x); NS.busy(btn, false); }
+		};
+	}
+
 	function gatewayPicker(includeWallet, amount, only) {
 		const list = only ? D.gateways.filter((g) => only.includes(g.name)) : D.gateways;
 		const opts = list.map((g, i) => `<label><input type="radio" name="gw" value="${NS.esc(g.name)}" ${i === 0 && !includeWallet ? "checked" : ""}><div><div class="t">${NS.esc(NS.lang === "ar" ? g.display_name_ar || g.display_name : g.display_name || g.name)}</div></div></label>`);
@@ -129,6 +277,10 @@
 	}
 
 	function bind() {
+		document.querySelectorAll("[data-buyu]").forEach((b) => (b.onclick = () => buyUsers(b.dataset.buyu)));
+		document.querySelectorAll("[data-redu]").forEach((b) => (b.onclick = () => reduceUsers(b.dataset.redu)));
+		document.querySelectorAll("[data-mods]").forEach((b) => (b.onclick = () => modulesModal(b.dataset.mods)));
+		document.querySelectorAll("[data-team]").forEach((b) => (b.onclick = () => teamModal(b.dataset.team)));
 		document.querySelectorAll("[data-open]").forEach((b) => (b.onclick = async () => {
 			NS.busy(b, true);
 			try { const r = await NS.api("neotec_saas.saas_hub.api.account.open_erp", { tenant: b.dataset.open }); window.open(r.url, "_blank"); }
@@ -207,6 +359,11 @@
 	async function load() {
 		try { D = await NS.api("neotec_saas.saas_hub.api.account.dashboard", {}, "GET"); render(); }
 		catch (x) { NS.toast(x.message); return; }
+		if (q.get("buy") === "users" && !load.deep) {
+			load.deep = true;
+			const t = D.tenants.find((x) => x.name === q.get("tenant")) || (D.tenants.length === 1 ? D.tenants[0] : null);
+			if (t) buyUsers(t.name);
+		}
 		if (D.tenants.some((t) => ["Pending", "Provisioning"].includes(t.status))) setTimeout(load, 8000);
 	}
 	document.addEventListener("ns:lang", render);

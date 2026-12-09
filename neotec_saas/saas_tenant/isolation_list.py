@@ -34,6 +34,8 @@ GUARDED_DOCTYPES = [
 	"Email Template",
 	"Letter Head",
 	"User",
+	"SaaS Team Member",
+	"SaaS Access Profile",
 ]
 
 PROTECTED_SINGLES = [

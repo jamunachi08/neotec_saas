@@ -153,7 +153,7 @@ def ensure_isolation_fields():
 
 	fields = {}
 	for dt in GUARDED_DOCTYPES:
-		if not frappe.db.exists("DocType", dt):
+		if not frappe.db.exists("DocType", dt) or frappe.get_meta(dt).get_field("nsaas_tenant"):
 			continue
 		fields[dt] = [
 			{

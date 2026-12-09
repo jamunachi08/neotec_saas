@@ -82,17 +82,25 @@ def plan_payload(tenant) -> dict:
 		valid_until = sub.trial_end if sub.status == "Trial" else sub.current_period_end
 	if tenant.status == "Suspended":
 		status = "Suspended"
-	modules = (
-		frappe.get_all("SaaS Plan Module", filters={"parent": plan.name, "parenttype": "SaaS Plan"}, pluck="module") if plan else []
-	)
+	from neotec_saas.saas_hub.catalog import tenant_payload, uses_catalog
+
+	sub_doc = frappe.get_doc("SaaS Subscription", tenant.subscription) if tenant.subscription else None
+	extra = tenant_payload(sub_doc, plan.name) if plan else {}
+	if plan and not uses_catalog():
+		extra["allowed_modules"] = frappe.get_all(
+			"SaaS Plan Module", filters={"parent": plan.name, "parenttype": "SaaS Plan"}, pluck="module"
+		)
+	max_users = (sub_doc.total_users if sub_doc and sub_doc.total_users else (plan.max_users if plan else 0))
 	return {
+		**extra,
 		"tenant_id": tenant.name,
-		"allowed_modules": modules,
+		"owner_email": tenant.admin_email,
+		"buy_users_url": f"{account_url()}?tenant={tenant.name}&buy=users",
 		"ai_enabled": bool(plan.ai_enabled) if plan else False,
 		"theme": theme_payload(),
 		"status": status,
 		"plan_name": plan.plan_name if plan else None,
-		"max_users": plan.max_users if plan else 0,
+		"max_users": max_users,
 		"max_companies": plan.max_companies if plan else 0,
 		"max_storage_mb": plan.max_storage_mb if plan else 0,
 		"valid_until": str(valid_until) if valid_until else None,
@@ -157,13 +165,16 @@ def _limit_problems(t, u) -> str:
 	if not plan:
 		return ""
 	issues = []
-	if plan.max_users and (u.get("users") or 0) > plan.max_users:
-		issues.append(f"users {u.get('users')}/{plan.max_users}")
 	if plan.max_companies and (u.get("companies") or 0) > plan.max_companies:
 		issues.append(f"companies {u.get('companies')}/{plan.max_companies}")
 	if plan.max_storage_mb and (u.get("storage_mb") or 0) > plan.max_storage_mb:
 		issues.append(f"storage {u.get('storage_mb')}/{plan.max_storage_mb} MB")
-	if u.get("plan_state") and u["plan_state"].get("max_users") not in (None, plan.max_users):
+	allowed_users = (frappe.db.get_value("SaaS Subscription", t.subscription, "total_users") if t.subscription else 0) or plan.max_users
+	if allowed_users and (u.get("users") or 0) > allowed_users:
+		issues.append(f"users {u.get('users')}/{allowed_users}")
+	for app in u.get("missing_apps") or []:
+		issues.append(f"app {app} needed by a module is not installed")
+	if u.get("plan_state") and u["plan_state"].get("max_users") not in (None, allowed_users):
 		issues.append("limits on the site differ from the plan (re-applied)")
 	return "Over plan: " + ", ".join(issues) if issues else "OK"
 

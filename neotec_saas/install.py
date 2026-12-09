@@ -35,6 +35,8 @@ def after_migrate():
 		ensure_isolation_fields()
 	if role == "Control Plane":
 		seed_control_plane()
+		seed_catalog()
+		seed_access_profiles()
 	seed_website()
 	seed_ai_agents()
 	frappe.db.commit()
@@ -100,17 +102,17 @@ def seed_control_plane():
 	"""Starter plans + a bank transfer method so the portal works out of the box."""
 	if not frappe.db.count("SaaS Plan"):
 		plans = [
-			dict(plan_name="Starter", plan_name_ar="المبتدئ", sort_order=1, monthly_price=199, yearly_price=1990, max_users=3, max_companies=1,
+			dict(plan_name="Starter", plan_name_ar="المبتدئ", sort_order=1, monthly_price=199, yearly_price=1990, max_users=2, max_companies=1, extra_user_monthly_price=49, extra_user_yearly_price=490,
 				max_storage_mb=2048, tenancy_modes="Shared Database", trial_days=14, ai_credits_monthly=2000,
 				description="For small shops and freelancers", description_ar="للمحلات الصغيرة والمستقلين",
 				features_en="Accounting, Sales, Purchasing, Inventory\nZATCA Phase 1 & 2 e-invoicing\nArabic & English\nEmail support",
 				features_ar="المحاسبة والمبيعات والمشتريات والمخزون\nالفوترة الإلكترونية المرحلة الأولى والثانية\nعربي وإنجليزي\nدعم عبر البريد"),
-			dict(plan_name="Business", plan_name_ar="الأعمال", sort_order=2, highlight=1, monthly_price=499, yearly_price=4990, max_users=10, max_companies=2,
+			dict(plan_name="Business", plan_name_ar="الأعمال", sort_order=2, highlight=1, monthly_price=499, yearly_price=4990, max_users=2, max_companies=2, extra_user_monthly_price=39, extra_user_yearly_price=390, free_viewer_users=2,
 				max_storage_mb=10240, tenancy_modes="Both", trial_days=14, ai_credits_monthly=10000,
 				description="Growing SMEs with multiple teams", description_ar="للشركات المتوسطة النامية",
 				features_en="Everything in Starter\nDedicated database option\nPOS, HR & Projects\nMulti-company (2)\nPriority support",
 				features_ar="كل مزايا المبتدئ\nقاعدة بيانات مستقلة\nنقاط البيع والموارد البشرية والمشاريع\nشركتان\nدعم أولوية"),
-			dict(plan_name="Enterprise", plan_name_ar="المؤسسات", sort_order=3, monthly_price=1499, yearly_price=14990, max_users=50, max_companies=10,
+			dict(plan_name="Enterprise", plan_name_ar="المؤسسات", sort_order=3, monthly_price=1499, yearly_price=14990, max_users=2, max_companies=10, extra_user_monthly_price=29, extra_user_yearly_price=290, free_viewer_users=5,
 				max_storage_mb=51200, tenancy_modes="Dedicated Database", trial_days=14, ai_credits_monthly=50000,
 				description="Groups and regulated businesses", description_ar="للمجموعات والجهات المنظمة",
 				features_en="Dedicated database\nUp to 10 companies\nCustom apps on request\nSLA & onboarding",
@@ -208,3 +210,140 @@ def seed_ai_agents():
 		return
 	for a in AGENTS:
 		frappe.get_doc(dict(doctype="Neotec AI Agent", enabled=1, **a)).insert(ignore_permissions=True)
+
+
+# ------------------------------------------------------------------ v1.2 module catalog + access profiles
+MODULES = [
+	# key, title, title_ar, icon, category, core, erp modules, depends, recommended for, monthly, yearly, requires_app, desc, desc_ar
+	("accounting", "Accounting & VAT", "المحاسبة والضريبة", "📊", "Finance", 1, ["Accounts"], [], "", 0, 0, "",
+		"Chart of accounts, VAT returns, banking and ZATCA e-invoicing.", "دليل الحسابات والإقرار الضريبي والبنوك والفوترة الإلكترونية."),
+	("sales", "Sales & Customers", "المبيعات والعملاء", "🛒", "Sales", 0, ["Selling", "CRM"], ["accounting"],
+		"Retail,Wholesale & Distribution,Services,Manufacturing,Construction & Contracting,Restaurants & Cafes,Healthcare,Education,Other", 39, 390, "",
+		"Quotations, sales orders, invoices, leads and customers.", "عروض الأسعار وأوامر البيع والفواتير والعملاء المحتملون."),
+	("purchasing", "Purchasing", "المشتريات", "🧾", "Operations", 0, ["Buying"], ["accounting"],
+		"Retail,Wholesale & Distribution,Manufacturing,Construction & Contracting,Restaurants & Cafes", 39, 390, "",
+		"Supplier quotations, purchase orders and supplier invoices.", "عروض الموردين وأوامر الشراء وفواتير الموردين."),
+	("inventory", "Inventory", "المخزون", "📦", "Operations", 0, ["Stock"], ["accounting"],
+		"Retail,Wholesale & Distribution,Manufacturing,Restaurants & Cafes", 49, 490, "",
+		"Items, warehouses, stock transfers, batches and barcodes.", "الأصناف والمستودعات والتحويلات والدُفعات والباركود."),
+	("pos", "Point of Sale", "نقاط البيع", "🏪", "Sales", 0, ["Selling"], ["sales", "inventory"], "Retail,Restaurants & Cafes", 49, 490, "",
+		"Fast checkout for branches with cashier shifts and ZATCA receipts.", "بيع سريع للفروع مع ورديات الكاشير وإيصالات متوافقة مع الزكاة."),
+	("projects", "Projects & Timesheets", "المشاريع وسجلات الوقت", "🗂️", "Operations", 0, ["Projects"], ["accounting"],
+		"Services,Construction & Contracting", 39, 390, "",
+		"Projects, tasks, timesheets and project profitability.", "المشاريع والمهام وسجلات الوقت وربحية المشاريع."),
+	("assets", "Fixed Assets", "الأصول الثابتة", "🏢", "Finance", 0, ["Assets"], ["accounting"], "Construction & Contracting,Manufacturing,Healthcare", 29, 290, "",
+		"Asset register, depreciation and maintenance.", "سجل الأصول والإهلاك والصيانة."),
+	("support", "Service & Maintenance", "الخدمة والصيانة", "🛠️", "Operations", 0, ["Support", "Maintenance"], ["sales"], "Services", 29, 290, "",
+		"Service tickets, warranty claims and maintenance visits.", "تذاكر الخدمة ومطالبات الضمان وزيارات الصيانة."),
+	("manufacturing", "Manufacturing", "التصنيع", "🏭", "Industry", 0, ["Manufacturing", "Subcontracting", "Quality Management"], ["inventory", "purchasing"],
+		"Manufacturing", 149, 1490, "", "Bills of materials, work orders, job cards and quality.", "قوائم المواد وأوامر العمل وبطاقات التشغيل والجودة."),
+	("hr", "HR & Payroll", "الموارد البشرية والرواتب", "👥", "People", 0, ["HR", "Payroll"], ["accounting"], "", 99, 990, "hrms",
+		"Employees, attendance, leave and payroll with GOSI.", "الموظفون والحضور والإجازات والرواتب مع التأمينات."),
+]
+
+PLAN_MODULES = {
+	"Starter": ["accounting", "sales", "purchasing", "inventory", "pos"],
+	"Business": ["accounting", "sales", "purchasing", "inventory", "pos", "projects", "assets", "support"],
+	"Enterprise": [m[0] for m in MODULES],
+}
+
+
+def seed_catalog():
+	if not frappe.db.exists("DocType", "SaaS App Module") or frappe.db.count("SaaS App Module"):
+		return
+	for i, (key, t, ta, icon, cat, core, erp, deps, rec, pm, py, app, d, da) in enumerate(MODULES):
+		doc = frappe.get_doc(
+			{
+				"doctype": "SaaS App Module", "module_key": key, "title": t, "title_ar": ta, "icon": icon, "category": cat,
+				"is_core": core, "enabled": 1, "sort_order": i + 1, "requires_app": app, "recommended_for": rec,
+				"addon_monthly_price": pm, "addon_yearly_price": py, "trial_days": 0 if core else 14,
+				"description": d, "description_ar": da, "erp_modules": [{"module": m} for m in erp],
+			}
+		)
+		doc.flags.ignore_links = True
+		doc.insert(ignore_permissions=True)
+	for i, (key, *_rest) in enumerate(MODULES):
+		deps = MODULES[i][7]
+		if deps:
+			doc = frappe.get_doc("SaaS App Module", key)
+			doc.set("depends_on", [{"app_module": k} for k in deps])
+			doc.flags.ignore_links = True
+			doc.save(ignore_permissions=True)
+	# plans: give every plan an explicit module list so nothing a customer has today disappears
+	all_keys = [m[0] for m in MODULES]
+	for name in frappe.get_all("SaaS Plan", pluck="name"):
+		p = frappe.get_doc("SaaS Plan", name)
+		if p.included_app_modules:
+			continue
+		apps = {a.strip() for a in (p.apps or "").split(",")}
+		keys = PLAN_MODULES.get(name)
+		if not keys:
+			legacy = {r.module for r in p.modules or []}
+			keys = [m[0] for m in MODULES if not legacy or set(m[6]) & legacy]
+		keys = [k for k in keys if k in all_keys and (not dict((m[0], m[11]) for m in MODULES)[k] or dict((m[0], m[11]) for m in MODULES)[k] in apps)]
+		p.set("included_app_modules", [{"app_module": k} for k in keys])
+		p.allow_addon_modules = 1
+		p.save(ignore_permissions=True)
+
+
+PROFILES = [
+	# key, title, title_ar, icon, module, admin, view_only, roles, limits, conflicts, desc, desc_ar
+	("company_admin", "Company Administrator", "مدير الشركة", "👑", "", 1, 0,
+		["System Manager", "Accounts Manager", "Accounts User", "Sales Manager", "Sales User", "Purchase Manager", "Purchase User",
+			"Stock Manager", "Stock User", "Item Manager", "Projects User", "Fatoora Manager", "Tenant Admin"],
+		["Company"], [], "Full access, manages users and settings.", "صلاحيات كاملة وإدارة المستخدمين والإعدادات."),
+	("accountant", "Accountant", "محاسب", "📊", "accounting", 0, 0, ["Accounts User", "Accounts Manager", "Fatoora Manager"],
+		["Company", "Branch", "Cost Center"], [], "Journals, payments, VAT and ZATCA.", "القيود والمدفوعات والضريبة والفوترة الإلكترونية."),
+	("accounts_clerk", "Accounts Clerk", "موظف حسابات", "🧮", "accounting", 0, 0, ["Accounts User"],
+		["Company", "Branch", "Cost Center"], [], "Records invoices and payments.", "تسجيل الفواتير والمدفوعات."),
+	("auditor", "Auditor (view-only)", "مدقق (عرض فقط)", "🔍", "accounting", 0, 1, ["Auditor"],
+		["Company"], [], "Reads accounts and reports, changes nothing.", "يطّلع على الحسابات والتقارير دون أي تعديل."),
+	("sales_rep", "Sales Representative", "مندوب مبيعات", "🤝", "sales", 0, 0, ["Sales User"],
+		["Company", "Branch", "Territory", "Warehouse"], [], "Quotations, orders and invoices for their customers.", "عروض الأسعار والطلبات والفواتير لعملائه."),
+	("sales_manager", "Sales Manager", "مدير المبيعات", "📈", "sales", 0, 0, ["Sales Manager", "Sales User"],
+		["Company", "Branch", "Territory"], [], "All sales, pricing and customers.", "جميع المبيعات والأسعار والعملاء."),
+	("cashier", "Cashier", "كاشير", "🏪", "pos", 0, 0, ["Sales User"],
+		["Company", "Branch", "Warehouse", "POS Profile"], ["accountant"], "Sells at the POS of their branch.", "البيع من نقطة البيع في فرعه."),
+	("purchaser", "Purchasing Officer", "مسؤول مشتريات", "🧾", "purchasing", 0, 0, ["Purchase User"],
+		["Company", "Branch", "Warehouse", "Cost Center"], ["accountant", "storekeeper"], "Purchase requests, orders and supplier invoices.", "طلبات وأوامر الشراء وفواتير الموردين."),
+	("purchase_manager", "Purchasing Manager", "مدير المشتريات", "🛍️", "purchasing", 0, 0, ["Purchase Manager", "Purchase User"],
+		["Company", "Branch"], [], "Approves purchasing and manages suppliers.", "اعتماد المشتريات وإدارة الموردين."),
+	("storekeeper", "Storekeeper", "أمين مستودع", "📦", "inventory", 0, 0, ["Stock User"],
+		["Company", "Branch", "Warehouse"], [], "Receipts, deliveries and stock transfers.", "الاستلام والتسليم والتحويلات المخزنية."),
+	("stock_manager", "Inventory Manager", "مدير المخزون", "🏬", "inventory", 0, 0, ["Stock Manager", "Stock User", "Item Manager"],
+		["Company", "Branch", "Warehouse"], [], "Items, prices, warehouses and stock counts.", "الأصناف والأسعار والمستودعات والجرد."),
+	("production", "Production Supervisor", "مشرف إنتاج", "🏭", "manufacturing", 0, 0, ["Manufacturing User", "Stock User"],
+		["Company", "Warehouse"], [], "Work orders, job cards and material transfers.", "أوامر العمل وبطاقات التشغيل وتحويل المواد."),
+	("project_user", "Project Team", "فريق المشاريع", "🗂️", "projects", 0, 0, ["Projects User"],
+		["Company", "Branch", "Cost Center"], [], "Tasks and timesheets.", "المهام وسجلات الوقت."),
+	("service_agent", "Service Agent", "موظف خدمة", "🛠️", "support", 0, 0, ["Support Team", "Maintenance User"],
+		["Company", "Branch", "Territory"], [], "Tickets, warranty claims and visits.", "التذاكر ومطالبات الضمان والزيارات."),
+	("hr_officer", "HR Officer", "موظف موارد بشرية", "👥", "hr", 0, 0, ["HR User", "HR Manager"],
+		["Company", "Branch"], [], "Employees, attendance, leave and payroll.", "الموظفون والحضور والإجازات والرواتب."),
+	("employee", "Employee Self-service", "خدمة ذاتية للموظف", "🙋", "hr", 0, 0, ["Employee"],
+		["Company"], [], "Own leave, attendance and expense claims.", "إجازاته وحضوره ومطالبات المصروفات الخاصة به."),
+]
+
+
+def seed_access_profiles():
+	if not frappe.db.exists("DocType", "SaaS Access Profile") or frappe.db.count("SaaS Access Profile"):
+		return
+	limit_field = {"Company": "restrict_company", "Branch": "restrict_branch", "Warehouse": "restrict_warehouse",
+		"Cost Center": "restrict_cost_center", "Territory": "restrict_territory", "POS Profile": "restrict_pos_profile"}
+	for i, (key, t, ta, icon, mod, admin, vo, roles, limits, _c, d, da) in enumerate(PROFILES):
+		doc = frappe.get_doc(
+			{
+				"doctype": "SaaS Access Profile", "profile_key": key, "title": t, "title_ar": ta, "icon": icon,
+				"app_module": mod or None, "is_admin": admin, "view_only": vo, "enabled": 1, "sort_order": i + 1,
+				"description": d, "description_ar": da, "roles": [{"role": r} for r in roles],
+				**{f: int(k in limits) for k, f in limit_field.items()},
+			}
+		)
+		doc.flags.ignore_links = True
+		doc.insert(ignore_permissions=True)
+	for key, *rest in PROFILES:
+		conflicts = rest[8]
+		if conflicts:
+			doc = frappe.get_doc("SaaS Access Profile", key)
+			doc.set("conflicts_with", [{"profile": c} for c in conflicts])
+			doc.save(ignore_permissions=True)

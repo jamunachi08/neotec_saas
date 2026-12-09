@@ -172,6 +172,11 @@ def make_invoice(subscription, purpose="Subscription", period_start=None, target
 			return frappe.get_doc("SaaS Invoice", existing)
 	rate = flt(amount) if amount is not None else plan_price(plan, cycle)
 	plan_doc = frappe.get_cached_doc("SaaS Plan", plan)
+	extra_lines = []
+	if purpose == "Subscription" and amount is None:
+		from neotec_saas.saas_hub.catalog import renewal_lines
+
+		extra_lines = renewal_lines(sub, cycle, plan, start, end)
 	inv = frappe.get_doc(
 		{
 			"doctype": "SaaS Invoice",
@@ -192,7 +197,8 @@ def make_invoice(subscription, purpose="Subscription", period_start=None, target
 					"qty": 1,
 					"rate": rate,
 				}
-			],
+			]
+			+ extra_lines,
 		}
 	)
 	inv.insert(ignore_permissions=True)
@@ -341,17 +347,29 @@ def on_invoice_paid(inv):
 			(cint(inv.ai_credits), inv.tenant),
 		)
 		return
+	if inv.purpose == "Add-on" and inv.subscription:
+		import json
+
+		from neotec_saas.saas_hub.catalog import apply_addons
+
+		apply_addons(inv.subscription, cint(inv.addon_users), json.loads(inv.addon_modules or "[]"))
+		return
 	if inv.purpose == "Subscription" and flt(inv.grand_total) > 0:
 		reward_referrer(inv.customer)
 	if not inv.subscription:
 		return
+	from neotec_saas.saas_hub.catalog import on_period_renewed, reconcile_with_plan
+
 	sub = frappe.get_doc("SaaS Subscription", inv.subscription)
 	if inv.purpose == "Upgrade" and inv.target_plan:
 		sub.plan = inv.target_plan
 		sub.price = plan_price(sub.plan, sub.billing_cycle)
+		reconcile_with_plan(sub, sub.plan)
 	elif inv.purpose == "Subscription":
-		if inv.target_plan:
+		on_period_renewed(sub)
+		if inv.target_plan and inv.target_plan != sub.plan:
 			sub.plan = inv.target_plan
+			reconcile_with_plan(sub, sub.plan)
 		sub.pending_plan = None
 		sub.current_period_start = inv.period_start
 		sub.current_period_end = inv.period_end
@@ -398,7 +416,10 @@ def change_plan(subscription: str, new_plan: str, cycle: str | None = None) -> d
 	old_price = plan_price(sub.plan, sub.billing_cycle)
 	new_price = plan_price(new_plan, cycle)
 	if sub.status == "Trial":
+		from neotec_saas.saas_hub.catalog import reconcile_with_plan
+
 		sub.plan, sub.billing_cycle, sub.price = new_plan, cycle, new_price
+		reconcile_with_plan(sub, new_plan)
 		sub.save(ignore_permissions=True)
 		frappe.enqueue("neotec_saas.saas_hub.provisioning.push_plan", tenant=sub.tenant, enqueue_after_commit=True)
 		return {"changed": True}
@@ -410,7 +431,10 @@ def change_plan(subscription: str, new_plan: str, cycle: str | None = None) -> d
 		amount = flt((new_price - old_price) * left / total_days, 2)
 		if amount <= 0:
 			# nothing to charge (same price tier): switch now, no invoice
+			from neotec_saas.saas_hub.catalog import reconcile_with_plan
+
 			sub.plan, sub.price = new_plan, new_price
+			reconcile_with_plan(sub, new_plan)
 			sub.save(ignore_permissions=True)
 			frappe.enqueue("neotec_saas.saas_hub.provisioning.push_plan", tenant=sub.tenant, enqueue_after_commit=True)
 			return {"changed": True}

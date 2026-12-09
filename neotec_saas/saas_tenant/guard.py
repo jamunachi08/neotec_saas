@@ -69,7 +69,7 @@ def current_state(user: str | None = None) -> dict | None:
 # ------------------------------------------------------------------ hooks
 BUSINESS_MODULES = (
 	"Accounts", "Selling", "Buying", "Stock", "Manufacturing", "Projects", "CRM", "Assets",
-	"Quality Management", "Support", "Maintenance", "Subcontracting",
+	"Quality Management", "Support", "Maintenance", "Subcontracting", "HR", "Payroll",
 )
 
 
@@ -191,8 +191,9 @@ def block_if_read_only(doc, method=None):
 
 
 def check_user_limit(doc, method=None):
-	"""User.validate: enforce max_users for system users."""
-	if frappe.flags.in_install or frappe.flags.in_setup_wizard or frappe.flags.nsaas_system:
+	"""User.validate: a new or re-enabled system user needs a free seat (members added
+	through My Team are checked there and may wait for a seat instead of failing)."""
+	if frappe.flags.in_install or frappe.flags.in_setup_wizard or frappe.flags.nsaas_system or doc.flags.nsaas_seat_ok:
 		return
 	if doc.name in ("Administrator", "Guest") or not doc.enabled or doc.user_type != "System User":
 		return
@@ -203,13 +204,15 @@ def check_user_limit(doc, method=None):
 	st = current_state(frappe.session.user)
 	if not st or not st.get("max_users"):
 		return
-	if _role() == "Shared Pool" and st.get("tenant_id"):
-		used = frappe.db.count("User", {"enabled": 1, "user_type": "System User", "nsaas_tenant": st["tenant_id"], "name": ["!=", doc.name]})
-	else:
-		used = frappe.db.count("User", {"enabled": 1, "user_type": "System User", "name": ["not in", ["Administrator", "Guest", doc.name]]})
-	if used >= st["max_users"]:
+	from .team import seat_usage
+
+	used = seat_usage(st.get("tenant_id"), exclude=doc.name)
+	if used["full"] >= st["max_users"]:
+		url = st.get("account_url") or ""
 		frappe.throw(
-			_("Your {0} plan allows {1} users. Upgrade your plan to add more.").format(st.get("plan") or "", st["max_users"]),
+			_("All {0} users of your plan are in use. Buy more users from your account page and they are activated at once: {1}").format(
+				st["max_users"], url
+			),
 			title=_("User limit reached"),
 		)
 

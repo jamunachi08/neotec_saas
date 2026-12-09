@@ -73,6 +73,17 @@
 						<div><div class="t" data-en="{{ p.plan_name }}" data-ar="{{ p.plan_name_ar or p.plan_name }}">{{ p.plan_name }}</div><div class="s price"></div></div></label>
 				{% endfor %}
 				</div></div>
+			<div class="ns-field" id="mod-wrap" hidden><label data-i18n="modules">Modules</label>
+				<div class="hint" id="mod-hint"></div>
+				<div class="ns-mods" id="mods"></div>
+				<input type="hidden" name="modules" id="modules-input"></div>
+			<div class="ns-field" id="users-wrap" hidden><label data-i18n="users_l">Users</label>
+				<div class="ns-users"><span id="users-inc"></span>
+					<div class="ns-step"><button type="button" class="ns-btn ns-btn-ghost ns-btn-sm" data-d="-1" aria-label="-">−</button>
+					<input class="ns-input" name="extra_users" id="extra-users" type="number" min="0" value="0" dir="ltr">
+					<button type="button" class="ns-btn ns-btn-ghost ns-btn-sm" data-d="1" aria-label="+">+</button></div>
+					<span class="ns-muted" id="users-price"></span></div>
+				<div class="hint" id="users-hint"></div></div>
 			<div class="ns-row">
 				<div class="ns-field"><label data-i18n="cycle">Billing</label>
 					<select class="ns-select" name="billing_cycle">
@@ -86,6 +97,7 @@
 					<label><input type="radio" name="tenancy_mode" value="Dedicated Database" {{ 'checked' if default_tenancy == 'Dedicated Database' else '' }}><div><div class="t" data-i18n="dedicated"></div><div class="s" data-i18n="dedicated_s"></div></div></label>
 					<label><input type="radio" name="tenancy_mode" value="Shared Database" {{ 'checked' if default_tenancy == 'Shared Database' else '' }}><div><div class="t" data-i18n="shared"></div><div class="s" data-i18n="shared_s"></div></div></label>
 				</div></div>
+			<div class="ns-sum" id="sum" hidden></div>
 			<div class="ns-info" id="trial-note" data-i18n="trial_note"></div>
 			<button class="ns-btn ns-btn-primary ns-block ns-btn-lg" data-i18n="create">Create my ERP</button>
 		</form>
@@ -118,6 +130,9 @@
 <script>
 (function () {
 	const HAS_CUSTOMER = {{ 'true' if has_customer else 'false' }};
+	const CAT = {{ catalog | tojson }};
+	const chosen = new Set();
+	let lastPlan = null;
 	const LOGGED_IN = {{ 'true' if logged_in else 'false' }};
 	const err = () => document.getElementById("err");
 	let state = {};
@@ -188,9 +203,90 @@
 		wrap.hidden = modes !== "Both";
 		if (modes !== "Both") { const r = f3.querySelector(`input[name=tenancy_mode][value="${modes}"]`); if (r) r.checked = true; }
 		document.getElementById("trial-note").hidden = !(sel && (+sel.dataset.trial > 0 || sel.dataset.free === "1"));
+		renderModules();
+	}
+
+	// ---- modules + users
+	const MOD = Object.fromEntries((CAT.modules || []).map((m) => [m.module_key, m]));
+	const mt = (m) => (NS.lang === "ar" && m.title_ar) || m.title;
+	const dependents = (k) => Object.values(MOD).filter((m) => (m.depends_on || []).includes(k)).map((m) => m.module_key);
+	function addWithDeps(k) { if (!MOD[k] || chosen.has(k)) return; chosen.add(k); (MOD[k].depends_on || []).forEach(addWithDeps); }
+	function removeWithDependents(k) { chosen.delete(k); dependents(k).forEach((d) => chosen.has(d) && removeWithDependents(d)); }
+	function recommended() {
+		const bt = f3 && f3.business_type.value;
+		return Object.values(MOD).filter((m) => bt && (m.recommended_for || "").split(",").map((x) => x.trim()).includes(bt)).map((m) => m.module_key);
+	}
+	function planCfg() {
+		const sel = f3 && f3.querySelector("input[name=plan]:checked");
+		return sel ? { sel, pc: (CAT.plans || {})[sel.value] } : {};
+	}
+	function resetChoice(pc) {
+		chosen.clear();
+		const rec = recommended();
+		const inc = pc.included.filter((k) => !MOD[k].is_core);
+		let picks = pc.max_pick ? rec.filter((k) => inc.includes(k)).concat(inc.filter((k) => !rec.includes(k))).slice(0, pc.max_pick) : inc;
+		Object.values(MOD).filter((m) => m.is_core && pc.offered.includes(m.module_key)).forEach((m) => addWithDeps(m.module_key));
+		picks.forEach(addWithDeps);
+	}
+	function renderModules() {
+		const { sel, pc } = planCfg();
+		const wrap = document.getElementById("mod-wrap"), uw = document.getElementById("users-wrap");
+		if (!sel || !pc || !(CAT.modules || []).length) { wrap.hidden = uw.hidden = true; document.getElementById("sum").hidden = true; return; }
+		if (lastPlan !== sel.value) { resetChoice(pc); lastPlan = sel.value; }
+		const cyc = f3.billing_cycle.value, y = cyc === "Yearly";
+		const rec = recommended();
+		wrap.hidden = false;
+		document.getElementById("mod-hint").textContent = pc.max_pick ? NS.t("pick_n").replace("{0}", pc.max_pick) : NS.t("modules_s");
+		document.getElementById("mods").innerHTML = CAT.modules.map((m) => {
+			const k = m.module_key, offered = pc.offered.includes(k), inc = pc.included.includes(k);
+			const locked = m.is_core || (!pc.choice && inc) || !offered;
+			const price = y ? m.addon_yearly_price : m.addon_monthly_price;
+			const tag = !offered ? NS.t("not_in_plan") : m.is_core ? NS.t("core") : inc ? NS.t("included") : `+ ${NS.money(price)} ${NS.t(y ? "per_year" : "per_month")}`;
+			return `<label class="ns-mod ${offered ? "" : "off"} ${inc ? "inc" : "addon"}">
+				<input type="checkbox" value="${NS.esc(k)}" ${chosen.has(k) ? "checked" : ""} ${locked ? "disabled" : ""}>
+				<div><div class="t">${NS.esc(m.icon || "")} ${NS.esc(mt(m))}${rec.includes(k) ? ` <span class="ns-rec">${NS.t("recommended")}</span>` : ""}</div>
+				<div class="s">${NS.esc((NS.lang === "ar" && m.description_ar) || m.description || "")}</div>
+				<div class="p">${tag}</div></div></label>`;
+		}).join("");
+		document.querySelectorAll("#mods input").forEach((cb) => (cb.onchange = () => {
+			const k = cb.value;
+			if (cb.checked) {
+				const before = new Set(chosen); addWithDeps(k);
+				const picked = [...chosen].filter((x) => pc.included.includes(x) && !MOD[x].is_core).length;
+				if (pc.max_pick && picked > pc.max_pick) { chosen.clear(); before.forEach((x) => chosen.add(x)); NS.toast(NS.t("pick_n").replace("{0}", pc.max_pick)); }
+				if ([...chosen].some((x) => !pc.offered.includes(x))) { chosen.clear(); before.forEach((x) => chosen.add(x)); }
+			} else removeWithDependents(k);
+			renderModules();
+		}));
+		// users
+		uw.hidden = false;
+		const seat = y ? pc.seat_yearly : pc.seat_monthly;
+		const eu = document.getElementById("extra-users");
+		eu.max = pc.max_extra_users || 999;
+		if (+eu.value > +eu.max) eu.value = eu.max;
+		document.getElementById("users-inc").textContent = NS.t("users_inc").replace("{0}", pc.max_users) + " +";
+		document.getElementById("users-price").textContent = seat ? `× ${NS.money(seat)} ${NS.t("per_user")} ${NS.t(y ? "per_year" : "per_month")}` : "";
+		document.getElementById("users-hint").textContent = pc.free_viewer_users ? NS.t("view_only_free").replace("{0}", pc.free_viewer_users) : "";
+		document.getElementById("modules-input").value = JSON.stringify([...chosen]);
+		// summary
+		const base = +(y ? sel.dataset.y : sel.dataset.m) || 0;
+		const addMods = [...chosen].filter((k) => !pc.included.includes(k)).reduce((a, k) => a + (+(y ? MOD[k].addon_yearly_price : MOD[k].addon_monthly_price) || 0), 0);
+		const addUsers = (+eu.value || 0) * (+seat || 0);
+		const total = base + addMods + addUsers;
+		const sum = document.getElementById("sum");
+		sum.hidden = false;
+		const trial = +sel.dataset.trial > 0 && sel.dataset.free !== "1";
+		sum.innerHTML = `<div><span>${NS.t("plan_price")}</span><b>${NS.money(base)}</b></div>
+			${addMods + addUsers ? `<div><span>${NS.t("addons_l")}</span><b>${NS.money(addMods + addUsers)}</b></div>` : ""}
+			<div class="tot"><span>${NS.t("summary")} ${NS.t(y ? "per_year" : "per_month")}</span><b>${NS.money(total)}</b></div>
+			<div class="ns-muted">${NS.t("before_vat")}${trial ? " · " + NS.t("trial_free_addons") : ""}</div>`;
 	}
 	if (f3) {
-		f3.addEventListener("change", syncPlan);
+		f3.addEventListener("change", (e) => { if (e.target.name === "business_type") lastPlan = null; if (!e.target.closest("#mods")) syncPlan(); });
+		document.querySelectorAll(".ns-step button").forEach((b) => (b.onclick = () => {
+			const eu = document.getElementById("extra-users"); eu.value = Math.max(0, Math.min(+eu.max || 999, (+eu.value || 0) + +b.dataset.d)); renderModules();
+		}));
+		document.getElementById("extra-users").addEventListener("input", renderModules);
 		document.addEventListener("ns:lang", syncPlan);
 		let t;
 		const sub = f3.subdomain, msg = document.getElementById("sub-msg");

@@ -1,0 +1,262 @@
+{
+ "actions": [],
+ "autoname": "field:email",
+ "creation": "2026-12-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "email",
+  "first_name",
+  "last_name",
+  "full_name",
+  "mobile",
+  "language",
+  "column_break_1",
+  "status",
+  "enabled",
+  "job_title",
+  "department",
+  "valid_till",
+  "user",
+  "seat_type",
+  "is_owner",
+  "nsaas_tenant",
+  "section_break_1",
+  "access_profiles",
+  "restrictions",
+  "section_break_2",
+  "login_after",
+  "login_before",
+  "column_break_2",
+  "restrict_ip",
+  "section_break_3",
+  "last_login",
+  "sync_message",
+  "column_break_3",
+  "sod_warning",
+  "ai_job_description"
+ ],
+ "fields": [
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Email",
+   "options": "Email",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "first_name",
+   "fieldtype": "Data",
+   "label": "First Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "last_name",
+   "fieldtype": "Data",
+   "label": "Last Name"
+  },
+  {
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Full Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mobile",
+   "fieldtype": "Data",
+   "label": "Mobile",
+   "options": "Phone"
+  },
+  {
+   "default": "ar",
+   "fieldname": "language",
+   "fieldtype": "Select",
+   "label": "Language",
+   "options": "ar\nen"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Active\nWaiting For Seat\nDisabled",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "job_title",
+   "fieldtype": "Data",
+   "label": "Job Title"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Data",
+   "label": "Department"
+  },
+  {
+   "description": "Temporary access: the user is disabled automatically after this date",
+   "fieldname": "valid_till",
+   "fieldtype": "Date",
+   "label": "Access Ends On"
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "seat_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Seat",
+   "options": "Full\nView-only",
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_owner",
+   "fieldtype": "Check",
+   "label": "Account Owner",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nsaas_tenant",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "SaaS Tenant",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Access"
+  },
+  {
+   "fieldname": "access_profiles",
+   "fieldtype": "Table MultiSelect",
+   "label": "Access Profiles",
+   "options": "SaaS Team Member Profile",
+   "reqd": 1
+  },
+  {
+   "fieldname": "restrictions",
+   "fieldtype": "Table",
+   "label": "Limit Access To",
+   "options": "SaaS Team Member Restriction"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Login Rules"
+  },
+  {
+   "fieldname": "login_after",
+   "fieldtype": "Int",
+   "label": "Login Allowed From Hour (0-23)"
+  },
+  {
+   "fieldname": "login_before",
+   "fieldtype": "Int",
+   "label": "Login Allowed Until Hour (0-23)"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Comma separated. Empty = any",
+   "fieldname": "restrict_ip",
+   "fieldtype": "Small Text",
+   "label": "Login Only From IP Addresses"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "last_login",
+   "fieldtype": "Datetime",
+   "label": "Last Login",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sync_message",
+   "fieldtype": "Small Text",
+   "label": "Last Sync",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sod_warning",
+   "fieldtype": "Small Text",
+   "label": "Access Conflicts",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ai_job_description",
+   "fieldtype": "Small Text",
+   "label": "Job Description (for AI suggestion)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-09 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS Tenant",
+ "name": "SaaS Team Member",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Tenant Admin",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "full_name,job_title",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "full_name",
+ "track_changes": 1
+}

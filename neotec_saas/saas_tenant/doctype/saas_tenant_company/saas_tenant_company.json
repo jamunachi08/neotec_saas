@@ -16,7 +16,10 @@
   "max_storage_mb",
   "users_count",
   "account_url",
-  "allowed_modules"
+  "allowed_modules",
+  "free_viewer_users",
+  "seat_price",
+  "app_modules_json"
  ],
  "fields": [
   {
@@ -87,6 +90,21 @@
    "fieldname": "allowed_modules",
    "fieldtype": "Small Text",
    "label": "Modules Included In Plan"
+  },
+  {
+   "fieldname": "free_viewer_users",
+   "fieldtype": "Int",
+   "label": "Free View-only Users"
+  },
+  {
+   "fieldname": "seat_price",
+   "fieldtype": "Currency",
+   "label": "Price Per Extra User"
+  },
+  {
+   "fieldname": "app_modules_json",
+   "fieldtype": "Long Text",
+   "label": "Modules (JSON)"
   }
  ],
  "index_web_pages_for_search": 0,

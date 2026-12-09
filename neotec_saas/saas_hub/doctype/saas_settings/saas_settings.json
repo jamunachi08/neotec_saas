@@ -117,6 +117,17 @@
   "column_break_13",
   "max_storage_mb",
   "section_break_16",
+  "free_viewer_users",
+  "seat_price",
+  "column_break_14",
+  "app_modules_json",
+  "section_break_17",
+  "inactive_days_alert",
+  "block_sod_conflicts",
+  "column_break_15",
+  "default_user_language",
+  "send_welcome_email",
+  "section_break_18",
   "allowed_modules",
   "theme_primary",
   "theme_logo",
@@ -768,6 +779,70 @@
   {
    "collapsible": 1,
    "fieldname": "section_break_16",
+   "fieldtype": "Section Break",
+   "label": "Users & Modules (from control plane)"
+  },
+  {
+   "fieldname": "free_viewer_users",
+   "fieldtype": "Int",
+   "label": "Free View-only Users",
+   "read_only": 1
+  },
+  {
+   "fieldname": "seat_price",
+   "fieldtype": "Currency",
+   "label": "Price Per Extra User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "app_modules_json",
+   "fieldtype": "Long Text",
+   "label": "Modules (JSON)",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_17",
+   "fieldtype": "Section Break",
+   "label": "Team Policy"
+  },
+  {
+   "default": "45",
+   "description": "Inactive users are listed on My Team so you can free their seat",
+   "fieldname": "inactive_days_alert",
+   "fieldtype": "Int",
+   "label": "Flag Users Inactive For (days)"
+  },
+  {
+   "description": "When off, a conflict is only a warning",
+   "fieldname": "block_sod_conflicts",
+   "fieldtype": "Check",
+   "label": "Block Conflicting Access Profiles"
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "ar",
+   "fieldname": "default_user_language",
+   "fieldtype": "Select",
+   "label": "Default Language For New Users",
+   "options": "ar\nen"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_welcome_email",
+   "fieldtype": "Check",
+   "label": "Send Welcome Email To New Users"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_18",
    "fieldtype": "Section Break",
    "label": "Shared Pool Isolation"
   },

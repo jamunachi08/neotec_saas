@@ -11,6 +11,9 @@ def get_context(context):
 	context.require_mobile = s.require_mobile
 	context.default_tenancy = s.default_tenancy_mode or "Dedicated Database"
 	context.plans = public_plans()
+	from neotec_saas.saas_hub.catalog import public_catalog
+
+	context.catalog = public_catalog(context.plans)
 	context.business_types = [
 		{"value": v, "en": en, "ar": ar}
 		for v, en, ar in (

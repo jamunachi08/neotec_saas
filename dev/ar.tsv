@@ -880,3 +880,204 @@ Your plan does not include Neotec AI. Upgrade to use it.	باقتك لا تشم�
 Your trial can be extended once	يمكن تمديد تجربتك مرة واحدة
 lines	بنود
 {0} free days added: {1}	تمت إضافة {0} أيام مجانية: {1}
+A module cannot depend on itself	لا يمكن أن تعتمد الوحدة على نفسها
+A profile with this name already exists	توجد صلاحية بهذا الاسم مسبقاً
+Access	الصلاحيات
+Access Conflicts	تعارض الصلاحيات
+Access Ends On	تنتهي الصلاحية في
+Access Profile	ملف صلاحيات
+Access Profiles	ملفات الصلاحيات
+Access ended on {0}	انتهت الصلاحية في {0}
+Account Owner	مالك الحساب
+Add User	إضافة مستخدم
+Add at least one role	أضف دوراً واحداً على الأقل
+Add-on	إضافة
+Add-on Pricing	تسعير الإضافة
+Add-ons Per Cycle (before VAT)	الإضافات لكل دورة (قبل الضريبة)
+Added On	تاريخ الإضافة
+Added automatically when this module is chosen	تُضاف تلقائياً عند اختيار هذه الوحدة
+All users in use	جميع المستخدمين مستخدَمون
+All users of your plan are in use. This user is saved and will be activated automatically when you buy more users.	جميع مستخدمي باقتك مستخدَمون. تم حفظ هذا المستخدم وسيُفعَّل تلقائياً عند شراء مستخدمين إضافيين.
+All {0} users of your plan are in use. Buy more users from your account page and they are activated at once: {1}	جميع مستخدمي باقتك ({0}) مستخدَمون. اشترِ مستخدمين إضافيين من صفحة حسابك ويتم تفعيلهم فوراً: {1}
+Allow limiting by	السماح بالتقييد حسب
+An ERPNext role name, e.g. Accounts User	اسم دور في ERPNext، مثل Accounts User
+Block Conflicting Access Profiles	منع ملفات الصلاحيات المتعارضة
+Branch	الفرع
+Buy more users	شراء مستخدمين إضافيين
+Can manage users, seats and settings	يدير المستخدمين والمقاعد والإعدادات
+Category	الفئة
+Check this access	راجع هذه الصلاحيات
+Choose at least one access profile	اختر ملف صلاحيات واحداً على الأقل
+Circular dependency between modules	اعتماد دائري بين الوحدات
+Comma separated, e.g. Retail, Restaurants & Cafes	مفصولة بفواصل، مثل Retail, Restaurants & Cafes
+Comma separated. Empty = any	مفصولة بفواصل. فارغ = أي عنوان
+Company Administrator	مدير الشركة
+Conflicting access	صلاحيات متعارضة
+Core (always included)	أساسية (مشمولة دائماً)
+Core modules are always included and cannot have an add-on price	الوحدات الأساسية مشمولة دائماً ولا يمكن تسعيرها كإضافة
+Core modules are always included. Leave empty and untick Sell Add-on Modules to include every module.	الوحدات الأساسية مشمولة دائماً. اتركها فارغة وألغِ بيع الوحدات الإضافية لتشمل الباقة جميع الوحدات.
+Core modules cannot be removed	لا يمكن إزالة الوحدات الأساسية
+Cost Center	مركز التكلفة
+Create	إنشاء
+Customer Picks Modules At Signup	العميل يختار الوحدات عند التسجيل
+Customers on a paid plan can try this add-on free once. 0 = no trial	يمكن لعملاء الباقات المدفوعة تجربة هذه الإضافة مجاناً مرة واحدة. 0 = بدون تجربة
+Default	افتراضي
+Default Language For New Users	اللغة الافتراضية للمستخدمين الجدد
+Department	القسم
+Describe the job (optional)	صف الوظيفة (اختياري)
+Describe the job first	صف الوظيفة أولاً
+Describe the job in a few words	صف الوظيفة ببضع كلمات
+Description (Arabic)	الوصف (بالعربية)
+Disabled	معطّل
+ERPNext Modules	وحدات ERPNext
+Edit	تعديل
+Edit User	تعديل المستخدم
+Email is required	البريد الإلكتروني مطلوب
+Extra ERPNext Modules (advanced)	وحدات ERPNext إضافية (متقدم)
+Extra User - Monthly Price	المستخدم الإضافي - السعر الشهري
+Extra User - Yearly Price	المستخدم الإضافي - السعر السنوي
+Extra Users	مستخدمون إضافيون
+Extra Users Bought	المستخدمون الإضافيون المشتراة
+Extra Users From Next Renewal	المستخدمون الإضافيون من التجديد القادم
+Extra users ({0} to {1})	مستخدمون إضافيون (من {0} إلى {1})
+Extra users and add-on modules need a paid plan	المستخدمون الإضافيون والوحدات الإضافية تتطلب باقة مدفوعة
+Finance	المالية
+First Name	الاسم الأول
+Flag Users Inactive For (days)	تنبيه عن المستخدمين غير النشطين لمدة (أيام)
+For pick-N plans: the customer picks this many of the included modules	لباقات الاختيار: يختار العميل هذا العدد من الوحدات المشمولة
+For temporary staff, auditors or consultants	للموظفين المؤقتين أو المدققين أو المستشارين
+Free Trial Days For Active Customers	أيام التجربة المجانية للعملاء النشطين
+Free View-only Users	مستخدمو العرض فقط المجانيون
+Full	كامل
+Grant Users / Modules	منح مستخدمين / وحدات
+Granted	ممنوح
+Granted {0} users and modules {1}: {2}	تم منح {0} مستخدمين والوحدات {1}: {2}
+Import Users From Excel	استيراد المستخدمين من Excel
+In sync	متزامن
+Inactive users are listed on My Team so you can free their seat	يظهر المستخدمون غير النشطين في صفحة فريقي لتتمكن من تحرير مقاعدهم
+Inactive {0}+ days	غير نشط منذ {0}+ يوماً
+Included	مشمول
+Job Description (for AI suggestion)	وصف الوظيفة (لاقتراح الذكاء الاصطناعي)
+Job Title	المسمى الوظيفي
+Last Name	اسم العائلة
+Last Sync	آخر مزامنة
+Limit Access To	قصر الوصول على
+Limit To	قصر على
+Login Allowed From Hour (0-23)	الدخول مسموح من الساعة (0-23)
+Login Allowed Until Hour (0-23)	الدخول مسموح حتى الساعة (0-23)
+Login Only From IP Addresses	الدخول فقط من عناوين IP
+Login Rules	قواعد الدخول
+Login hours must be between 0 and 23	يجب أن تكون ساعات الدخول بين 0 و 23
+Managed By Provider	يديرها مزوّد الخدمة
+Max Extra Users (0 = no limit)	الحد الأقصى للمستخدمين الإضافيين (0 = بلا حد)
+Max Included Modules The Customer Can Pick (0 = all)	أقصى عدد من الوحدات المشمولة يختارها العميل (0 = الكل)
+May use a free view-only seat when the plan has them	يمكنه استخدام مقعد عرض فقط مجاني إذا كانت الباقة تتضمنه
+Module Key	رمز الوحدة
+Module Key: lowercase letters, digits and _ only	رمز الوحدة: أحرف إنجليزية صغيرة وأرقام و _ فقط
+Module {0} for the remaining {1} days	الوحدة {0} عن الأيام المتبقية ({1})
+Module: {0} ({1} to {2})	الوحدة: {0} (من {1} إلى {2})
+Modules	الوحدات
+Modules (JSON)	الوحدات (JSON)
+Modules Bought	الوحدات المشتراة
+Modules Included	الوحدات المشمولة
+Modules on your plan	الوحدات في باقتك
+Monthly Price As Add-on	السعر الشهري كإضافة
+More	المزيد
+Needs Frappe App	تتطلب تطبيق Frappe
+Needs These Modules	تتطلب هذه الوحدات
+New Access Profile	ملف صلاحيات جديد
+No user limit on this site	لا يوجد حد للمستخدمين على هذا الموقع
+Not available on your plan any more: {0}	لم تعد متاحة في باقتك: {0}
+Nothing to add	لا يوجد ما يُضاف
+Offered only when this module is on. Empty = always offered	تُعرض فقط عند تفعيل هذه الوحدة. فارغ = تُعرض دائماً
+Operations	العمليات
+Optional. Normally leave empty and use the module catalog below.	اختياري. اتركه فارغاً عادةً واستخدم قائمة الوحدات أدناه.
+Optional: limit this user to specific branches, warehouses or POS profiles. Leave empty for all.	اختياري: اقصر هذا المستخدم على فروع أو مستودعات أو نقاط بيع محددة. اتركه فارغاً للكل.
+Owner	المالك
+POS Profile	ملف نقطة البيع
+Pay your open invoice first - changes are available once your subscription is active.	ادفع فاتورتك المفتوحة أولاً – التغييرات متاحة بعد تفعيل اشتراكك.
+People	الموارد البشرية
+Pre-selected For Business Types	محددة مسبقاً لأنواع النشاط
+Price Per Cycle	السعر لكل دورة
+Price Per Extra User	سعر المستخدم الإضافي
+Profile Key	رمز الصلاحية
+Profile Key: lowercase letters, digits and _ only	رمز الصلاحية: أحرف إنجليزية صغيرة وأرقام و _ فقط
+Reduce Users At Renewal	تقليل المستخدمين عند التجديد
+Remove this profile from your users first	أزل هذه الصلاحية من المستخدمين أولاً
+Removing At Renewal	تُزال عند التجديد
+Restrictions The Customer May Set	القيود التي يمكن للعميل تحديدها
+Role {0} cannot be used in an access profile	لا يمكن استخدام الدور {0} في ملف صلاحيات
+Roles Given	الأدوار الممنوحة
+SaaS Access Profile	ملف صلاحيات SaaS
+SaaS Access Profile Link	ربط ملف صلاحيات SaaS
+SaaS Access Profile Role	دور ملف صلاحيات SaaS
+SaaS App Module	وحدة تطبيق SaaS
+SaaS App Module Link	ربط وحدة تطبيق SaaS
+SaaS Subscription Module	وحدة الاشتراك
+SaaS Team Member	عضو الفريق
+SaaS Team Member Profile	صلاحية عضو الفريق
+SaaS Team Member Restriction	قيد عضو الفريق
+Sales	المبيعات
+Save	حفظ
+Seat	المقعد
+Segregation Of Duties	الفصل بين المهام
+Sell Other Modules As Add-ons	بيع الوحدات الأخرى كإضافات
+Send Welcome Email To New Users	إرسال بريد ترحيبي للمستخدمين الجدد
+Set on customer sites for profiles that come from the control plane	يُحدد في مواقع العملاء للصلاحيات القادمة من لوحة التحكم
+Set when the customer reduces users; applied at renewal	يُحدد عندما يقلل العميل المستخدمين؛ ويُطبَّق عند التجديد
+Short code, e.g. cashier	رمز قصير، مثل cashier
+Short code, e.g. inventory	رمز قصير، مثل inventory
+Should Not Be Combined With	لا يُجمع مع
+Source	المصدر
+Suggestion applied. Review it before saving.	تم تطبيق الاقتراح. راجعه قبل الحفظ.
+Team Policy	سياسة الفريق
+Temporary access: the user is disabled automatically after this date	وصول مؤقت: يُعطَّل المستخدم تلقائياً بعد هذا التاريخ
+Territory	المنطقة
+The AI could not suggest access for this description. Pick the profiles yourself.	لم يتمكن الذكاء الاصطناعي من اقتراح صلاحيات لهذا الوصف. اختر الصلاحيات بنفسك.
+The account owner cannot be disabled	لا يمكن تعطيل مالك الحساب
+The account owner cannot be removed	لا يمكن حذف مالك الحساب
+The chosen access profiles do not allow limiting by {0}	ملفات الصلاحيات المختارة لا تسمح بالتقييد حسب {0}
+The free trial of this module was already used	تم استخدام التجربة المجانية لهذه الوحدة مسبقاً
+These access profiles are not available on your plan: {0}	ملفات الصلاحيات هذه غير متاحة في باقتك: {0}
+These roles are not available on your plan: {0}	هذه الأدوار غير متاحة في باقتك: {0}
+This email already has an account with another company	هذا البريد لديه حساب مع شركة أخرى
+This module cannot be tried	لا يمكن تجربة هذه الوحدة
+This module has no free trial	لا توجد تجربة مجانية لهذه الوحدة
+This plan allows up to {0} extra users	تسمح هذه الباقة بما يصل إلى {0} مستخدمين إضافيين
+This plan includes {0} modules of your choice. You picked {1}.	تتضمن هذه الباقة {0} وحدات من اختيارك. لقد اخترت {1}.
+This profile is managed by your provider and cannot be changed here.	هذه الصلاحية يديرها مزوّد الخدمة ولا يمكن تغييرها هنا.
+This profile is managed by your provider and cannot be deleted.	هذه الصلاحية يديرها مزوّد الخدمة ولا يمكن حذفها.
+Total Users Allowed	إجمالي المستخدمين المسموح بهم
+Until	حتى
+User is active	المستخدم مفعّل
+Users & Modules (from control plane)	المستخدمون والوحدات (من لوحة التحكم)
+Users Included	المستخدمون المشمولون
+Users whose access profiles are all view-only do not use a paid seat, up to this number	المستخدمون الذين صلاحياتهم كلها للعرض فقط لا يستهلكون مقعداً مدفوعاً، حتى هذا العدد
+Value	القيمة
+View-only	عرض فقط
+View-only users	مستخدمو العرض فقط
+Waiting For Seat	بانتظار مقعد
+Waiting for a free user seat	بانتظار مقعد مستخدم شاغر
+Waiting for a seat	بانتظار مقعد
+Warehouse	المستودع
+What It Switches On	ما تقوم بتفعيله
+When off, a conflict is only a warning	عند الإيقاف يكون التعارض تنبيهاً فقط
+Yearly Price As Add-on	السعر السنوي كإضافة
+You already have this module	لديك هذه الوحدة بالفعل
+Your ERP is not active	نظامك غير مفعّل
+e.g. cashier at the Olaya branch, or accountant who approves payments	مثال: كاشير في فرع العليا، أو محاسب يعتمد المدفوعات
+e.g. hrms. Offered only on plans whose apps include it	مثل hrms. تُعرض فقط في الباقات التي تتضمن هذا التطبيق
+free	مجاناً
+view-only	عرض فقط
+{0} and {1} should not be given to the same person	لا ينبغي منح {0} و{1} للشخص نفسه
+{0} extra users for the remaining {1} days	{0} مستخدمين إضافيين عن الأيام المتبقية ({1})
+{0} free	{0} شاغر
+{0} is not available on this plan	{0} غير متاحة في هذه الباقة
+{0} is not included in this plan. Choose a bigger plan to use it.	{0} غير مشمولة في هذه الباقة. اختر باقة أكبر لاستخدامها.
+{0} per user per month	{0} لكل مستخدم شهرياً
+{0} users are active. Disable users first, then reduce.	يوجد {0} مستخدمين نشطين. عطّل بعض المستخدمين أولاً ثم قلّل العدد.
+{0} users are waiting for a free seat. They are activated automatically when you buy more users.	{0} مستخدمين بانتظار مقعد شاغر. يُفعَّلون تلقائياً عند شراء مستخدمين إضافيين.
+{0} users have not logged in for {1} days. Disable them to free their seats.	{0} مستخدمين لم يسجلوا الدخول منذ {1} يوماً. عطّلهم لتحرير مقاعدهم.
+✨ Suggest access	✨ اقترح الصلاحيات
+All users of your plan are in use, so this user cannot get full access. Buy more users first.	جميع مستخدمي باقتك مستخدَمون، لذلك لا يمكن منح هذا المستخدم صلاحيات كاملة. اشترِ مستخدمين إضافيين أولاً.
+Users, Modules & Access	المستخدمون والوحدات والصلاحيات

@@ -1,6 +1,7 @@
 """Public signup flow: account -> email OTP -> company + plan -> pay or trial -> provision."""
 
 import hashlib
+import json
 import random
 import re
 
@@ -53,7 +54,10 @@ def plans():
 				{"name": o.name, "discount": amt, "price": flt(price) - amt, "badge_en": o.badge_en, "badge_ar": o.badge_ar} if o else None
 			)
 	s = _settings()
+	from neotec_saas.saas_hub.catalog import public_catalog
+
 	return {
+		"catalog": public_catalog(rows),
 		"banners": [{"en": o.banner_en, "ar": o.banner_ar or o.banner_en} for o in offers if o.show_banner and (o.banner_en or o.banner_ar)],
 		"plans": rows,
 		"vat_rate": s.vat_rate,
@@ -244,6 +248,8 @@ def create_company(
 	company_name_ar: str | None = None,
 	business_type: str | None = None,
 	business_description: str | None = None,
+	modules: str | list | None = None,
+	extra_users: int = 0,
 ):
 	s = _require_control_plane()
 	cust = current_customer()
@@ -269,6 +275,25 @@ def create_company(
 	open_tenants = frappe.db.count("SaaS Tenant", {"customer": cust.name, "status": ["in", ["Pending", "Provisioning"]]})
 	if open_tenants >= 2:
 		frappe.throw(_("You already have companies being set up. Please wait for them to finish."))
+
+	from neotec_saas.saas_hub import catalog as cat_mod
+
+	selection = []
+	if cat_mod.uses_catalog():
+		chosen = json.loads(modules) if isinstance(modules, str) and modules.strip().startswith("[") else (modules or [])
+		if isinstance(chosen, str):
+			chosen = [x for x in chosen.split(",") if x]
+		info = cat_mod.plan_info(p)
+		if not chosen:  # nothing sent (older page): the plan's included modules
+			chosen = sorted(info["included"])
+		selection = cat_mod.select_modules(chosen, cat_mod.catalog(), info)
+		extra_users = max(cint(extra_users), 0)
+		if info["max_extra_users"] and extra_users > info["max_extra_users"]:
+			frappe.throw(_("This plan allows up to {0} extra users").format(info["max_extra_users"]))
+		if p.is_free and (extra_users or any(x["source"] == "Add-on" for x in selection)):
+			frappe.throw(_("Extra users and add-on modules need a paid plan"))
+	else:
+		extra_users = 0
 
 	coupon = (coupon or "").strip().upper() or None
 	if coupon and not frappe.db.exists("SaaS Coupon", {"name": coupon, "enabled": 1}):
@@ -326,8 +351,12 @@ def create_company(
 			"current_period_start": nowdate() if (is_trial or p.is_free) else None,
 			"current_period_end": add_days(nowdate(), trial_days) if is_trial else None,
 			"next_billing_date": add_days(nowdate(), trial_days + 1) if is_trial else None,
+			"extra_users": extra_users,
 		}
-	).insert(ignore_permissions=True)
+	)
+	cat_mod.set_modules(sub, selection)
+	sub.flags.nsaas_no_push = True
+	sub.insert(ignore_permissions=True)
 	tenant.db_set("subscription", sub.name)
 
 	if cust.company_name != company_name or (vat_number and not cust.vat_number):

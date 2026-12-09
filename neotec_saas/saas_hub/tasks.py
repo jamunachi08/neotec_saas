@@ -19,12 +19,21 @@ def daily():
 		from neotec_saas.saas_hub.provisioning import sync_usage
 
 		run_daily_billing()
+		from neotec_saas.saas_hub.catalog import expire_module_trials
+
+		expire_module_trials()
 		sync_usage()
 		_cleanup_signups()
 	if role in ("Dedicated Tenant", "Shared Pool"):
 		from neotec_saas.saas_tenant.guard import apply_module_limits, expire_locally
 
 		expire_locally()
+		try:
+			from neotec_saas.saas_tenant.team import daily as team_daily
+
+			team_daily()
+		except Exception:
+			frappe.log_error(title="Team daily job failed")
 		if role == "Dedicated Tenant":
 			apply_module_limits(None)
 		else:

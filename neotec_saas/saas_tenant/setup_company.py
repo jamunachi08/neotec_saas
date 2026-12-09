@@ -22,7 +22,7 @@ def run_bootstrap(payload: dict | str):
 		_state(tid, "running", "Completing setup wizard")
 		company = _complete_setup_wizard(payload)
 		_state(tid, "running", "Creating administrator")
-		_ensure_admin(payload, company, roles=["System Manager", "Accounts Manager", "Sales Manager", "Purchase Manager", "Stock Manager", "Fatoora Manager"])
+		_ensure_admin(payload, company, roles=["System Manager", "Accounts Manager", "Sales Manager", "Purchase Manager", "Stock Manager", "Fatoora Manager", "Tenant Admin"])
 		_state(tid, "running", "Applying Saudi VAT and ZATCA defaults")
 		ksa_defaults(company, payload)
 		if payload.get("plan"):

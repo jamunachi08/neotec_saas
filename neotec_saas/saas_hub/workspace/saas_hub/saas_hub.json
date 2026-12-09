@@ -157,6 +157,58 @@
   },
   {
    "type": "Card Break",
+   "label": "Users, Modules & Access",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 4,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "SaaS App Module",
+   "link_type": "DocType",
+   "link_to": "SaaS App Module",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "SaaS Access Profile",
+   "link_type": "DocType",
+   "link_to": "SaaS Access Profile",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "SaaS Team Member",
+   "link_type": "DocType",
+   "link_to": "SaaS Team Member",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "My Team",
+   "link_type": "Page",
+   "link_to": "nsaas-team",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
    "label": "ZATCA (Fatoora)",
    "hidden": 0,
    "is_query_report": 0,

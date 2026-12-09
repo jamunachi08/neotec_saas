@@ -32,13 +32,25 @@
   "hosting_region",
   "hosting_region_ar",
   "section_break_3",
-  "ai_enabled",
+  "extra_user_monthly_price",
+  "extra_user_yearly_price",
   "column_break_4",
-  "ai_credits_monthly",
+  "max_extra_users",
+  "free_viewer_users",
   "section_break_4",
+  "included_app_modules",
+  "allow_addon_modules",
+  "column_break_5",
+  "module_choice_at_signup",
+  "max_modules_at_signup",
+  "section_break_5",
+  "ai_enabled",
+  "column_break_6",
+  "ai_credits_monthly",
+  "section_break_6",
   "description",
   "features_en",
-  "column_break_5",
+  "column_break_7",
   "description_ar",
   "features_ar"
  ],
@@ -127,10 +139,10 @@
    "options": "Both\nDedicated Database\nShared Database"
   },
   {
-   "default": "5",
+   "default": "2",
    "fieldname": "max_users",
    "fieldtype": "Int",
-   "label": "Max Users"
+   "label": "Users Included"
   },
   {
    "default": "1",
@@ -174,10 +186,10 @@
    "options": "SaaS Plan Gateway"
   },
   {
-   "description": "Leave empty to include every module",
+   "description": "Optional. Normally leave empty and use the module catalog below.",
    "fieldname": "modules",
    "fieldtype": "Table MultiSelect",
-   "label": "ERPNext Modules Included",
+   "label": "Extra ERPNext Modules (advanced)",
    "options": "SaaS Plan Module"
   },
   {
@@ -199,6 +211,77 @@
    "collapsible": 0,
    "fieldname": "section_break_3",
    "fieldtype": "Section Break",
+   "label": "Users"
+  },
+  {
+   "default": "49",
+   "fieldname": "extra_user_monthly_price",
+   "fieldtype": "Currency",
+   "label": "Extra User - Monthly Price",
+   "options": "currency"
+  },
+  {
+   "default": "490",
+   "fieldname": "extra_user_yearly_price",
+   "fieldtype": "Currency",
+   "label": "Extra User - Yearly Price",
+   "options": "currency"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "max_extra_users",
+   "fieldtype": "Int",
+   "label": "Max Extra Users (0 = no limit)"
+  },
+  {
+   "default": "0",
+   "description": "Users whose access profiles are all view-only do not use a paid seat, up to this number",
+   "fieldname": "free_viewer_users",
+   "fieldtype": "Int",
+   "label": "Free View-only Users"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Modules"
+  },
+  {
+   "description": "Core modules are always included. Leave empty and untick Sell Add-on Modules to include every module.",
+   "fieldname": "included_app_modules",
+   "fieldtype": "Table MultiSelect",
+   "label": "Modules Included",
+   "options": "SaaS App Module Link"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_addon_modules",
+   "fieldtype": "Check",
+   "label": "Sell Other Modules As Add-ons"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "module_choice_at_signup",
+   "fieldtype": "Check",
+   "label": "Customer Picks Modules At Signup"
+  },
+  {
+   "description": "For pick-N plans: the customer picks this many of the included modules",
+   "fieldname": "max_modules_at_signup",
+   "fieldtype": "Int",
+   "label": "Max Included Modules The Customer Can Pick (0 = all)"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
    "label": "AI"
   },
   {
@@ -208,7 +291,7 @@
    "label": "Includes Neotec AI"
   },
   {
-   "fieldname": "column_break_4",
+   "fieldname": "column_break_6",
    "fieldtype": "Column Break"
   },
   {
@@ -219,7 +302,7 @@
   },
   {
    "collapsible": 0,
-   "fieldname": "section_break_4",
+   "fieldname": "section_break_6",
    "fieldtype": "Section Break",
    "label": "Marketing"
   },
@@ -234,7 +317,7 @@
    "label": "Features (one per line)"
   },
   {
-   "fieldname": "column_break_5",
+   "fieldname": "column_break_7",
    "fieldtype": "Column Break"
   },
   {

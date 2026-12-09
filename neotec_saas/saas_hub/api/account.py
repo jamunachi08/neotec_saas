@@ -1,5 +1,7 @@
 """Customer self-service: dashboard, open ERP (SSO), pay, top up, change plan, cancel."""
 
+import json
+
 import frappe
 from frappe import _
 from frappe.utils import cint, flt
@@ -60,9 +62,31 @@ def dashboard():
 			g.pop("bank_details", None)
 	from .signup import plans as public_plans
 	from neotec_saas.neotec_ai.gateway import credit_status
+	from neotec_saas.saas_hub import catalog as cat_mod
 
+	cat = cat_mod.catalog()
 	for t in tenants:
 		t["ai"] = credit_status(t.name) if t.status in ("Active", "Suspended") else None
+		if t.subscription and t.plan:
+			sub = frappe.get_doc("SaaS Subscription", t.subscription)
+			info = cat_mod.plan_info(t.plan)
+			t["seats"] = {
+				"included": info["max_users"], "extra": cint(sub.extra_users), "total": cint(sub.total_users) or info["max_users"],
+				"used": cint(t.usage_users), "pending": cint(sub.pending_extra_users) if cint(sub.pending_users_set) else None,
+				"price": cat_mod.seat_price(t.plan, sub.billing_cycle), "max_extra": info["max_extra_users"],
+				"free_viewers": info["free_viewer_users"],
+			}
+			have = {r.app_module: r for r in sub.app_modules}
+			t["modules"] = [
+				{"key": k, "title": m["title"], "title_ar": m.get("title_ar"), "icon": m.get("icon"), "is_core": m.get("is_core"),
+					"description": m.get("description"), "description_ar": m.get("description_ar"),
+					"included": k in info["included"], "price": 0 if k in info["included"] else cat_mod.module_price(k, sub.billing_cycle),
+					"source": have[k].source if k in have else None, "status": have[k].status if k in have else None,
+					"trial_end": str(have[k].trial_end) if k in have and have[k].trial_end else None,
+					"can_trial": bool(cint(m.get("trial_days"))) and k not in info["included"] and k not in have and sub.status == "Active",
+					"depends_on": m.get("depends_on")}
+				for k, m in cat.items() if k in info["offered"]
+			]
 	st = frappe.get_cached_doc("SaaS Settings")
 	base = (st.portal_base_url or frappe.utils.get_url()).rstrip("/")
 	return {
@@ -226,3 +250,91 @@ def buy_ai_credits(tenant: str, packs: int = 1, use_wallet: int = 1, gateway: st
 	if not gateway:
 		return {"invoice": inv.name, "amount": inv.grand_total}
 	return engine.start_payment(cust.name, inv.grand_total, gateway, invoice=inv.name)
+
+
+# ------------------------------------------------------------------ users & modules
+def _sub_for(subscription):
+	cust = current_customer()
+	return _own("SaaS Subscription", subscription, cust), cust
+
+
+def _as_list(v):
+	if not v:
+		return []
+	if isinstance(v, str):
+		v = v.strip()
+		return json.loads(v) if v.startswith("[") else [x for x in v.split(",") if x]
+	return list(v)
+
+
+@frappe.whitelist()
+def addons_quote(subscription: str, users: int = 0, modules: str | None = None):
+	from neotec_saas.saas_hub.catalog import quote
+
+	sub, _c = _sub_for(subscription)
+	return quote(sub, cint(users), _as_list(modules))
+
+
+@frappe.whitelist(methods=["POST"])
+def addons_buy(subscription: str, users: int = 0, modules: str | None = None, use_wallet: int = 0, gateway: str | None = None):
+	"""Buy users / modules. Paid from the wallet or a gateway; activated on the ERP right after payment."""
+	from neotec_saas.saas_hub.billing import engine
+	from neotec_saas.saas_hub.catalog import buy
+
+	sub, cust = _sub_for(subscription)
+	r = buy(sub, cint(users), _as_list(modules))
+	if r.get("applied") or r.get("status") == "Paid":
+		return {"done": True, **r}
+	if cint(use_wallet):
+		engine.pay_from_wallet(r["invoice"])
+		return {"done": True, **r}
+	if gateway:
+		return {**r, **engine.start_payment(cust.name, r["amount"], gateway, invoice=r["invoice"])}
+	return r
+
+
+@frappe.whitelist(methods=["POST"])
+def addons_reduce(subscription: str, users: int | None = None, remove_modules: str | None = None):
+	from neotec_saas.saas_hub.catalog import schedule_changes
+	from neotec_saas.saas_hub.provisioning import get_provisioner
+
+	sub, _c = _sub_for(subscription)
+	used = None
+	if users is not None and sub.tenant:
+		t = frappe.get_doc("SaaS Tenant", sub.tenant)
+		used = cint(t.usage_users)
+		if t.status == "Active":
+			try:
+				used = cint((get_provisioner(t).call("usage", {"tenant_id": t.name}) or {}).get("users"))
+			except Exception:
+				pass
+	return schedule_changes(sub, None if users is None else cint(users), _as_list(remove_modules), used)
+
+
+@frappe.whitelist(methods=["POST"])
+def module_trial(subscription: str, module: str):
+	from neotec_saas.saas_hub.catalog import start_trial
+
+	sub, _c = _sub_for(subscription)
+	return start_trial(sub, module)
+
+
+def _tenant_call(tenant, method, payload=None):
+	cust = current_customer()
+	t = _own("SaaS Tenant", tenant, cust)
+	if t.status != "Active":
+		frappe.throw(_("Your ERP is not active"))
+	from neotec_saas.saas_hub.provisioning import get_provisioner
+
+	return get_provisioner(t).call(method, dict(payload or {}, tenant_id=t.name))
+
+
+@frappe.whitelist()
+def team(tenant: str):
+	return _tenant_call(tenant, "team_overview")
+
+
+@frappe.whitelist(methods=["POST"])
+def team_save(tenant: str, member: str):
+	m = json.loads(member) if isinstance(member, str) else member
+	return _tenant_call(tenant, "team_save", {"member": m})

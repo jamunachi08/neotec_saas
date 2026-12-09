@@ -181,3 +181,28 @@
 .ns-hosting { font-size: 12px; color: var(--ns-brand); margin-bottom: 12px; }
 .ns-footer-links { display: flex; gap: 14px; flex-wrap: wrap; }
 .ns-section-alt { background: var(--ns-card); }
+
+/* v1.2 modules, users, price summary */
+.ns-mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.ns-mod { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--ns-line); border-radius: 12px; padding: 12px; cursor: pointer; background: var(--ns-card); }
+.ns-mod input { margin-top: 4px; accent-color: var(--ns-brand); width: 16px; height: 16px; flex: none; }
+.ns-mod:has(input:checked) { border-color: var(--ns-brand); box-shadow: 0 0 0 3px var(--ns-brand-soft); }
+.ns-mod.off { opacity: .45; cursor: not-allowed; }
+.ns-mod .t { font-weight: 700; } .ns-mod .s { font-size: 12px; color: var(--ns-muted); margin: 2px 0 4px; }
+.ns-mod .p { font-size: 12px; font-weight: 600; color: var(--ns-brand); } .ns-mod.addon .p { color: var(--ns-text, inherit); }
+.ns-rec { font-size: 11px; font-weight: 600; background: var(--ns-brand-soft); color: var(--ns-brand); border-radius: 999px; padding: 1px 8px; }
+.ns-users { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ns-step { display: inline-flex; align-items: center; gap: 6px; }
+.ns-step .ns-input { width: 70px; text-align: center; }
+.ns-sum { border: 1px dashed var(--ns-line); border-radius: 12px; padding: 12px 14px; margin: 6px 0 12px; }
+.ns-sum > div { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; }
+.ns-sum .tot { border-top: 1px solid var(--ns-line); margin-top: 4px; padding-top: 6px; font-size: 16px; }
+.ns-sum .ns-muted { display: block; font-size: 12px; }
+.ns-seats { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.ns-bar { flex: 1; min-width: 140px; max-width: 260px; height: 8px; border-radius: 999px; background: var(--ns-bg); overflow: hidden; }
+.ns-bar > span { display: block; height: 100%; background: var(--ns-brand); }
+.ns-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ns-chip { font-size: 12px; border: 1px solid var(--ns-line); border-radius: 999px; padding: 2px 10px; }
+.ns-chip.trial { border-color: #f59e0b; } .ns-chip.removing { text-decoration: line-through; opacity: .7; }
+.ns-mlist .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--ns-line); }
+.ns-mlist .row:last-child { border-bottom: 0; }

@@ -10,7 +10,13 @@ msgstr ""
 msgid "A ZATCA standard (B2B) invoice needs the buyer's {0}. Complete the customer and address, or set Invoice Type to Simplified."
 msgstr ""
 
+msgid "A module cannot depend on itself"
+msgstr ""
+
 msgid "A paid invoice cannot be changed"
+msgstr ""
+
+msgid "A profile with this name already exists"
 msgstr ""
 
 msgid "A reminder is sent 30 days before"
@@ -67,6 +73,27 @@ msgstr ""
 msgid "Accepted with warnings - review the response"
 msgstr ""
 
+msgid "Access"
+msgstr ""
+
+msgid "Access Conflicts"
+msgstr ""
+
+msgid "Access Ends On"
+msgstr ""
+
+msgid "Access Profile"
+msgstr ""
+
+msgid "Access Profiles"
+msgstr ""
+
+msgid "Access ended on {0}"
+msgstr ""
+
+msgid "Account Owner"
+msgstr ""
+
 msgid "Account blocked. Contact support."
 msgstr ""
 
@@ -82,7 +109,28 @@ msgstr ""
 msgid "Add Domain"
 msgstr ""
 
+msgid "Add User"
+msgstr ""
+
 msgid "Add at least one item"
+msgstr ""
+
+msgid "Add at least one role"
+msgstr ""
+
+msgid "Add-on"
+msgstr ""
+
+msgid "Add-on Pricing"
+msgstr ""
+
+msgid "Add-ons Per Cycle (before VAT)"
+msgstr ""
+
+msgid "Added On"
+msgstr ""
+
+msgid "Added automatically when this module is chosen"
 msgstr ""
 
 msgid "Additional No"
@@ -115,7 +163,22 @@ msgstr ""
 msgid "Agent Name (Arabic)"
 msgstr ""
 
+msgid "All users in use"
+msgstr ""
+
+msgid "All users of your plan are in use, so this user cannot get full access. Buy more users first."
+msgstr ""
+
+msgid "All users of your plan are in use. This user is saved and will be activated automatically when you buy more users."
+msgstr ""
+
+msgid "All {0} users of your plan are in use. Buy more users from your account page and they are activated at once: {1}"
+msgstr ""
+
 msgid "Allow Self Signup"
+msgstr ""
+
+msgid "Allow limiting by"
 msgstr ""
 
 msgid "Allowed Tenancy"
@@ -134,6 +197,9 @@ msgid "Amount (negative to debit)"
 msgstr ""
 
 msgid "Amount cannot be zero"
+msgstr ""
+
+msgid "An ERPNext role name, e.g. Accounts User"
 msgstr ""
 
 msgid "An emoji or short symbol"
@@ -253,6 +319,9 @@ msgstr ""
 msgid "Billing Cycle"
 msgstr ""
 
+msgid "Block Conflicting Access Profiles"
+msgstr ""
+
 msgid "Block Submit If Clearance Fails"
 msgstr ""
 
@@ -260,6 +329,9 @@ msgid "Blocked"
 msgstr ""
 
 msgid "Both"
+msgstr ""
+
+msgid "Branch"
 msgstr ""
 
 msgid "Branch / Unit Name"
@@ -304,10 +376,16 @@ msgstr ""
 msgid "Button Text (Arabic)"
 msgstr ""
 
+msgid "Buy more users"
+msgstr ""
+
 msgid "CR Expiry Date"
 msgstr ""
 
 msgid "CR Number"
+msgstr ""
+
+msgid "Can manage users, seats and settings"
 msgstr ""
 
 msgid "Cancelled"
@@ -320,6 +398,9 @@ msgid "Card Background"
 msgstr ""
 
 msgid "Cash"
+msgstr ""
+
+msgid "Category"
 msgstr ""
 
 msgid "Certificate Expires"
@@ -340,6 +421,9 @@ msgstr ""
 msgid "Check before saving"
 msgstr ""
 
+msgid "Check this access"
+msgstr ""
+
 msgid "Checkout URL"
 msgstr ""
 
@@ -352,10 +436,16 @@ msgstr ""
 msgid "Choose an item for: {0}"
 msgstr ""
 
+msgid "Choose at least one access profile"
+msgstr ""
+
 msgid "Choose at least one role"
 msgstr ""
 
 msgid "Choose the supplier"
+msgstr ""
+
+msgid "Circular dependency between modules"
 msgstr ""
 
 msgid "City"
@@ -385,6 +475,12 @@ msgstr ""
 msgid "Colours"
 msgstr ""
 
+msgid "Comma separated, e.g. Retail, Restaurants & Cafes"
+msgstr ""
+
+msgid "Comma separated. Empty = any"
+msgstr ""
+
 msgid "Commercial Registration / Other ID"
 msgstr ""
 
@@ -398,6 +494,9 @@ msgid "Companies"
 msgstr ""
 
 msgid "Company"
+msgstr ""
+
+msgid "Company Administrator"
 msgstr ""
 
 msgid "Company Name"
@@ -434,6 +533,9 @@ msgid "Compliance check passed: {0}{1}"
 msgstr ""
 
 msgid "Confirm the money is in the bank account?"
+msgstr ""
+
+msgid "Conflicting access"
 msgstr ""
 
 msgid "Connect"
@@ -484,7 +586,22 @@ msgstr ""
 msgid "Copy this secret now"
 msgstr ""
 
+msgid "Core (always included)"
+msgstr ""
+
+msgid "Core modules are always included and cannot have an add-on price"
+msgstr ""
+
+msgid "Core modules are always included. Leave empty and untick Sell Add-on Modules to include every module."
+msgstr ""
+
+msgid "Core modules cannot be removed"
+msgstr ""
+
 msgid "Corner Roundness (px)"
+msgstr ""
+
+msgid "Cost Center"
 msgstr ""
 
 msgid "Could not write site config ({0}); the secret stays in the database"
@@ -494,6 +611,9 @@ msgid "Country"
 msgstr ""
 
 msgid "Coupon"
+msgstr ""
+
+msgid "Create"
 msgstr ""
 
 msgid "Create ERPNext Sales Invoice On Payment"
@@ -568,6 +688,9 @@ msgstr ""
 msgid "Customer"
 msgstr ""
 
+msgid "Customer Picks Modules At Signup"
+msgstr ""
+
 msgid "Customer Type is Company"
 msgstr ""
 
@@ -581,6 +704,9 @@ msgid "Customers & Tenants"
 msgstr ""
 
 msgid "Customers can extend their trial once by this many days from their account page. 0 = off"
+msgstr ""
+
+msgid "Customers on a paid plan can try this add-on free once. 0 = no trial"
 msgstr ""
 
 msgid "Date"
@@ -613,6 +739,9 @@ msgstr ""
 msgid "Dedicated Tenant"
 msgstr ""
 
+msgid "Default"
+msgstr ""
+
 msgid "Default Agent"
 msgstr ""
 
@@ -622,13 +751,31 @@ msgstr ""
 msgid "Default Item For Scanned Lines Without A Match"
 msgstr ""
 
+msgid "Default Language For New Users"
+msgstr ""
+
 msgid "Default Tenancy Mode"
 msgstr ""
 
 msgid "Default Trial Days"
 msgstr ""
 
+msgid "Department"
+msgstr ""
+
+msgid "Describe the job (optional)"
+msgstr ""
+
+msgid "Describe the job first"
+msgstr ""
+
+msgid "Describe the job in a few words"
+msgstr ""
+
 msgid "Description"
+msgstr ""
+
+msgid "Description (Arabic)"
 msgstr ""
 
 msgid "Device"
@@ -638,6 +785,9 @@ msgid "Device Name"
 msgstr ""
 
 msgid "Disable"
+msgstr ""
+
+msgid "Disabled"
 msgstr ""
 
 msgid "Discount"
@@ -703,6 +853,9 @@ msgstr ""
 msgid "ERPNext Company"
 msgstr ""
 
+msgid "ERPNext Modules"
+msgstr ""
+
 msgid "ERPNext Modules Included"
 msgstr ""
 
@@ -710,6 +863,12 @@ msgid "ERPNext Posting"
 msgstr ""
 
 msgid "ERPNext Sales Invoice"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Edit User"
 msgstr ""
 
 msgid "Edit Website & Theme"
@@ -725,6 +884,9 @@ msgid "Email A Daily AI Business Digest"
 msgstr ""
 
 msgid "Email OTP Expiry (minutes)"
+msgstr ""
+
+msgid "Email is required"
 msgstr ""
 
 msgid "Enable"
@@ -766,10 +928,34 @@ msgstr ""
 msgid "Extra <head> HTML (analytics etc.)"
 msgstr ""
 
+msgid "Extra ERPNext Modules (advanced)"
+msgstr ""
+
 msgid "Extra Free Days"
 msgstr ""
 
 msgid "Extra Free Days For The New Customer"
+msgstr ""
+
+msgid "Extra User - Monthly Price"
+msgstr ""
+
+msgid "Extra User - Yearly Price"
+msgstr ""
+
+msgid "Extra Users"
+msgstr ""
+
+msgid "Extra Users Bought"
+msgstr ""
+
+msgid "Extra Users From Next Renewal"
+msgstr ""
+
+msgid "Extra users ({0} to {1})"
+msgstr ""
+
+msgid "Extra users and add-on modules need a paid plan"
 msgstr ""
 
 msgid "FAILED: {0}"
@@ -823,10 +1009,19 @@ msgstr ""
 msgid "Features Title (Arabic)"
 msgstr ""
 
+msgid "Finance"
+msgstr ""
+
 msgid "Finished"
 msgstr ""
 
 msgid "First Invoice Only"
+msgstr ""
+
+msgid "First Name"
+msgstr ""
+
+msgid "Flag Users Inactive For (days)"
 msgstr ""
 
 msgid "Font"
@@ -839,6 +1034,12 @@ msgid "Footer Text"
 msgstr ""
 
 msgid "Footer Text (Arabic)"
+msgstr ""
+
+msgid "For pick-N plans: the customer picks this many of the included modules"
+msgstr ""
+
+msgid "For temporary staff, auditors or consultants"
 msgstr ""
 
 msgid "Frappe Cloud API key/secret not set in SaaS Settings"
@@ -859,6 +1060,12 @@ msgstr ""
 msgid "Free Plan"
 msgstr ""
 
+msgid "Free Trial Days For Active Customers"
+msgstr ""
+
+msgid "Free View-only Users"
+msgstr ""
+
 msgid "Free days added"
 msgstr ""
 
@@ -866,6 +1073,9 @@ msgid "Free days can be added to trial or active subscriptions only"
 msgstr ""
 
 msgid "From Date"
+msgstr ""
+
+msgid "Full"
 msgstr ""
 
 msgid "Full Name"
@@ -905,6 +1115,15 @@ msgid "Grand Total"
 msgstr ""
 
 msgid "Grant Free Days"
+msgstr ""
+
+msgid "Grant Users / Modules"
+msgstr ""
+
+msgid "Granted"
+msgstr ""
+
+msgid "Granted {0} users and modules {1}: {2}"
 msgstr ""
 
 msgid "HMAC secret shared with the control plane. Generate on a Shared Pool site and paste it into the SaaS Pool Site record."
@@ -968,6 +1187,21 @@ msgid "IP Address"
 msgstr ""
 
 msgid "Icon"
+msgstr ""
+
+msgid "Import Users From Excel"
+msgstr ""
+
+msgid "In sync"
+msgstr ""
+
+msgid "Inactive users are listed on My Team so you can free their seat"
+msgstr ""
+
+msgid "Inactive {0}+ days"
+msgstr ""
+
+msgid "Included"
 msgstr ""
 
 msgid "Includes Neotec AI"
@@ -1045,6 +1279,12 @@ msgstr ""
 msgid "Items"
 msgstr ""
 
+msgid "Job Description (for AI suggestion)"
+msgstr ""
+
+msgid "Job Title"
+msgstr ""
+
 msgid "Keep Working 3 Days After Trial Ends"
 msgstr ""
 
@@ -1078,6 +1318,12 @@ msgstr ""
 msgid "Last Login"
 msgstr ""
 
+msgid "Last Name"
+msgstr ""
+
+msgid "Last Sync"
+msgstr ""
+
 msgid "Leave empty to allow every enabled payment method"
 msgstr ""
 
@@ -1085,6 +1331,12 @@ msgid "Leave empty to include every module"
 msgstr ""
 
 msgid "Leave empty to use this device for all invoices of the company"
+msgstr ""
+
+msgid "Limit Access To"
+msgstr ""
+
+msgid "Limit To"
 msgstr ""
 
 msgid "Limits"
@@ -1117,7 +1369,22 @@ msgstr ""
 msgid "Log in to <b>fatoora.zatca.gov.sa</b> → Onboard New Solution Unit/Device → generate an OTP (valid 1 hour) and paste it here."
 msgstr ""
 
+msgid "Login Allowed From Hour (0-23)"
+msgstr ""
+
+msgid "Login Allowed Until Hour (0-23)"
+msgstr ""
+
 msgid "Login As Administrator"
+msgstr ""
+
+msgid "Login Only From IP Addresses"
+msgstr ""
+
+msgid "Login Rules"
+msgstr ""
+
+msgid "Login hours must be between 0 and 23"
 msgstr ""
 
 msgid "Login link already used"
@@ -1130,6 +1397,9 @@ msgid "Logo"
 msgstr ""
 
 msgid "Manage subscription"
+msgstr ""
+
+msgid "Managed By Provider"
 msgstr ""
 
 msgid "Managed by control plane"
@@ -1156,6 +1426,12 @@ msgstr ""
 msgid "Max Companies"
 msgstr ""
 
+msgid "Max Extra Users (0 = no limit)"
+msgstr ""
+
+msgid "Max Included Modules The Customer Can Pick (0 = all)"
+msgstr ""
+
 msgid "Max Redemptions (0 = unlimited)"
 msgstr ""
 
@@ -1169,6 +1445,9 @@ msgid "Max Users"
 msgstr ""
 
 msgid "May Prepare Drafts Of"
+msgstr ""
+
+msgid "May use a free view-only seat when the plan has them"
 msgstr ""
 
 msgid "Message"
@@ -1195,13 +1474,46 @@ msgstr ""
 msgid "Module"
 msgstr ""
 
+msgid "Module Key"
+msgstr ""
+
+msgid "Module Key: lowercase letters, digits and _ only"
+msgstr ""
+
+msgid "Module {0} for the remaining {1} days"
+msgstr ""
+
+msgid "Module: {0} ({1} to {2})"
+msgstr ""
+
+msgid "Modules"
+msgstr ""
+
+msgid "Modules (JSON)"
+msgstr ""
+
+msgid "Modules Bought"
+msgstr ""
+
+msgid "Modules Included"
+msgstr ""
+
 msgid "Modules Included In Plan"
+msgstr ""
+
+msgid "Modules on your plan"
 msgstr ""
 
 msgid "Monthly"
 msgstr ""
 
 msgid "Monthly Price"
+msgstr ""
+
+msgid "Monthly Price As Add-on"
+msgstr ""
+
+msgid "More"
 msgstr ""
 
 msgid "My Team"
@@ -1211,6 +1523,12 @@ msgid "Name"
 msgstr ""
 
 msgid "Need attention"
+msgstr ""
+
+msgid "Needs Frappe App"
+msgstr ""
+
+msgid "Needs These Modules"
 msgstr ""
 
 msgid "Neotec AI"
@@ -1238,6 +1556,9 @@ msgid "Neotec AI is writing…"
 msgstr ""
 
 msgid "Net Total"
+msgstr ""
+
+msgid "New Access Profile"
 msgstr ""
 
 msgid "New Subscriptions Only"
@@ -1270,16 +1591,25 @@ msgstr ""
 msgid "No shared pool site has capacity. Add a SaaS Pool Site."
 msgstr ""
 
+msgid "No user limit on this site"
+msgstr ""
+
 msgid "Not Defined"
 msgstr ""
 
 msgid "Not Onboarded"
 msgstr ""
 
+msgid "Not available on your plan any more: {0}"
+msgstr ""
+
 msgid "Not cleared - do not share with buyer"
 msgstr ""
 
 msgid "Not permitted"
+msgstr ""
+
+msgid "Nothing to add"
 msgstr ""
 
 msgid "OTP Hash"
@@ -1295,6 +1625,9 @@ msgid "Offer Discount"
 msgstr ""
 
 msgid "Offer Name"
+msgstr ""
+
+msgid "Offered only when this module is on. Empty = always offered"
 msgstr ""
 
 msgid "Offers"
@@ -1345,7 +1678,16 @@ msgstr ""
 msgid "Open my ERP"
 msgstr ""
 
+msgid "Operations"
+msgstr ""
+
 msgid "Optional, e.g. neotec.cloud - adds <subdomain>.neotec.cloud as a custom domain (needs wildcard CNAME)."
+msgstr ""
+
+msgid "Optional. Normally leave empty and use the module catalog below."
+msgstr ""
+
+msgid "Optional: limit this user to specific branches, warehouses or POS profiles. Leave empty for all."
 msgstr ""
 
 msgid "Other"
@@ -1366,7 +1708,13 @@ msgstr ""
 msgid "Own provider"
 msgstr ""
 
+msgid "Owner"
+msgstr ""
+
 msgid "PDF/A-3 with XML"
+msgstr ""
+
+msgid "POS Profile"
 msgstr ""
 
 msgid "POS Profile (optional)"
@@ -1399,6 +1747,9 @@ msgstr ""
 msgid "Pay now"
 msgstr ""
 
+msgid "Pay your open invoice first - changes are available once your subscription is active."
+msgstr ""
+
 msgid "Pay your open invoice first - plan changes are available once your subscription is active."
 msgstr ""
 
@@ -1427,6 +1778,9 @@ msgid "Payment received - {0}"
 msgstr ""
 
 msgid "Pending"
+msgstr ""
+
+msgid "People"
 msgstr ""
 
 msgid "Percentage"
@@ -1510,6 +1864,9 @@ msgstr ""
 msgid "Posted On"
 msgstr ""
 
+msgid "Pre-selected For Business Types"
+msgstr ""
+
 msgid "Previous Hash"
 msgstr ""
 
@@ -1519,7 +1876,13 @@ msgstr ""
 msgid "Price Of One Pack (before VAT)"
 msgstr ""
 
+msgid "Price Per Cycle"
+msgstr ""
+
 msgid "Price Per Cycle (before VAT)"
+msgstr ""
+
+msgid "Price Per Extra User"
 msgstr ""
 
 msgid "Pricing Title"
@@ -1553,6 +1916,12 @@ msgid "Production Secret (encrypted)"
 msgstr ""
 
 msgid "Profile ID (PayTabs)"
+msgstr ""
+
+msgid "Profile Key"
+msgstr ""
+
+msgid "Profile Key: lowercase letters, digits and _ only"
 msgstr ""
 
 msgid "Provider"
@@ -1624,6 +1993,9 @@ msgstr ""
 msgid "Redemptions"
 msgstr ""
 
+msgid "Reduce Users At Renewal"
+msgstr ""
+
 msgid "Reference"
 msgstr ""
 
@@ -1669,6 +2041,12 @@ msgstr ""
 msgid "Remote Job"
 msgstr ""
 
+msgid "Remove this profile from your users first"
+msgstr ""
+
+msgid "Removing At Renewal"
+msgstr ""
+
 msgid "Renew the CR and update it on the ZATCA device {0} so invoices keep the right seller ID."
 msgstr ""
 
@@ -1711,13 +2089,22 @@ msgstr ""
 msgid "Restore access"
 msgstr ""
 
+msgid "Restrictions The Customer May Set"
+msgstr ""
+
 msgid "Retail"
 msgstr ""
 
 msgid "Role"
 msgstr ""
 
+msgid "Role {0} cannot be used in an access profile"
+msgstr ""
+
 msgid "Roles"
+msgstr ""
+
+msgid "Roles Given"
 msgstr ""
 
 msgid "Roles Given To Tenant Admins"
@@ -1741,7 +2128,22 @@ msgstr ""
 msgid "SaaS AI Usage"
 msgstr ""
 
+msgid "SaaS Access Profile"
+msgstr ""
+
+msgid "SaaS Access Profile Link"
+msgstr ""
+
+msgid "SaaS Access Profile Role"
+msgstr ""
+
 msgid "SaaS Admin"
+msgstr ""
+
+msgid "SaaS App Module"
+msgstr ""
+
+msgid "SaaS App Module Link"
 msgstr ""
 
 msgid "SaaS Coupon"
@@ -1795,6 +2197,18 @@ msgstr ""
 msgid "SaaS Subscription"
 msgstr ""
 
+msgid "SaaS Subscription Module"
+msgstr ""
+
+msgid "SaaS Team Member"
+msgstr ""
+
+msgid "SaaS Team Member Profile"
+msgstr ""
+
+msgid "SaaS Team Member Restriction"
+msgstr ""
+
 msgid "SaaS Tenant"
 msgstr ""
 
@@ -1816,6 +2230,9 @@ msgstr ""
 msgid "SaaS Website Link"
 msgstr ""
 
+msgid "Sales"
+msgstr ""
+
 msgid "Sales Invoices"
 msgstr ""
 
@@ -1829,6 +2246,9 @@ msgid "Sandbox"
 msgstr ""
 
 msgid "Sandbox uses the fixed OTP 123345."
+msgstr ""
+
+msgid "Save"
 msgstr ""
 
 msgid "Scan a supplier invoice"
@@ -1846,6 +2266,9 @@ msgstr ""
 msgid "Search Description (Arabic)"
 msgstr ""
 
+msgid "Seat"
+msgstr ""
+
 msgid "Secret / Server Key / Access Token"
 msgstr ""
 
@@ -1855,10 +2278,16 @@ msgstr ""
 msgid "Security"
 msgstr ""
 
+msgid "Segregation Of Duties"
+msgstr ""
+
 msgid "Self-hosted Bench"
 msgstr ""
 
 msgid "Self-service Trial Extension (days)"
+msgstr ""
+
+msgid "Sell Other Modules As Add-ons"
 msgstr ""
 
 msgid "Seller (as registered with ZATCA)"
@@ -1879,6 +2308,9 @@ msgstr ""
 msgid "Seller VAT Number"
 msgstr ""
 
+msgid "Send Welcome Email To New Users"
+msgstr ""
+
 msgid "Send to ZATCA again"
 msgstr ""
 
@@ -1888,7 +2320,13 @@ msgstr ""
 msgid "Set a monthly or yearly price, or tick Free Plan"
 msgstr ""
 
+msgid "Set on customer sites for profiles that come from the control plane"
+msgstr ""
+
 msgid "Set the AI provider in SaaS Settings > AI"
+msgstr ""
+
+msgid "Set when the customer reduces users; applied at renewal"
 msgstr ""
 
 msgid "Setting up company, chart of accounts and ZATCA defaults..."
@@ -1916,6 +2354,15 @@ msgid "Short Description"
 msgstr ""
 
 msgid "Short Description (Arabic)"
+msgstr ""
+
+msgid "Short code, e.g. cashier"
+msgstr ""
+
+msgid "Short code, e.g. inventory"
+msgstr ""
+
+msgid "Should Not Be Combined With"
 msgstr ""
 
 msgid "Show Announcement Bar"
@@ -1990,6 +2437,9 @@ msgstr ""
 msgid "Sort Order"
 msgstr ""
 
+msgid "Source"
+msgstr ""
+
 msgid "Standalone"
 msgstr ""
 
@@ -2050,6 +2500,9 @@ msgstr ""
 msgid "Suggested Questions - Arabic (one per line)"
 msgstr ""
 
+msgid "Suggestion applied. Review it before saving."
+msgstr ""
+
 msgid "Supplier"
 msgstr ""
 
@@ -2077,6 +2530,12 @@ msgstr ""
 msgid "Team"
 msgstr ""
 
+msgid "Team Policy"
+msgstr ""
+
+msgid "Temporary access: the user is disabled automatically after this date"
+msgstr ""
+
 msgid "Tenancy"
 msgstr ""
 
@@ -2101,6 +2560,9 @@ msgstr ""
 msgid "Terms URL"
 msgstr ""
 
+msgid "Territory"
+msgstr ""
+
 msgid "Test Mode"
 msgstr ""
 
@@ -2116,13 +2578,28 @@ msgstr ""
 msgid "The AI could not read this invoice. Try a clearer image."
 msgstr ""
 
+msgid "The AI could not suggest access for this description. Pick the profiles yourself."
+msgstr ""
+
 msgid "The AI provider is not configured (SaaS Settings > AI)"
 msgstr ""
 
 msgid "The AI service is busy or unavailable. Please try again in a moment."
 msgstr ""
 
+msgid "The account owner cannot be disabled"
+msgstr ""
+
+msgid "The account owner cannot be removed"
+msgstr ""
+
+msgid "The chosen access profiles do not allow limiting by {0}"
+msgstr ""
+
 msgid "The code expires in {0} minutes. If you did not request it, ignore this email."
+msgstr ""
+
+msgid "The free trial of this module was already used"
 msgstr ""
 
 msgid "The tenant of a record cannot be changed"
@@ -2131,7 +2608,13 @@ msgstr ""
 msgid "Theme"
 msgstr ""
 
+msgid "These access profiles are not available on your plan: {0}"
+msgstr ""
+
 msgid "These invoices need attention (see the ZATCA Compliance Audit report):"
+msgstr ""
+
+msgid "These roles are not available on your plan: {0}"
 msgstr ""
 
 msgid "These settings are managed by your provider and cannot be changed here."
@@ -2155,6 +2638,9 @@ msgstr ""
 msgid "This email already has an account"
 msgstr ""
 
+msgid "This email already has an account with another company"
+msgstr ""
+
 msgid "This email is already registered. Please log in."
 msgstr ""
 
@@ -2167,10 +2653,28 @@ msgstr ""
 msgid "This invoice was already {0} by ZATCA and cannot be cancelled. Issue a Credit Note (Return) instead."
 msgstr ""
 
+msgid "This module cannot be tried"
+msgstr ""
+
+msgid "This module has no free trial"
+msgstr ""
+
 msgid "This payment method is not available for your plan"
 msgstr ""
 
+msgid "This plan allows up to {0} extra users"
+msgstr ""
+
+msgid "This plan includes {0} modules of your choice. You picked {1}."
+msgstr ""
+
 msgid "This plan is not available for your hosting type"
+msgstr ""
+
+msgid "This profile is managed by your provider and cannot be changed here."
+msgstr ""
+
+msgid "This profile is managed by your provider and cannot be deleted."
 msgstr ""
 
 msgid "This proposal has expired. Ask the assistant again."
@@ -2227,6 +2731,9 @@ msgstr ""
 msgid "Top-up amount must be between 10 and 100,000"
 msgstr ""
 
+msgid "Total Users Allowed"
+msgstr ""
+
 msgid "Total With VAT"
 msgstr ""
 
@@ -2281,6 +2788,9 @@ msgstr ""
 msgid "Unpaid"
 msgstr ""
 
+msgid "Until"
+msgstr ""
+
 msgid "Update Site Config"
 msgstr ""
 
@@ -2317,6 +2827,9 @@ msgstr ""
 msgid "User"
 msgstr ""
 
+msgid "User is active"
+msgstr ""
+
 msgid "User language"
 msgstr ""
 
@@ -2327,6 +2840,18 @@ msgid "User not found or disabled"
 msgstr ""
 
 msgid "Users"
+msgstr ""
+
+msgid "Users & Modules (from control plane)"
+msgstr ""
+
+msgid "Users Included"
+msgstr ""
+
+msgid "Users whose access profiles are all view-only do not use a paid seat, up to this number"
+msgstr ""
+
+msgid "Users, Modules & Access"
 msgstr ""
 
 msgid "VAT"
@@ -2374,6 +2899,9 @@ msgstr ""
 msgid "Valid Until"
 msgstr ""
 
+msgid "Value"
+msgstr ""
+
 msgid "Value for the X-Press-Team header"
 msgstr ""
 
@@ -2392,7 +2920,22 @@ msgstr ""
 msgid "View invoices"
 msgstr ""
 
+msgid "View-only"
+msgstr ""
+
+msgid "View-only users"
+msgstr ""
+
 msgid "Vision Model (document scanning)"
+msgstr ""
+
+msgid "Waiting For Seat"
+msgstr ""
+
+msgid "Waiting for a free user seat"
+msgstr ""
+
+msgid "Waiting for a seat"
 msgstr ""
 
 msgid "Waiting to be reported"
@@ -2428,6 +2971,9 @@ msgstr ""
 msgid "Wallet transactions cannot be deleted"
 msgstr ""
 
+msgid "Warehouse"
+msgstr ""
+
 msgid "We received your payment for invoice {0}: {1} {2} (incl. VAT {3})."
 msgstr ""
 
@@ -2438,6 +2984,12 @@ msgid "What It Does"
 msgstr ""
 
 msgid "What It Does (Arabic)"
+msgstr ""
+
+msgid "What It Switches On"
+msgstr ""
+
+msgid "When off, a conflict is only a warning"
 msgstr ""
 
 msgid "Wholesale & Distribution"
@@ -2452,10 +3004,16 @@ msgstr ""
 msgid "Yearly Price"
 msgstr ""
 
+msgid "Yearly Price As Add-on"
+msgstr ""
+
 msgid "You already have a company on every shared pool. Choose dedicated hosting for this company, or ask us to add a pool."
 msgstr ""
 
 msgid "You already have companies being set up. Please wait for them to finish."
+msgstr ""
+
+msgid "You already have this module"
 msgstr ""
 
 msgid "You are already on this plan"
@@ -2474,6 +3032,9 @@ msgid "Your ERP has been suspended"
 msgstr ""
 
 msgid "Your ERP has been suspended because an invoice is overdue. Your data is safe - pay the open invoice and access is restored immediately."
+msgstr ""
+
+msgid "Your ERP is not active"
 msgstr ""
 
 msgid "Your ERP is not ready yet"
@@ -2620,6 +3181,15 @@ msgstr ""
 msgid "e.g. Ramadan offer -30%"
 msgstr ""
 
+msgid "e.g. cashier at the Olaya branch, or accountant who approves payments"
+msgstr ""
+
+msgid "e.g. hrms. Offered only on plans whose apps include it"
+msgstr ""
+
+msgid "free"
+msgstr ""
+
 msgid "lines"
 msgstr ""
 
@@ -2635,10 +3205,28 @@ msgstr ""
 msgid "tenant_id missing"
 msgstr ""
 
+msgid "view-only"
+msgstr ""
+
+msgid "{0} and {1} should not be given to the same person"
+msgstr ""
+
+msgid "{0} extra users for the remaining {1} days"
+msgstr ""
+
+msgid "{0} free"
+msgstr ""
+
 msgid "{0} free days added: {1}"
 msgstr ""
 
 msgid "{0} invoices are not yet accepted by ZATCA"
+msgstr ""
+
+msgid "{0} is not available on this plan"
+msgstr ""
+
+msgid "{0} is not included in this plan. Choose a bigger plan to use it."
 msgstr ""
 
 msgid "{0} must be a colour like #0f766e"
@@ -2647,6 +3235,21 @@ msgstr ""
 msgid "{0} opened the tenant ERP via support login"
 msgstr ""
 
+msgid "{0} per user per month"
+msgstr ""
+
 msgid "{0} plan - {1} ({2} to {3})"
+msgstr ""
+
+msgid "{0} users are active. Disable users first, then reduce."
+msgstr ""
+
+msgid "{0} users are waiting for a free seat. They are activated automatically when you buy more users."
+msgstr ""
+
+msgid "{0} users have not logged in for {1} days. Disable them to free their seats."
+msgstr ""
+
+msgid "✨ Suggest access"
 msgstr ""
 

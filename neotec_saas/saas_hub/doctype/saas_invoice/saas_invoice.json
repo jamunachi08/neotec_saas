@@ -7,6 +7,8 @@
  "field_order": [
   "customer",
   "purpose",
+  "addon_users",
+  "addon_modules",
   "ai_credits",
   "subscription",
   "tenant",
@@ -51,7 +53,20 @@
    "fieldname": "purpose",
    "fieldtype": "Select",
    "label": "Purpose",
-   "options": "Subscription\nUpgrade\nWallet Top-up\nAI Credits\nOther"
+   "options": "Subscription\nUpgrade\nAdd-on\nWallet Top-up\nAI Credits\nOther"
+  },
+  {
+   "depends_on": "eval:doc.purpose=='Add-on'",
+   "fieldname": "addon_users",
+   "fieldtype": "Int",
+   "label": "Extra Users Bought"
+  },
+  {
+   "depends_on": "eval:doc.purpose=='Add-on'",
+   "fieldname": "addon_modules",
+   "fieldtype": "Small Text",
+   "label": "Modules Bought",
+   "read_only": 1
   },
   {
    "depends_on": "eval:doc.purpose=='AI Credits'",

@@ -8,7 +8,6 @@ from frappe.utils import cint, now_datetime
 
 from neotec_saas.utils.hmac_auth import read_sso_token, site_secret, verify_signed_request
 
-from . import setup_company
 
 
 # ------------------------------------------------------------------ link
@@ -118,6 +117,11 @@ def apply_plan_local(payload: dict | str):
 		"account_url": payload.get("account_url"),
 	}
 	modules = ",".join(payload.get("allowed_modules") or [])
+	team_vals = {
+		"free_viewer_users": cint(payload.get("free_viewer_users")),
+		"seat_price": payload.get("seat_price") or 0,
+		"app_modules_json": json.dumps(payload.get("app_modules") or [], ensure_ascii=False),
+	}
 	if "ai_enabled" in payload and (s.ai_mode or "Off") in ("Off", "Managed by control plane"):
 		s.db_set("ai_mode", "Managed by control plane" if payload.get("ai_enabled") else "Off")
 	theme = payload.get("theme") or {}
@@ -127,10 +131,11 @@ def apply_plan_local(payload: dict | str):
 		tid = payload.get("tenant_id")
 		if not frappe.db.exists("SaaS Tenant Company", tid):
 			frappe.throw(_("Unknown tenant {0}").format(tid))
-		frappe.db.set_value("SaaS Tenant Company", tid, dict(vals, allowed_modules=modules))
+		frappe.db.set_value("SaaS Tenant Company", tid, dict(vals, allowed_modules=modules, **team_vals))
 		from .guard import apply_module_limits
 
 		apply_module_limits(tid)
+		_after_plan(payload, tid)
 	else:
 		s.db_set(
 			{
@@ -142,14 +147,41 @@ def apply_plan_local(payload: dict | str):
 				"max_storage_mb": vals["max_storage_mb"],
 				"account_url": vals["account_url"],
 				"allowed_modules": modules,
+				**team_vals,
 			}
 		)
 		frappe.clear_document_cache("SaaS Settings", "SaaS Settings")
 		from .guard import apply_module_limits
 
 		apply_module_limits(None)
+		_after_plan(payload, None)
 	frappe.db.commit()
 	return {"ok": True}
+
+
+def _after_plan(payload, tid):
+	"""Access profiles, the owner member, then members: roles re-synced when the plan's
+	modules / seats changed, and members waiting for a seat activated when seats were bought."""
+	import hashlib
+
+	from . import team
+
+	frappe.flags.nsaas_system = True
+	if "access_profiles" in payload:
+		team.apply_profiles(payload.get("access_profiles") or [])
+	owner = payload.get("owner_email")
+	if tid:
+		owner = frappe.db.get_value("SaaS Tenant Company", tid, "admin_user") or owner
+	if owner:
+		team.ensure_owner(owner.lower(), tid)
+	sig = hashlib.sha1(
+		json.dumps([payload.get(k) for k in ("allowed_modules", "app_modules", "access_profiles", "max_users", "free_viewer_users")], sort_keys=True, default=str).encode()
+	).hexdigest()
+	key = f"nsaas_team_sig:{tid or 'site'}"
+	waiting = frappe.db.exists("SaaS Team Member", {"status": "Waiting For Seat", **({"nsaas_tenant": tid} if tid else {})})
+	if frappe.cache.get_value(key) != sig or waiting:
+		team.refresh_members(tid)
+		frappe.cache.set_value(key, sig, expires_in_sec=7 * 86400)
 
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
@@ -191,6 +223,13 @@ def usage():
 				flt_["company"] = ["in", companies]
 			docs += frappe.db.count(dt, flt_)
 	out["documents_month"] = docs
+	from .team import seat_usage, state
+
+	tid_ = payload.get("tenant_id") if s.platform_role == "Shared Pool" else None
+	seats = seat_usage(tid_)
+	out["users"], out["viewers"] = seats["full"], seats["viewers"]
+	installed = set(frappe.get_installed_apps())
+	out["missing_apps"] = sorted({m.get("requires_app") for m in state(tid_).app_modules if m.get("requires_app") and m.get("requires_app") not in installed})
 	if s.platform_role == "Dedicated Tenant":
 		out["plan_state"] = {"status": s.tenant_status, "max_users": s.max_users, "max_companies": s.max_companies}
 	devs = frappe.get_all("Fatoora Device", filters={"company": ["in", companies or [""]]}, pluck="status")
@@ -212,75 +251,53 @@ def sso(token: str):
 	frappe.local.response["location"] = "/app"
 
 
-# ------------------------------------------------------------------ team (shared pool)
-def _tenant_admin_scope():
-	from .isolation import user_tenant
-
-	t = user_tenant()
-	roles = set(frappe.get_roles())
-	if not t:
-		if "System Manager" in roles and frappe.get_cached_doc("SaaS Settings").platform_role != "Shared Pool":
-			return None
-		frappe.throw(_("Not permitted"), frappe.PermissionError)
-	if "Tenant Admin" not in roles:
-		frappe.throw(_("Only your company administrator can manage users"), frappe.PermissionError)
-	return t
-
-
+# ------------------------------------------------------------------ team (kept for older clients; see team.py)
 @frappe.whitelist()
 def team():
-	t = _tenant_admin_scope()
-	filters = {"user_type": "System User", "name": ["not in", ["Administrator", "Guest"]]}
-	if t:
-		filters["nsaas_tenant"] = t
-	users = frappe.get_all("User", filters=filters, fields=["name", "full_name", "enabled", "last_login"], order_by="creation asc")
-	allowed = _allowed_roles()
-	for u in users:
-		u["roles"] = [r for r in frappe.get_roles(u.name) if r in allowed]
-	return {"users": users, "roles": sorted(allowed)}
+	from .team import overview
 
-
-def _allowed_roles():
-	raw = frappe.get_cached_doc("SaaS Settings").shared_tenant_roles or ""
-	return {r.strip() for r in raw.split(",") if r.strip() and r.strip() not in ("System Manager", "Administrator")}
+	return overview()
 
 
 @frappe.whitelist(methods=["POST"])
-def invite_user(email: str, full_name: str, roles: str | list):
-	t = _tenant_admin_scope()
-	roles = json.loads(roles) if isinstance(roles, str) else roles
-	allowed = _allowed_roles()
-	roles = [r for r in roles if r in allowed]
-	if not roles:
-		frappe.throw(_("Choose at least one role"))
-	email = email.strip().lower()
-	if frappe.db.exists("User", email):
-		frappe.throw(_("This email already has an account"))
-	company = frappe.db.get_value("SaaS Tenant Company", t, "company") if t else None
-	first, _sp, last = (full_name or email).partition(" ")
-	user = frappe.get_doc({"doctype": "User", "email": email, "first_name": first, "last_name": last, "send_welcome_email": 1})
-	if t:
-		user.nsaas_tenant = t
-	user.flags.ignore_permissions = True
-	user.insert(ignore_permissions=True)
-	user.add_roles(*roles)
-	if company:
-		setup_company.restrict_user_to_company(email, company)
-	from .isolation import clear_user_cache
+def invite_user(email: str, full_name: str, roles: str | list | None = None, profiles: str | list | None = None):
+	from .team import _scope, available_profiles, save_member_for
 
-	clear_user_cache(email)
-	return {"ok": True}
+	tid = _scope()
+	first, _sp, last = (full_name or email).partition(" ")
+	picks = json.loads(profiles) if isinstance(profiles, str) else profiles
+	if not picks:
+		wanted = set(json.loads(roles) if isinstance(roles, str) else roles or [])
+		picks = [p.name for p in available_profiles(tid) if p["roles"] and set(p["roles"]) <= wanted]
+	return save_member_for(tid, {"email": email, "first_name": first, "last_name": last, "profiles": picks})
 
 
 @frappe.whitelist(methods=["POST"])
 def set_user_enabled(user: str, enabled: int):
-	t = _tenant_admin_scope()
-	if t and frappe.db.get_value("User", user, "nsaas_tenant") != t:
-		frappe.throw(_("Not permitted"), frappe.PermissionError)
-	if user == frappe.session.user:
-		frappe.throw(_("You cannot disable yourself"))
-	u = frappe.get_doc("User", user)
-	u.enabled = cint(enabled)
-	u.flags.ignore_permissions = True
-	u.save(ignore_permissions=True)
-	return {"ok": True}
+	from .team import set_enabled
+
+	return set_enabled(user, enabled)
+
+
+# ------------------------------------------------------------------ team (called by the web account page)
+def _signed_team_scope():
+	payload = verify_signed_request()
+	frappe.set_user("Administrator")
+	tid = payload.get("tenant_id") if frappe.get_cached_doc("SaaS Settings").platform_role == "Shared Pool" else None
+	return payload, tid
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+def team_overview():
+	from .team import overview_for
+
+	_p, tid = _signed_team_scope()
+	return overview_for(tid)
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+def team_save():
+	from .team import save_member_for
+
+	p, tid = _signed_team_scope()
+	return save_member_for(tid, p.get("member") or {})

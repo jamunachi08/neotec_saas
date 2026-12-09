@@ -1,4 +1,4 @@
-# Neotec SaaS Hub (`neotec_saas`) v1.1.0
+# Neotec SaaS Hub (`neotec_saas`) v1.2.0
 
 Self-service SaaS for ERPNext in KSA/GCC. A customer signs up on the web, verifies their email,
 names a company, pays (card / mada / Apple Pay / STC Pay through Moyasar, Tap, PayTabs or HyperPay,
@@ -96,8 +96,33 @@ Adding strings: wrap them in `_()` / `__()`, add the Arabic line to `dev/ar.tsv`
 Plan trial days; 'Extra Free Days' offers for new signups; referral programme (bonus days for the newcomer, wallet
 credit for the referrer on first payment); back-office Grant Free Days; one self-service trial extension.
 
+## Users, modules and access (v1.2.0)
+
+- **Module catalog** (SaaS App Module): each sellable module switches on ERPNext modules, can depend on others, can need
+  a Frappe app (e.g. hrms), is core / included / add-on per plan, has monthly and yearly add-on prices and a free trial.
+  Ten modules are seeded (Accounting & VAT core, Sales, Purchasing, Inventory, POS, Projects, Assets, Service,
+  Manufacturing, HR & Payroll).
+- **Plans**: users included (default 2), price per extra user, optional cap, free view-only users, included modules,
+  sell other modules as add-ons, customer picks modules at signup, pick-N plans.
+- **Signup**: the customer picks modules (dependencies added automatically, recommendations by business type) and
+  extra users, with a live price; everything chosen during the trial is free and billed from the first invoice.
+- **Account page**: buy users or modules online (prorated now, then on every renewal), try a module free once, reduce
+  users or remove modules at renewal, manage the team without opening the ERP. Paid changes are pushed to the ERP
+  right after payment; users waiting for a seat are activated automatically.
+- **Access profiles** (SaaS Access Profile): role bundles defined by the provider (16 seeded: Company Administrator,
+  Accountant, Cashier, Storekeeper, Auditor view-only, ...), offered only when their module is on, with the limits the
+  customer may set (company, branch, warehouse, cost center, territory, POS profile) and segregation-of-duties
+  conflicts. Customers can add their own profiles from roles available on their plan.
+- **Team members** (SaaS Team Member, My Team page): the customer enters name, email, mobile, language, job title,
+  access profiles, limits, access end date (temporary users), login hours and IPs. Each member is synced to a Frappe
+  User with exactly those roles, module blocks and User Permissions. Members beyond the seat limit wait and are
+  activated when seats are bought. Inactive users are flagged so seats can be freed. Neotec AI can suggest the
+  least-privilege profiles from a plain job description (suggestion only). Excel import through Data Import.
+- **Back office**: Grant Users / Modules on a subscription; plan, module or profile edits are pushed to customers.
+
 ## Changelog
 
+- **1.2.0** Users, modules and access (see above): module catalog, seat purchases, access profiles, team members.
 - **1.1.0** Neotec AI layer and free-days features (see above); landing page AI section; account page AI credits,
   trial extension and referral link.
 - **1.0.3** Security/billing fixes from the v1.0.2 review: plan changes only in good standing and no free upgrades;
