@@ -8,6 +8,7 @@ dynamic = ["version"]
 dependencies = [
     "lxml>=4.9",
     "cryptography>=41",
+    "pypdf>=3.9",
 ]
 
 [build-system]

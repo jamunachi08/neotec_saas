@@ -20,6 +20,7 @@ class LocalBenchProvisioner(Provisioner):
 	steps = [
 		("Create site with bench", "step_new_site"),
 		("Link site to control plane", "step_claim"),
+		("Protect shared secret", "step_seal"),
 		("Set up company", "step_setup_local"),
 		("Apply plan", "step_apply_plan_local"),
 		("Reload web server", "step_nginx"),
@@ -66,6 +67,11 @@ class LocalBenchProvisioner(Provisioner):
 			"neotec_saas.saas_tenant.api.claim",
 			secret=secret, control_plane_url=control_plane_url(), tenant_id=self.tenant.name, account_url=account_url(),
 		)
+		return DONE
+
+	def step_seal(self):
+		self.bench("--site", self.site(), "set-config", "neotec_saas_secret", self.tenant.get_password("tenant_secret"))
+		self._execute("neotec_saas.saas_tenant.api.seal_secret_local")
 		return DONE
 
 	def step_setup_local(self):

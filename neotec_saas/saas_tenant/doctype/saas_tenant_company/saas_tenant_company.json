@@ -15,7 +15,8 @@
   "max_users",
   "max_storage_mb",
   "users_count",
-  "account_url"
+  "account_url",
+  "allowed_modules"
  ],
  "fields": [
   {
@@ -81,6 +82,11 @@
    "fieldname": "account_url",
    "fieldtype": "Data",
    "label": "Billing / Account URL"
+  },
+  {
+   "fieldname": "allowed_modules",
+   "fieldtype": "Small Text",
+   "label": "Modules Included In Plan"
   }
  ],
  "index_web_pages_for_search": 0,

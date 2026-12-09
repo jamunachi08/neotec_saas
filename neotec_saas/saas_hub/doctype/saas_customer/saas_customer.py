@@ -7,6 +7,15 @@ from frappe.utils import flt
 class SaaSCustomer(Document):
 	def validate(self):
 		self.email = (self.email or "").strip().lower()
+		if not self.referral_code:
+			alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+			import secrets
+
+			for _attempt in range(10):
+				code = "".join(secrets.choice(alphabet) for _ in range(8))
+				if not frappe.db.exists("SaaS Customer", {"referral_code": code}):
+					self.referral_code = code
+					break
 
 
 @frappe.whitelist()

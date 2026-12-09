@@ -49,7 +49,7 @@ def before_cancel(doc, method=None):
 def _phase1(doc, device):
 	ts = f"{doc.posting_date}T{frappe.utils.get_time(doc.posting_time).strftime('%H:%M:%S')}"
 	qr = qrmod.phase1_qr(
-		device.seller_name, device.vat_number, ts, f"{abs(flt(doc.grand_total)):.2f}", f"{abs(flt(doc.total_taxes_and_charges)):.2f}"
+		device.get("seller_name_ar") or device.seller_name, device.vat_number, ts, f"{abs(flt(doc.grand_total)):.2f}", f"{abs(flt(doc.total_taxes_and_charges)):.2f}"
 	)
 	fi = _new_log(doc, device, status="Phase 1")
 	fi.qr_code = qr
@@ -209,26 +209,70 @@ def send(fatoora_invoice: str, raise_on_fail: int = 0) -> str:
 	if qr:
 		inv_vals["fatoora_qr"] = qr
 	frappe.db.set_value(fi.reference_doctype, fi.reference_name, inv_vals, update_modified=False)
+	if vals["status"] in ("Cleared", "Cleared with Warnings") and cint(frappe.db.get_value("Fatoora Device", fi.device, "attach_pdf_a3")):
+		frappe.enqueue(
+			"neotec_saas.fatoora.pdf.attach", queue="short", doctype=fi.reference_doctype, name=fi.reference_name,
+			enqueue_after_commit=True,
+		)
 	return vals["status"]
 
 
+def retry_delay_minutes(attempts: int) -> int:
+	"""Back-off between attempts: 10, 10, 20, 40, then every 60 minutes."""
+	return min(10 * (2 ** max(int(attempts or 0) - 1, 0)), 60) if attempts else 0
+
+
 def retry_pending():
-	"""Scheduler: re-send simplified invoices that are still pending/failed (24h reporting window)."""
-	cutoff = add_to_date(now_datetime(), hours=-72)
+	"""Every 10 minutes: re-send invoices still pending/failed. With the back-off, an
+	invoice is retried about 70 times across 3 days (the 24-hour B2C window is covered
+	many times over), oldest first so the PIH chain order is kept."""
+	now = now_datetime()
+	cutoff = add_to_date(now, hours=-72)
 	rows = frappe.get_all(
 		"Fatoora Invoice",
-		filters={"status": ["in", ["Pending", "Failed"]], "creation": [">", cutoff], "attempts": ["<", 20]},
-		pluck="name",
+		filters={"status": ["in", ["Pending", "Failed"]], "creation": [">", cutoff], "attempts": ["<", 100]},
+		fields=["name", "attempts", "last_attempt"],
 		order_by="icv asc",
-		limit=200,
+		limit=500,
 	)
-	for name in rows:
+	for r in rows:
+		if r.last_attempt and add_to_date(r.last_attempt, minutes=retry_delay_minutes(r.attempts)) > now:
+			continue
 		try:
-			send(name)
+			send(r.name)
 			frappe.db.commit()
 		except Exception:
 			frappe.db.rollback()
-			frappe.log_error(title=f"ZATCA retry failed {name}")
+			frappe.log_error(title=f"ZATCA retry failed {r.name}")
+
+
+def alert_unsent():
+	"""Hourly: email Fatoora Managers about invoices not accepted by ZATCA after 12 hours
+	(B2C must be reported within 24h) or rejected. One email per invoice per day."""
+	since = add_to_date(now_datetime(), hours=-12)
+	rows = frappe.get_all(
+		"Fatoora Invoice",
+		filters={"status": ["in", ["Pending", "Failed", "Rejected"]], "creation": ["<", since]},
+		fields=["name", "reference_name", "company", "status", "invoice_kind", "creation"],
+		limit=200,
+	)
+	fresh = [r for r in rows if not frappe.cache.get_value(f"nsaas_zatca_alert:{r.name}")]
+	if not fresh:
+		return
+	users = {
+		u.parent for u in frappe.get_all("Has Role", filters={"role": ["in", ["Fatoora Manager", "System Manager"]], "parenttype": "User"}, fields=["parent"])
+		if u.parent not in ("Administrator", "Guest")
+	}
+	users = [u for u in users if frappe.db.get_value("User", u, "enabled")]
+	if users:
+		lines = "".join(f"<li>{frappe.utils.escape_html(r.reference_name)} ({r.company}) - {_(r.status)}, {_(r.invoice_kind)}</li>" for r in fresh)
+		frappe.sendmail(
+			recipients=users,
+			subject=_("{0} invoices are not yet accepted by ZATCA").format(len(fresh)),
+			message=_("These invoices need attention (see the ZATCA Compliance Audit report):") + f"<ul>{lines}</ul>",
+		)
+	for r in fresh:
+		frappe.cache.set_value(f"nsaas_zatca_alert:{r.name}", 1, expires_in_sec=86400)
 
 
 @frappe.whitelist()

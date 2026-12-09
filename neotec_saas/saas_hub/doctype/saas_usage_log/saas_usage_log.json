@@ -1,0 +1,110 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tenant",
+  "log_date",
+  "plan",
+  "column_break_1",
+  "users",
+  "companies",
+  "storage_mb",
+  "sales_invoices",
+  "documents_month"
+ ],
+ "fields": [
+  {
+   "fieldname": "tenant",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Tenant",
+   "options": "SaaS Tenant",
+   "reqd": 1
+  },
+  {
+   "fieldname": "log_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "plan",
+   "fieldtype": "Link",
+   "label": "Plan",
+   "options": "SaaS Plan"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "users",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Users"
+  },
+  {
+   "fieldname": "companies",
+   "fieldtype": "Int",
+   "label": "Companies"
+  },
+  {
+   "fieldname": "storage_mb",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Storage (MB)"
+  },
+  {
+   "fieldname": "sales_invoices",
+   "fieldtype": "Int",
+   "label": "Sales Invoices (total)"
+  },
+  {
+   "fieldname": "documents_month",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Documents This Month"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-09 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS Hub",
+ "name": "SaaS Usage Log",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 0,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "SaaS Admin",
+   "share": 1,
+   "write": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

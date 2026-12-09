@@ -26,6 +26,13 @@ GUARDED_DOCTYPES = [
 	"Note",
 	"ToDo",
 	"Event",
+	"File",
+	"Report",
+	"Dashboard Chart",
+	"Number Card",
+	"Kanban Board",
+	"Email Template",
+	"Letter Head",
 	"User",
 ]
 

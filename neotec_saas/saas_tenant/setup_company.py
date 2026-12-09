@@ -3,7 +3,6 @@
 import json
 
 import frappe
-from frappe import _
 from frappe.utils import cint, getdate, nowdate
 
 
@@ -31,12 +30,29 @@ def run_bootstrap(payload: dict | str):
 
 			apply_plan_local(payload["plan"])
 		frappe.db.commit()
+		_ai_seed(tid, payload)
 		_state(tid, "done", "Ready")
 	except Exception as exc:
 		frappe.db.rollback()
 		frappe.log_error(title=f"Tenant bootstrap failed {tid}")
 		_state(tid, "failed", error=str(exc)[:1500])
 		raise
+
+
+def _ai_seed(tid, payload, shared=False):
+	"""Optional AI starter data from the signup description; never fails the setup."""
+	if not payload.get("business_description"):
+		return
+	try:
+		_state(tid, "running", "Preparing starter items with Neotec AI")
+		from neotec_saas.neotec_ai.onboarding import seed
+
+		frappe.flags.nsaas_system = True
+		seed(payload, tenant_id=tid if shared else None)
+		frappe.db.commit()
+	except Exception:
+		frappe.db.rollback()
+		frappe.log_error(title=f"AI onboarding skipped for {tid}")
 
 
 def _lang_name(code):
@@ -149,15 +165,26 @@ def run_shared(payload: dict | str):
 	frappe.flags.nsaas_system = True
 	try:
 		_state(tid, "running", "Creating company")
-		company = p_company = payload["company_name"]
-		if frappe.db.exists("Company", p_company):
-			existing_owner = frappe.db.get_value("SaaS Tenant Company", {"company": p_company}, "name")
-			if existing_owner and existing_owner != tid:
-				payload = dict(payload, company_name=f"{p_company} ({tid})")
-		if not frappe.db.exists("Company", payload["company_name"]):
-			company = _create_company(payload)
+		email = (payload.get("admin_email") or "").lower()
+		owner = frappe.db.get_value("User", email, "nsaas_tenant") if frappe.db.exists("User", email) else None
+		if frappe.db.exists("User", email) and owner != tid:
+			# the email is platform staff or belongs to another tenant in this pool: never move it
+			raise Exception(
+				f"{email} already has an account on this shared pool. Use a dedicated plan or another pool for this company."
+			)
+
+		existing_tc = frappe.db.get_value("SaaS Tenant Company", tid, "company")
+		if existing_tc:
+			company = existing_tc  # retry of the same tenant
 		else:
-			company = payload["company_name"]
+			# never reuse a company that already exists in the pool (it may be the operator's own
+			# or another tenant's): give the new tenant its own uniquely named company
+			name = payload["company_name"]
+			if frappe.db.exists("Company", name):
+				name = f"{name} ({tid})"
+			if frappe.db.exists("Company", name):
+				raise Exception(f"Company {name} already exists in this pool")
+			company = _create_company(dict(payload, company_name=name))
 
 		if not frappe.db.exists("SaaS Tenant Company", tid):
 			frappe.get_doc(
@@ -182,6 +209,7 @@ def run_shared(payload: dict | str):
 
 			apply_plan_local(payload["plan"])
 		frappe.db.commit()
+		_ai_seed(tid, payload, shared=True)
 		_state(tid, "done", "Ready")
 	except Exception as exc:
 		frappe.db.rollback()
@@ -198,10 +226,31 @@ def restrict_user_to_company(user, company):
 
 
 # ------------------------------------------------------------------ KSA defaults
+DOMAIN_MAP = {"Retail": "Retail", "Wholesale & Distribution": "Distribution", "Services": "Services", "Manufacturing": "Manufacturing", "Restaurants & Cafes": "Retail"}
+
+
 def ksa_defaults(company: str, p: dict):
 	c = frappe.get_doc("Company", company)
 	if p.get("vat_number") and not c.tax_id:
 		c.db_set("tax_id", p["vat_number"])
+	extra = {}
+	if p.get("company_name_ar") and c.meta.has_field("company_name_ar"):
+		extra["company_name_ar"] = p["company_name_ar"]
+	if p.get("cr_number") and c.meta.has_field("cr_number"):
+		extra["cr_number"] = p["cr_number"]
+	if p.get("business_type") and c.meta.has_field("nsaas_business_type"):
+		extra["nsaas_business_type"] = p["business_type"]
+		domain = DOMAIN_MAP.get(p["business_type"])
+		if domain and c.meta.has_field("domain") and frappe.db.exists("Domain", domain):
+			extra["domain"] = domain
+	if extra:
+		c.db_set(extra)
+	try:
+		from neotec_saas.fatoora.uom import ensure_saudi_uoms
+
+		ensure_saudi_uoms()
+	except Exception:
+		frappe.log_error(title="Saudi UOM seeding failed")
 	tax_account = _vat_account(c)
 	if tax_account:
 		_tax_template("Sales Taxes and Charges Template", c, tax_account, default=True)
@@ -260,6 +309,7 @@ def _fatoora_device(c, p):
 			"is_default": 1,
 			"environment": "Simulation",
 			"seller_name": c.company_name,
+			"seller_name_ar": p.get("company_name_ar"),
 			"vat_number": vat,
 			"crn": p.get("cr_number") or "0000000000",
 			"crn_scheme": "CRN",

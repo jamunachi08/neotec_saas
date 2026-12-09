@@ -9,7 +9,7 @@ for line in open(os.path.join(HERE, "ar.tsv"), encoding="utf-8"):
     if line.strip():
         en, tr = line.rstrip("\n").split("\t")
         ar[en] = tr
-KEEP = {"CRN", "CSR", "GCC", "HyperPay", "ICV", "IQA", "MLS", "MOM", "Moyasar", "NAT", "OTH", "PAS", "PayTabs", "SAG", "TIN", "Tap", "UUID", "http", "https", "Frappe Cloud", "Frappe Cloud API"}
+KEEP = {"CRN", "CSR", "GCC", "HyperPay", "ICV", "IQA", "MLS", "MOM", "Moyasar", "NAT", "OTH", "PAS", "PayTabs", "SAG", "TIN", "Tap", "UUID", "http", "https", "Frappe Cloud", "Frappe Cloud API", "Almarai", "Cairo", "Tajawal", "IBM Plex Sans Arabic", "Noto Kufi Arabic"}
 missing = [s for s in strings if s not in ar and s not in KEEP]
 if missing:
     print("UNTRANSLATED:"); print("\n".join(missing)); sys.exit(1)
@@ -23,7 +23,7 @@ with open(os.path.join(APP, "translations", "ar.csv"), "w", encoding="utf-8", ne
     for en in sorted(ar):
         w.writerow([en, ar[en], ""])
 def q(s): return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
-head = 'msgid ""\nmsgstr ""\n"Project-Id-Version: neotec_saas 1.0.1\\n"\n"Content-Type: text/plain; charset=UTF-8\\n"\n"Content-Transfer-Encoding: 8bit\\n"\n'
+head = 'msgid ""\nmsgstr ""\n"Project-Id-Version: neotec_saas 1.1.0\\n"\n"Content-Type: text/plain; charset=UTF-8\\n"\n"Content-Transfer-Encoding: 8bit\\n"\n'
 os.makedirs(os.path.join(APP, "locale"), exist_ok=True)
 with open(os.path.join(APP, "locale", "main.pot"), "w", encoding="utf-8") as fh:
     fh.write(head + "\n" + "".join(f"msgid {q(s)}\nmsgstr \"\"\n\n" for s in sorted(ar)))

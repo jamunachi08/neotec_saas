@@ -26,9 +26,19 @@
   "include_zatca",
   "apps",
   "section_break_2",
+  "allowed_gateways",
+  "modules",
+  "column_break_3",
+  "hosting_region",
+  "hosting_region_ar",
+  "section_break_3",
+  "ai_enabled",
+  "column_break_4",
+  "ai_credits_monthly",
+  "section_break_4",
   "description",
   "features_en",
-  "column_break_3",
+  "column_break_5",
   "description_ar",
   "features_ar"
  ],
@@ -154,6 +164,63 @@
    "collapsible": 0,
    "fieldname": "section_break_2",
    "fieldtype": "Section Break",
+   "label": "Plan Contents"
+  },
+  {
+   "description": "Leave empty to allow every enabled payment method",
+   "fieldname": "allowed_gateways",
+   "fieldtype": "Table MultiSelect",
+   "label": "Payment Methods For This Plan",
+   "options": "SaaS Plan Gateway"
+  },
+  {
+   "description": "Leave empty to include every module",
+   "fieldname": "modules",
+   "fieldtype": "Table MultiSelect",
+   "label": "ERPNext Modules Included",
+   "options": "SaaS Plan Module"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Shown on the pricing card, e.g. Hosted in Riyadh",
+   "fieldname": "hosting_region",
+   "fieldtype": "Data",
+   "label": "Hosting Note"
+  },
+  {
+   "fieldname": "hosting_region_ar",
+   "fieldtype": "Data",
+   "label": "Hosting Note (Arabic)"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "AI"
+  },
+  {
+   "default": "1",
+   "fieldname": "ai_enabled",
+   "fieldtype": "Check",
+   "label": "Includes Neotec AI"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "5000",
+   "fieldname": "ai_credits_monthly",
+   "fieldtype": "Int",
+   "label": "AI Credits Per Month"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
    "label": "Marketing"
   },
   {
@@ -167,7 +234,7 @@
    "label": "Features (one per line)"
   },
   {
-   "fieldname": "column_break_3",
+   "fieldname": "column_break_5",
    "fieldtype": "Column Break"
   },
   {

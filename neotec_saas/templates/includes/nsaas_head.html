@@ -8,7 +8,12 @@
 </script>
 <meta name="ns-csrf" content="{{ csrf }}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{% if meta_en %}<meta name="description" content="{{ meta_en|e }}">{% endif %}
+{% if favicon %}<link rel="icon" href="{{ favicon|e }}">{% endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="{{ font_url|e }}">
 <link rel="stylesheet" href="/assets/neotec_saas/css/nsaas_portal.css">
+<style id="ns-theme">{{ theme_css }}</style>
+{% if custom_css %}<style id="ns-custom">{{ custom_css }}</style>{% endif %}
 <script src="/assets/neotec_saas/js/nsaas_portal.js"></script>
+{{ head_html or "" }}

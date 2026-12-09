@@ -21,11 +21,13 @@
 		<button class="on" data-tab="t-companies" data-i18n="companies_h">My companies</button>
 		<button data-tab="t-invoices" data-i18n="invoices">Invoices</button>
 		<button data-tab="t-wallet" data-i18n="wallet_h">Wallet</button>
+		<button data-tab="t-referral" data-i18n="refer">Invite a business</button>
 		<button data-tab="t-profile" data-i18n="profile">Profile</button>
 	</div>
 	<div id="t-companies"></div>
 	<div id="t-invoices" hidden></div>
 	<div id="t-wallet" hidden></div>
+	<div id="t-referral" hidden></div>
 	<div id="t-profile" hidden>
 		<form class="ns-card" id="fprof" style="max-width:640px">
 			<div class="ns-row">
@@ -41,6 +43,7 @@
 		</form>
 	</div>
 </div>
+{% include "templates/includes/nsaas_footer.html" %}
 </div>
 {% if bank %}
 <template id="bank-tpl">
@@ -58,7 +61,7 @@
 
 	document.querySelectorAll(".ns-tabs button").forEach((b) => b.addEventListener("click", () => {
 		document.querySelectorAll(".ns-tabs button").forEach((x) => x.classList.toggle("on", x === b));
-		["t-companies", "t-invoices", "t-wallet", "t-profile"].forEach((id) => (document.getElementById(id).hidden = id !== b.dataset.tab));
+		["t-companies", "t-invoices", "t-wallet", "t-referral", "t-profile"].forEach((id) => (document.getElementById(id).hidden = id !== b.dataset.tab));
 	}));
 
 	const pill = (s) => `<span class="ns-pill ${NS.esc(s)}">${NS.esc(s)}</span>`;
@@ -84,10 +87,13 @@
 					${s.pending_plan ? `<span>→ ${NS.esc(planName(s.pending_plan))}</span>` : ""}</div></div>
 					<div>${pill(t.status)} ${s.status && s.status !== t.status ? pill(s.status) : ""}</div></div>
 				${steps ? `<ul class="ns-plist ns-mt">${steps}</ul>` : ""}
+				${t.ai && t.ai.enabled ? `<div class="ns-meta">✨ ${NS.t("ai_credits")}: <b>${t.ai.left}</b> ${NS.t("ai_left")} ${t.ai.extra ? `(+${t.ai.extra})` : ""}</div>` : ""}
 				<div class="ns-actions">
 					${["Active", "Suspended"].includes(t.status) ? `<button class="ns-btn ns-btn-primary ns-btn-sm" data-open="${t.name}">${NS.t("open_erp")}</button>` : ""}
 					${s.name ? `<button class="ns-btn ns-btn-ghost ns-btn-sm" data-plan="${s.name}" data-tenant="${t.name}">${NS.t("change_plan")}</button>
 					<button class="ns-btn ns-btn-ghost ns-btn-sm" data-renew="${s.name}" data-v="${s.auto_renew ? 0 : 1}">${NS.t("auto_renew")}: ${NS.t(s.auto_renew ? "on" : "off")}</button>` : ""}
+					${s.status === "Trial" && !s.trial_extended && D.trial_extension_days ? `<button class="ns-btn ns-btn-ghost ns-btn-sm" data-extend="${s.name}">${NS.t("extend_trial")} +${D.trial_extension_days}</button>` : ""}
+					${t.ai && t.ai.enabled && t.status === "Active" ? `<button class="ns-btn ns-btn-ghost ns-btn-sm" data-ai="${t.name}">✨ ${NS.t("buy_ai")}</button>` : ""}
 				</div></div>`;
 		}).join("") : `<p class="ns-muted">${NS.t("nothing")}</p>`;
 
@@ -103,13 +109,21 @@
 			D.wallet.map((w) => `<tr><td>${(w.posting_datetime || "").slice(0, 16)}</td><td>${NS.esc(w.transaction_type)}</td><td>${NS.money(w.amount)}</td><td>${NS.money(w.balance_after)}</td><td>${NS.esc(w.remarks || "")}</td></tr>`).join("") + "</tbody></table>"
 			: `<p class="ns-muted">${NS.t("nothing")}</p>`;
 
+		const ref = D.referral || {};
+		document.getElementById("t-referral").innerHTML = ref.enabled ? `<div class="ns-card" style="max-width:640px">
+			<h3 style="margin-top:0">🎁 ${NS.t("refer")}</h3><p class="ns-muted">${NS.t("refer_s").replace("{0}", ref.bonus_days).replace("{1}", NS.money(ref.reward))}</p>
+			<div class="ns-suffix"><input class="ns-input" readonly value="${NS.esc(ref.link)}" id="reflink"><button class="ns-btn ns-btn-primary" id="refcopy">${NS.t("copy")}</button></div>
+			<p class="ns-muted ns-mt">${NS.t("referred")}: <b>${ref.count}</b></p></div>` : "";
+		const rc = document.getElementById("refcopy");
+		if (rc) rc.onclick = () => { navigator.clipboard.writeText(ref.link); NS.toast(NS.t("copied")); };
 		const f = document.getElementById("fprof");
 		["full_name", "mobile", "company_name", "vat_number", "cr_number"].forEach((k) => { if (document.activeElement !== f[k]) f[k].value = c[k] || ""; });
 		bind();
 	}
 
-	function gatewayPicker(includeWallet, amount) {
-		const opts = D.gateways.map((g, i) => `<label><input type="radio" name="gw" value="${NS.esc(g.name)}" ${i === 0 && !includeWallet ? "checked" : ""}><div><div class="t">${NS.esc(NS.lang === "ar" ? g.display_name_ar || g.display_name : g.display_name || g.name)}</div></div></label>`);
+	function gatewayPicker(includeWallet, amount, only) {
+		const list = only ? D.gateways.filter((g) => only.includes(g.name)) : D.gateways;
+		const opts = list.map((g, i) => `<label><input type="radio" name="gw" value="${NS.esc(g.name)}" ${i === 0 && !includeWallet ? "checked" : ""}><div><div class="t">${NS.esc(NS.lang === "ar" ? g.display_name_ar || g.display_name : g.display_name || g.name)}</div></div></label>`);
 		if (includeWallet && +D.customer.wallet_balance >= +amount) opts.unshift(`<label><input type="radio" name="gw" value="__wallet" checked><div><div class="t">${NS.t("wallet")}</div><div class="s">${NS.money(D.customer.wallet_balance)}</div></div></label>`);
 		return `<div class="ns-pick">${opts.join("")}</div>`;
 	}
@@ -124,8 +138,26 @@
 			await NS.api("neotec_saas.saas_hub.api.account.set_auto_renew", { subscription: b.dataset.renew, auto_renew: b.dataset.v }).catch((x) => NS.toast(x.message));
 			load();
 		}));
+		document.querySelectorAll("[data-extend]").forEach((b) => (b.onclick = async () => {
+			try { await NS.api("neotec_saas.saas_hub.api.account.extend_trial", { subscription: b.dataset.extend }); NS.toast(NS.t("extended")); load(); }
+			catch (x) { NS.toast(x.message); }
+		}));
+		document.querySelectorAll("[data-ai]").forEach((b) => (b.onclick = () => {
+			const pk = D.ai_pack || {};
+			const m = NS.modal(`<h3>✨ ${NS.t("buy_ai")}</h3><p class="ns-muted">${pk.credits} ${NS.t("ai_credits")} = ${NS.money(pk.price)} + VAT</p>
+				<div class="ns-field"><label>${NS.t("packs")}</label><input class="ns-input" id="apk" type="number" min="1" max="50" value="1" dir="ltr"></div>
+				${gatewayPicker(true, 0)}<div class="ns-err" id="merr"></div><button class="ns-btn ns-btn-primary ns-block ns-mt" id="mgo">${NS.t("pay_now")}</button>`);
+			m.querySelector("#mgo").onclick = async (ev) => {
+				const gw = (m.querySelector("input[name=gw]:checked") || {}).value; NS.busy(ev.target, true);
+				try {
+					const r = await NS.api("neotec_saas.saas_hub.api.account.buy_ai_credits",
+						{ tenant: b.dataset.ai, packs: m.querySelector("#apk").value, use_wallet: gw === "__wallet" ? 1 : 0, gateway: gw === "__wallet" ? "" : gw });
+					if (r.redirect) location.href = r.redirect; else { NS.closeModal(); NS.toast(NS.t("paid_ok")); load(); }
+				} catch (x) { NS.showErr(m.querySelector("#merr"), x); NS.busy(ev.target, false); }
+			};
+		}));
 		document.querySelectorAll("[data-pay]").forEach((b) => (b.onclick = () => {
-			const m = NS.modal(`<h3>${NS.t("pay_title")}</h3><p>${NS.t("total")}: <b>${NS.money(b.dataset.amt)}</b></p>${gatewayPicker(true, b.dataset.amt)}<div class="ns-err" id="merr"></div><button class="ns-btn ns-btn-primary ns-block ns-mt" id="mgo">${NS.t("pay_now")}</button>`);
+			const m = NS.modal(`<h3>${NS.t("pay_title")}</h3><p>${NS.t("total")}: <b>${NS.money(b.dataset.amt)}</b></p>${gatewayPicker(true, b.dataset.amt, (D.invoices.find((i) => i.name === b.dataset.pay) || {}).gateways)}<div class="ns-err" id="merr"></div><button class="ns-btn ns-btn-primary ns-block ns-mt" id="mgo">${NS.t("pay_now")}</button>`);
 			m.querySelector("#mgo").onclick = async (ev) => {
 				const gw = (m.querySelector("input:checked") || {}).value; if (!gw) return; NS.busy(ev.target, true);
 				try {

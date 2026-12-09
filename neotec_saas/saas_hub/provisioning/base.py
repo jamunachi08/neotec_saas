@@ -52,6 +52,10 @@ class Provisioner:
 		self.finish()
 		return DONE
 
+	def set_active(self, active: bool):
+		"""Hosting-level suspend/resume; only Frappe Cloud implements it."""
+		return None
+
 	def note(self, msg):
 		for row in self.tenant.steps:
 			if row.status == "Running":
@@ -87,6 +91,9 @@ class Provisioner:
 			"tenant_id": t.name,
 			"company_name": t.company_name,
 			"company_abbr": t.company_abbr,
+			"company_name_ar": t.company_name_ar,
+			"business_type": t.business_type,
+			"business_description": t.business_description,
 			"admin_email": t.admin_email,
 			"admin_full_name": t.admin_full_name,
 			"language": t.language or "en",

@@ -17,6 +17,8 @@ APP = os.path.join(ROOT, "neotec_saas")
 errors = []
 
 CORE_DOCTYPES = {
+	"Role",
+	"Module Def",
 	"User", "DocType", "Company", "Item", "Customer", "POS Profile", "Sales Taxes and Charges Template",
 	"Mode of Payment", "Role", "Address", "Fiscal Year",
 }

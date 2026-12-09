@@ -1,0 +1,146 @@
+{
+ "actions": [],
+ "autoname": "field:agent_name",
+ "creation": "2026-12-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "agent_name",
+  "agent_name_ar",
+  "enabled",
+  "is_default",
+  "icon",
+  "column_break_1",
+  "description",
+  "description_ar",
+  "roles",
+  "section_break_1",
+  "instructions",
+  "tools",
+  "draft_doctypes",
+  "starter_prompts",
+  "starter_prompts_ar"
+ ],
+ "fields": [
+  {
+   "fieldname": "agent_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Agent Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "agent_name_ar",
+   "fieldtype": "Data",
+   "label": "Agent Name (Arabic)"
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "is_default",
+   "fieldtype": "Check",
+   "label": "Default Agent"
+  },
+  {
+   "default": "✨",
+   "fieldname": "icon",
+   "fieldtype": "Data",
+   "label": "Icon"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "What It Does"
+  },
+  {
+   "fieldname": "description_ar",
+   "fieldtype": "Small Text",
+   "label": "What It Does (Arabic)"
+  },
+  {
+   "fieldname": "roles",
+   "fieldtype": "Table MultiSelect",
+   "label": "Available To Roles (empty = everyone)",
+   "options": "Neotec AI Agent Role"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Behaviour"
+  },
+  {
+   "description": "Written like a briefing for a new colleague: tone, what to focus on, what never to do",
+   "fieldname": "instructions",
+   "fieldtype": "Text",
+   "label": "Instructions"
+  },
+  {
+   "default": "business_snapshot\nlist_records\nget_record\naggregate\nknowledge_search\npropose_draft\nopen_view",
+   "description": "One per line: business_snapshot, list_records, get_record, aggregate, knowledge_search, explain_zatca, propose_draft, open_view",
+   "fieldname": "tools",
+   "fieldtype": "Small Text",
+   "label": "Tools"
+  },
+  {
+   "default": "Customer\nSupplier\nItem\nLead\nQuotation\nSales Order\nSales Invoice\nPurchase Invoice\nToDo",
+   "description": "One DocType per line. Drafts are only created after the user clicks Create.",
+   "fieldname": "draft_doctypes",
+   "fieldtype": "Small Text",
+   "label": "May Prepare Drafts Of"
+  },
+  {
+   "fieldname": "starter_prompts",
+   "fieldtype": "Small Text",
+   "label": "Suggested Questions (one per line)"
+  },
+  {
+   "fieldname": "starter_prompts_ar",
+   "fieldtype": "Small Text",
+   "label": "Suggested Questions - Arabic (one per line)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-09 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Neotec AI",
+ "name": "Neotec AI Agent",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "All"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "agent_name",
+ "track_changes": 1
+}

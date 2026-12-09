@@ -69,6 +69,15 @@ for _dt in GUARDED_DOCTYPES:
 
 
 # ------------------------------------------------------------- doc permission
+def _stored_tenant(doc):
+	"""Owner tenant as stored in the database - never trust the value the client sent."""
+	if doc.is_new() or doc.get("__islocal") or not doc.name:
+		return doc.get("nsaas_tenant")
+	if not frappe.db.has_column(doc.doctype, "nsaas_tenant"):
+		return None
+	return frappe.db.get_value(doc.doctype, doc.name, "nsaas_tenant")
+
+
 def has_permission(doc, ptype=None, user=None, *args, **kwargs):
 	user = user or frappe.session.user
 	t = _tenant_scope(user)
@@ -80,9 +89,9 @@ def has_permission(doc, ptype=None, user=None, *args, **kwargs):
 		return True
 	if ptype == "create" or doc.get("__islocal") or doc.is_new():
 		return True
-	owner_tenant = doc.get("nsaas_tenant")
 	if doc.doctype == "User" and doc.name == user:
 		return True
+	owner_tenant = _stored_tenant(doc)
 	if not owner_tenant:
 		# shared seed data: readable, not writable
 		return ptype in (None, "read", "select", "print", "report", "export")
@@ -94,15 +103,49 @@ def _extra_protected():
 	return {x.strip() for x in raw.split(",") if x.strip()}
 
 
-# ------------------------------------------------------------- stamping
+def tenant_company(tenant_id: str) -> str | None:
+	return frappe.db.get_value("SaaS Tenant Company", tenant_id, "company")
+
+
+# ------------------------------------------------------------- server-side enforcement
 def stamp(doc, method=None):
-	if doc.doctype not in GUARDED_SET or doc.doctype == "User":
-		return
-	if not is_shared_pool():
+	"""before_insert: tenant users always create rows for their own tenant (client value ignored)."""
+	if doc.doctype not in GUARDED_SET or not is_shared_pool():
 		return
 	t = user_tenant()
-	if t and doc.meta.has_field("nsaas_tenant") and not doc.get("nsaas_tenant"):
+	if t and doc.meta.has_field("nsaas_tenant"):
 		doc.nsaas_tenant = t
+
+
+def guard_update(doc, method=None):
+	"""validate on every doctype in a shared pool: a tenant user can only change rows that
+	belong to their tenant / company as stored in the database, and can never move a row
+	(or a user) to another tenant."""
+	if not is_shared_pool() or frappe.flags.nsaas_system or frappe.flags.in_install or frappe.flags.in_migrate:
+		return
+	t = user_tenant()
+	if not t:
+		return  # platform staff
+	if doc.doctype in GUARDED_SET and doc.meta.has_field("nsaas_tenant"):
+		if doc.is_new():
+			doc.nsaas_tenant = t if doc.doctype != "User" else (doc.nsaas_tenant or t)
+			if doc.nsaas_tenant != t:
+				frappe.throw(_("Not permitted"), frappe.PermissionError)
+		else:
+			stored = frappe.db.get_value(doc.doctype, doc.name, "nsaas_tenant")
+			if (doc.get("nsaas_tenant") or "") != (stored or ""):
+				frappe.throw(_("The tenant of a record cannot be changed"), frappe.PermissionError)
+			if stored and stored != t:
+				frappe.throw(_("Not permitted"), frappe.PermissionError)
+	if not doc.is_new() and doc.meta.has_field("company") and frappe.db.has_column(doc.doctype, "company"):
+		stored_company = frappe.db.get_value(doc.doctype, doc.name, "company")
+		mine = tenant_company(t)
+		if stored_company and mine and stored_company != mine:
+			frappe.throw(_("Not permitted"), frappe.PermissionError)
+
+
+def on_user_update(doc, method=None):
+	clear_user_cache(doc.name)
 
 
 def ensure_isolation_fields():

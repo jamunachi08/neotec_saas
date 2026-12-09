@@ -1,6 +1,12 @@
+{% for a in announcements %}
+<div class="ns-announce">{% if a.link %}<a href="{{ a.link|e }}">{% endif %}<span data-en="{{ a.en|e }}" data-ar="{{ a.ar|e }}">{{ a.en }}</span>{% if a.link %}</a>{% endif %}</div>
+{% endfor %}
 <nav class="ns-nav">
 	<div class="ns-wrap">
-		<a class="ns-logo" href="/saas"><i></i><span data-en="{{ brand }}" data-ar="{{ brand_ar }}">{{ brand }}</span></a>
+		<a class="ns-logo" href="/saas">{% if logo %}<img src="{{ logo|e }}" alt="">{% else %}<i></i>{% endif %}<span data-en="{{ brand|e }}" data-ar="{{ brand_ar|e }}">{{ brand }}</span></a>
+		<div class="ns-nav-links ns-hide-sm">
+			{% for l in header_links %}<a href="{{ l.url|e }}" data-en="{{ l.label_en|e }}" data-ar="{{ (l.label_ar or l.label_en)|e }}">{{ l.label_en }}</a>{% endfor %}
+		</div>
 		<div class="ns-nav-actions">
 			<button class="ns-btn ns-btn-ghost ns-btn-sm" data-lang-toggle data-i18n="lang_switch">العربية</button>
 			{% if logged_in %}

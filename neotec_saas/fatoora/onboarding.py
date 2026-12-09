@@ -5,9 +5,9 @@ import json
 
 import frappe
 from frappe import _
-from frappe.utils import cint, now_datetime
+from frappe.utils import now_datetime
 
-from .utils import enc, dec
+from .utils import enc
 from .zatca import crypto, signer, ubl
 from .zatca.api_client import ZatcaClient, interpret
 from .zatca.constants import INITIAL_PIH, SANDBOX_OTP
@@ -131,7 +131,8 @@ def run(device: str, otp: str, user: str | None = None):
 
 
 def certificate_expiry_alerts():
-	"""Daily: warn 30 days before a production certificate expires."""
+	"""Daily: warn 30 days before a production certificate or a CR expires."""
+	cr_expiry_alerts()
 	soon = frappe.utils.add_days(frappe.utils.nowdate(), 30)
 	for d in frappe.get_all(
 		"Fatoora Device", filters={"status": "Active", "certificate_expiry": ["<", soon]}, fields=["name", "company", "certificate_expiry"]
@@ -142,4 +143,19 @@ def certificate_expiry_alerts():
 				recipients=recipients,
 				subject=_("ZATCA certificate for {0} expires on {1}").format(d.name, d.certificate_expiry),
 				message=_("Re-onboard the device with a new OTP before expiry to keep issuing invoices."),
+			)
+
+
+def cr_expiry_alerts():
+	today = frappe.utils.getdate(frappe.utils.nowdate())
+	for d in frappe.get_all("Fatoora Device", filters={"cr_expiry": ["is", "set"]}, fields=["name", "company", "cr_expiry"]):
+		days = (frappe.utils.getdate(d.cr_expiry) - today).days
+		if days not in (30, 14, 7, 1, 0):
+			continue
+		users = [u.parent for u in frappe.get_all("Has Role", filters={"role": ["in", ["Fatoora Manager", "System Manager"]], "parenttype": "User"}, fields=["parent"]) if u.parent not in ("Administrator", "Guest")]
+		if users:
+			frappe.sendmail(
+				recipients=list(set(users)),
+				subject=_("Commercial Registration for {0} expires on {1}").format(d.company, d.cr_expiry),
+				message=_("Renew the CR and update it on the ZATCA device {0} so invoices keep the right seller ID.").format(d.name),
 			)

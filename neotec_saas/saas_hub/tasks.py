@@ -8,6 +8,12 @@ def _role():
 
 def daily():
 	role = _role()
+	try:
+		from neotec_saas.neotec_ai.digest import send_daily
+
+		send_daily()
+	except Exception:
+		frappe.log_error(title="AI digest job failed")
 	if role == "Control Plane":
 		from neotec_saas.saas_hub.billing.engine import run_daily_billing
 		from neotec_saas.saas_hub.provisioning import sync_usage
@@ -16,9 +22,14 @@ def daily():
 		sync_usage()
 		_cleanup_signups()
 	if role in ("Dedicated Tenant", "Shared Pool"):
-		from neotec_saas.saas_tenant.guard import expire_locally
+		from neotec_saas.saas_tenant.guard import apply_module_limits, expire_locally
 
 		expire_locally()
+		if role == "Dedicated Tenant":
+			apply_module_limits(None)
+		else:
+			for tid in frappe.get_all("SaaS Tenant Company", pluck="name"):
+				apply_module_limits(tid)
 
 
 def hourly():

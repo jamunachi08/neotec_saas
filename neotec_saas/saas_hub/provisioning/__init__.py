@@ -82,8 +82,14 @@ def plan_payload(tenant) -> dict:
 		valid_until = sub.trial_end if sub.status == "Trial" else sub.current_period_end
 	if tenant.status == "Suspended":
 		status = "Suspended"
+	modules = (
+		frappe.get_all("SaaS Plan Module", filters={"parent": plan.name, "parenttype": "SaaS Plan"}, pluck="module") if plan else []
+	)
 	return {
 		"tenant_id": tenant.name,
+		"allowed_modules": modules,
+		"ai_enabled": bool(plan.ai_enabled) if plan else False,
+		"theme": theme_payload(),
 		"status": status,
 		"plan_name": plan.plan_name if plan else None,
 		"max_users": plan.max_users if plan else 0,
@@ -95,13 +101,37 @@ def plan_payload(tenant) -> dict:
 	}
 
 
+def theme_payload() -> dict:
+	"""Brand colour + logo pushed to customer ERPs (SaaS Website > Theme)."""
+	try:
+		w = frappe.get_cached_doc("SaaS Website")
+	except Exception:
+		return {}
+	if not w.apply_to_tenants:
+		return {}
+	logo = w.logo or ""
+	if logo and logo.startswith("/"):
+		logo = control_plane_url() + logo
+	return {"primary": w.primary_color or "", "logo": logo}
+
+
+def push_theme_to_all():
+	for name in frappe.get_all("SaaS Tenant", filters={"status": "Active"}, pluck="name"):
+		frappe.enqueue("neotec_saas.saas_hub.provisioning.push_plan", tenant=name, enqueue_after_commit=True)
+
+
 def push_plan(tenant: str, resume: bool = False):
 	t = frappe.get_doc("SaaS Tenant", tenant)
 	if t.status not in ("Active", "Suspended"):
 		return
+	prov = get_provisioner(t)
 	if resume and t.status == "Suspended":
+		try:
+			prov.set_active(True)
+		except Exception:
+			frappe.log_error(title=f"Could not reactivate {tenant} on Frappe Cloud")
 		t.db_set("status", "Active")
-	get_provisioner(t).call("apply_plan", plan_payload(t))
+	prov.call("apply_plan", plan_payload(t))
 
 
 def set_tenant_status(tenant: str, status: str):
@@ -110,17 +140,48 @@ def set_tenant_status(tenant: str, status: str):
 		t.db_set("status", "Suspended")
 	payload = plan_payload(t)
 	payload["status"] = status
+	prov = get_provisioner(t)
 	try:
-		get_provisioner(t).call("apply_plan", payload)
+		prov.call("apply_plan", payload)
 	except Exception:
 		frappe.log_error(title=f"Could not push status {status} to {tenant}")
+	if status == "Suspended":
+		try:
+			prov.set_active(False)  # enforced by the host, not by the customer's own site
+		except Exception:
+			frappe.log_error(title=f"Could not deactivate {tenant} on Frappe Cloud")
+
+
+def _limit_problems(t, u) -> str:
+	plan = frappe.get_cached_doc("SaaS Plan", t.plan) if t.plan else None
+	if not plan:
+		return ""
+	issues = []
+	if plan.max_users and (u.get("users") or 0) > plan.max_users:
+		issues.append(f"users {u.get('users')}/{plan.max_users}")
+	if plan.max_companies and (u.get("companies") or 0) > plan.max_companies:
+		issues.append(f"companies {u.get('companies')}/{plan.max_companies}")
+	if plan.max_storage_mb and (u.get("storage_mb") or 0) > plan.max_storage_mb:
+		issues.append(f"storage {u.get('storage_mb')}/{plan.max_storage_mb} MB")
+	if u.get("plan_state") and u["plan_state"].get("max_users") not in (None, plan.max_users):
+		issues.append("limits on the site differ from the plan (re-applied)")
+	return "Over plan: " + ", ".join(issues) if issues else "OK"
 
 
 def sync_usage():
+	"""Daily: pull usage, re-assert the plan on every site, and flag tenants over their limits."""
 	for name in frappe.get_all("SaaS Tenant", filters={"status": ["in", ["Active", "Suspended"]]}, pluck="name"):
 		try:
 			t = frappe.get_doc("SaaS Tenant", name)
-			u = get_provisioner(t).call("usage", {"tenant_id": t.name}) or {}
+			prov = get_provisioner(t)
+			u = prov.call("usage", {"tenant_id": t.name}) or {}
+			if t.status == "Active":
+				prov.call("apply_plan", plan_payload(t))  # undo any local tampering with limits
+			problems = _limit_problems(t, u)
+			if problems != (t.limit_status or "") and problems.startswith("Over plan"):
+				frappe.get_doc({"doctype": "Comment", "comment_type": "Info", "reference_doctype": "SaaS Tenant",
+					"reference_name": t.name, "content": problems}).insert(ignore_permissions=True)
+			t.db_set("limit_status", problems, update_modified=False)
 			t.db_set(
 				{
 					"usage_users": u.get("users"),
@@ -132,6 +193,15 @@ def sync_usage():
 				},
 				update_modified=False,
 			)
+			today = frappe.utils.nowdate()
+			if not frappe.db.exists("SaaS Usage Log", {"tenant": t.name, "log_date": today}):
+				frappe.get_doc(
+					{
+						"doctype": "SaaS Usage Log", "tenant": t.name, "log_date": today, "plan": t.plan,
+						"users": u.get("users"), "companies": u.get("companies"), "storage_mb": u.get("storage_mb"),
+						"sales_invoices": u.get("sales_invoices"), "documents_month": u.get("documents_month"),
+					}
+				).insert(ignore_permissions=True)
 			frappe.db.commit()
 		except Exception:
 			frappe.db.rollback()

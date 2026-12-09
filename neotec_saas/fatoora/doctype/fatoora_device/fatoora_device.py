@@ -39,7 +39,8 @@ class FatooraDevice(Document):
 def prefill_from_company(company: str) -> dict:
 	"""Best-effort defaults for a new device from Company + its primary Address."""
 	c = frappe.get_cached_doc("Company", company)
-	out = {"seller_name": c.company_name, "vat_number": c.get("tax_id")}
+	out = {"seller_name": c.company_name, "seller_name_ar": c.get("company_name_ar"), "vat_number": c.get("tax_id"),
+		"crn": c.get("cr_number"), "cr_expiry": c.get("cr_expiry")}
 	addr = frappe.db.get_value(
 		"Dynamic Link", {"link_doctype": "Company", "link_name": company, "parenttype": "Address"}, "parent"
 	)

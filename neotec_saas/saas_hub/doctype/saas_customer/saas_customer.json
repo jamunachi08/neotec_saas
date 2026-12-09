@@ -20,7 +20,12 @@
   "column_break_2",
   "city",
   "country",
-  "billing_address"
+  "billing_address",
+  "section_break_2",
+  "referral_code",
+  "referred_by",
+  "column_break_3",
+  "referral_rewarded"
  ],
  "fields": [
   {
@@ -117,6 +122,36 @@
    "fieldname": "billing_address",
    "fieldtype": "Small Text",
    "label": "Billing Address"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Referrals"
+  },
+  {
+   "fieldname": "referral_code",
+   "fieldtype": "Data",
+   "label": "Referral Code",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "referred_by",
+   "fieldtype": "Link",
+   "label": "Referred By",
+   "options": "SaaS Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "referral_rewarded",
+   "fieldtype": "Check",
+   "label": "Referrer Rewarded",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,

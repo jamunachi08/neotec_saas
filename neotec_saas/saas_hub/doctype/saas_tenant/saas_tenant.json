@@ -7,6 +7,9 @@
  "field_order": [
   "company_name",
   "company_abbr",
+  "company_name_ar",
+  "business_type",
+  "business_description",
   "subdomain",
   "customer",
   "plan",
@@ -41,6 +44,12 @@
   "column_break_3",
   "usage_invoices",
   "zatca_status",
+  "limit_status",
+  "section_break_5",
+  "ai_period",
+  "ai_credits_used",
+  "column_break_4",
+  "ai_extra_credits",
   "usage_synced_on"
  ],
  "fields": [
@@ -55,6 +64,22 @@
    "fieldname": "company_abbr",
    "fieldtype": "Data",
    "label": "Abbreviation"
+  },
+  {
+   "fieldname": "company_name_ar",
+   "fieldtype": "Data",
+   "label": "Company Name (Arabic)"
+  },
+  {
+   "fieldname": "business_type",
+   "fieldtype": "Select",
+   "label": "Business Type",
+   "options": "\nRetail\nWholesale & Distribution\nServices\nManufacturing\nConstruction & Contracting\nRestaurants & Cafes\nHealthcare\nEducation\nOther"
+  },
+  {
+   "fieldname": "business_description",
+   "fieldtype": "Small Text",
+   "label": "Business Description (for AI setup)"
   },
   {
    "fieldname": "subdomain",
@@ -256,6 +281,40 @@
    "fieldname": "zatca_status",
    "fieldtype": "Data",
    "label": "ZATCA Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "limit_status",
+   "fieldtype": "Small Text",
+   "label": "Plan Limit Check",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "AI Credits"
+  },
+  {
+   "fieldname": "ai_period",
+   "fieldtype": "Data",
+   "label": "Credit Month",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ai_credits_used",
+   "fieldtype": "Int",
+   "label": "Credits Used This Month",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ai_extra_credits",
+   "fieldtype": "Int",
+   "label": "Purchased Credits Left",
    "read_only": 1
   },
   {

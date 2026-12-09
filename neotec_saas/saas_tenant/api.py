@@ -14,8 +14,9 @@ from . import setup_company
 # ------------------------------------------------------------------ link
 @frappe.whitelist(methods=["POST"])
 def claim(secret: str, control_plane_url: str, tenant_id: str, account_url: str | None = None, force: int = 0):
-	"""Called once, as Administrator, right after the site is created."""
-	frappe.only_for("System Manager")
+	"""Called once, as Administrator, right after the site is created (customers never are Administrator)."""
+	if frappe.session.user != "Administrator":
+		frappe.throw(_("Only the site Administrator can link this site"), frappe.PermissionError)
 	s = frappe.get_single("SaaS Settings")
 	if s.tenant_id and s.tenant_id != tenant_id and not cint(force):
 		frappe.throw(_("This site is already linked to tenant {0}").format(s.tenant_id))
@@ -27,9 +28,31 @@ def claim(secret: str, control_plane_url: str, tenant_id: str, account_url: str 
 	s.account_url = account_url
 	s.claimed_on = now_datetime()
 	s.flags.ignore_permissions = True
+	frappe.flags.nsaas_system = True
 	s.save()
 	frappe.db.commit()
 	return {"ok": True, "site": frappe.local.site}
+
+
+def seal_secret_local():
+	"""bench execute variant (Local Bench provisioner)."""
+	if frappe.conf.get("neotec_saas_secret"):
+		frappe.db.set_value("SaaS Settings", None, "tenant_secret", None)
+		frappe.db.delete("__Auth", {"doctype": "SaaS Settings", "fieldname": "tenant_secret"})
+		frappe.db.commit()
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+def seal_secret():
+	"""Signed by the control plane after it wrote the secret into site_config (outside the
+	database, where nobody with System Manager on this site can read it): drop the DB copy."""
+	verify_signed_request()
+	if frappe.conf.get("neotec_saas_secret"):
+		frappe.db.set_value("SaaS Settings", None, "tenant_secret", None)
+		frappe.db.delete("__Auth", {"doctype": "SaaS Settings", "fieldname": "tenant_secret"})
+		frappe.db.commit()
+		return {"sealed": True}
+	return {"sealed": False}
 
 
 # ------------------------------------------------------------------ bootstrap
@@ -94,11 +117,20 @@ def apply_plan_local(payload: dict | str):
 		"max_storage_mb": cint(payload.get("max_storage_mb")),
 		"account_url": payload.get("account_url"),
 	}
+	modules = ",".join(payload.get("allowed_modules") or [])
+	if "ai_enabled" in payload and (s.ai_mode or "Off") in ("Off", "Managed by control plane"):
+		s.db_set("ai_mode", "Managed by control plane" if payload.get("ai_enabled") else "Off")
+	theme = payload.get("theme") or {}
+	if theme:
+		s.db_set({"theme_primary": theme.get("primary") or "", "theme_logo": theme.get("logo") or ""})
 	if s.platform_role == "Shared Pool":
 		tid = payload.get("tenant_id")
 		if not frappe.db.exists("SaaS Tenant Company", tid):
 			frappe.throw(_("Unknown tenant {0}").format(tid))
-		frappe.db.set_value("SaaS Tenant Company", tid, vals)
+		frappe.db.set_value("SaaS Tenant Company", tid, dict(vals, allowed_modules=modules))
+		from .guard import apply_module_limits
+
+		apply_module_limits(tid)
 	else:
 		s.db_set(
 			{
@@ -109,9 +141,13 @@ def apply_plan_local(payload: dict | str):
 				"max_companies": cint(payload.get("max_companies")),
 				"max_storage_mb": vals["max_storage_mb"],
 				"account_url": vals["account_url"],
+				"allowed_modules": modules,
 			}
 		)
 		frappe.clear_document_cache("SaaS Settings", "SaaS Settings")
+		from .guard import apply_module_limits
+
+		apply_module_limits(None)
 	frappe.db.commit()
 	return {"ok": True}
 
@@ -146,6 +182,17 @@ def usage():
 		files = frappe.db.sql("select coalesce(sum(file_size),0) from `tabFile`")[0][0] or 0
 		out["storage_mb"] = round((float(db) + float(files)) / 1048576, 2)
 		companies = frappe.get_all("Company", pluck="name")
+	month_start = frappe.utils.get_first_day(frappe.utils.nowdate())
+	docs = 0
+	for dt in ("Sales Invoice", "POS Invoice", "Purchase Invoice", "Payment Entry", "Journal Entry", "Delivery Note", "Purchase Receipt", "Stock Entry"):
+		if frappe.db.table_exists(dt):
+			flt_ = {"docstatus": 1, "creation": [">=", month_start]}
+			if s.platform_role == "Shared Pool":
+				flt_["company"] = ["in", companies]
+			docs += frappe.db.count(dt, flt_)
+	out["documents_month"] = docs
+	if s.platform_role == "Dedicated Tenant":
+		out["plan_state"] = {"status": s.tenant_status, "max_users": s.max_users, "max_companies": s.max_companies}
 	devs = frappe.get_all("Fatoora Device", filters={"company": ["in", companies or [""]]}, pluck="status")
 	out["zatca"] = ", ".join(sorted(set(devs))) or "Not configured"
 	return out

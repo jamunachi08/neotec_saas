@@ -2,7 +2,7 @@
 
 import frappe
 from frappe import _
-from frappe.utils import flt
+from frappe.utils import cint, flt
 
 from neotec_saas.utils.hmac_auth import make_sso_token
 from .signup import current_customer
@@ -20,14 +20,14 @@ def dashboard():
 	tenants = frappe.get_all(
 		"SaaS Tenant",
 		filters={"customer": cust.name, "status": ["!=", "Archived"]},
-		fields=["name", "company_name", "subdomain", "status", "site_url", "plan", "subscription", "tenancy_mode", "last_error", "usage_users", "usage_storage_mb"],
+		fields=["name", "company_name", "subdomain", "status", "site_url", "plan", "subscription", "tenancy_mode", "last_error", "usage_users", "usage_storage_mb", "ai_credits_used", "ai_extra_credits", "ai_period"],
 		order_by="creation desc",
 	)
 	for t in tenants:
 		if t.subscription:
 			t["sub"] = frappe.db.get_value(
 				"SaaS Subscription", t.subscription,
-				["name", "status", "billing_cycle", "trial_end", "current_period_end", "next_billing_date", "auto_renew", "pending_plan", "price"],
+				["name", "status", "billing_cycle", "trial_end", "current_period_end", "next_billing_date", "auto_renew", "pending_plan", "price", "trial_extended"],
 				as_dict=True,
 			)
 		if t.status in ("Pending", "Provisioning", "Failed"):
@@ -38,10 +38,14 @@ def dashboard():
 	invoices = frappe.get_all(
 		"SaaS Invoice",
 		filters={"customer": cust.name, "status": ["!=", "Draft"]},
-		fields=["name", "purpose", "posting_date", "due_date", "grand_total", "vat_amount", "status", "currency", "tenant"],
+		fields=["name", "purpose", "posting_date", "due_date", "grand_total", "vat_amount", "status", "currency", "tenant", "target_plan"],
 		order_by="creation desc",
 		limit=30,
 	)
+	from neotec_saas.saas_hub.billing.engine import allowed_gateways
+
+	for i in invoices:
+		i["gateways"] = allowed_gateways(i.target_plan) if i.status in ("Unpaid", "Overdue") else []
 	wallet_tx = frappe.get_all(
 		"SaaS Wallet Transaction", filters={"customer": cust.name},
 		fields=["transaction_type", "amount", "balance_after", "posting_datetime", "remarks"],
@@ -55,8 +59,20 @@ def dashboard():
 		if g.provider != "Bank Transfer":
 			g.pop("bank_details", None)
 	from .signup import plans as public_plans
+	from neotec_saas.neotec_ai.gateway import credit_status
 
+	for t in tenants:
+		t["ai"] = credit_status(t.name) if t.status in ("Active", "Suspended") else None
+	st = frappe.get_cached_doc("SaaS Settings")
+	base = (st.portal_base_url or frappe.utils.get_url()).rstrip("/")
 	return {
+		"referral": {
+			"enabled": cint(st.referral_enabled), "code": cust.referral_code, "link": f"{base}/signup?ref={cust.referral_code}",
+			"bonus_days": cint(st.referral_bonus_days), "reward": flt(st.referral_reward_amount),
+			"count": frappe.db.count("SaaS Customer", {"referred_by": cust.name}),
+		},
+		"trial_extension_days": cint(st.trial_extension_days),
+		"ai_pack": {"credits": cint(st.ai_pack_credits), "price": flt(st.ai_pack_price)},
 		"customer": {k: cust.get(k) for k in ("name", "full_name", "email", "mobile", "company_name", "vat_number", "language", "wallet_balance")},
 		"tenants": tenants,
 		"invoices": invoices,
@@ -172,3 +188,41 @@ def invoice_print(invoice: str):
 		"templates/includes/saas_invoice.html",
 		{"inv": inv, "s": s, "cust": cust, "qr": qr_image(inv.qr_code) if inv.qr_code else ""},
 	)
+
+
+@frappe.whitelist(methods=["POST"])
+def extend_trial(subscription: str):
+	cust = current_customer()
+	sub = _own("SaaS Subscription", subscription, cust)
+	days = cint(frappe.db.get_single_value("SaaS Settings", "trial_extension_days"))
+	if not days:
+		frappe.throw(_("Trial extension is not available"))
+	if sub.status != "Trial" or cint(sub.trial_extended):
+		frappe.throw(_("Your trial can be extended once"))
+	from neotec_saas.saas_hub.billing.engine import extend_subscription
+
+	sub = extend_subscription(sub, days, _("Extended by customer"), by_customer=True)
+	return {"trial_end": str(sub.trial_end)}
+
+
+@frappe.whitelist(methods=["POST"])
+def buy_ai_credits(tenant: str, packs: int = 1, use_wallet: int = 1, gateway: str | None = None):
+	cust = current_customer()
+	t = _own("SaaS Tenant", tenant, cust)
+	packs = max(1, min(cint(packs), 50))
+	st = frappe.get_cached_doc("SaaS Settings")
+	from neotec_saas.saas_hub.billing import engine
+
+	inv = frappe.get_doc(
+		{
+			"doctype": "SaaS Invoice", "customer": cust.name, "tenant": t.name, "purpose": "AI Credits",
+			"ai_credits": packs * cint(st.ai_pack_credits), "posting_date": frappe.utils.nowdate(), "due_date": frappe.utils.nowdate(),
+			"items": [{"description": _("Neotec AI credits: {0}").format(packs * cint(st.ai_pack_credits)), "qty": packs, "rate": flt(st.ai_pack_price)}],
+		}
+	).insert(ignore_permissions=True)
+	if cint(use_wallet):
+		engine.pay_from_wallet(inv.name)
+		return {"paid": True, "invoice": inv.name}
+	if not gateway:
+		return {"invoice": inv.name, "amount": inv.grand_total}
+	return engine.start_payment(cust.name, inv.grand_total, gateway, invoice=inv.name)

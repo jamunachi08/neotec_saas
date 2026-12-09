@@ -7,6 +7,7 @@
  "field_order": [
   "customer",
   "purpose",
+  "ai_credits",
   "subscription",
   "tenant",
   "target_plan",
@@ -21,6 +22,8 @@
   "items",
   "section_break_2",
   "coupon",
+  "offer",
+  "offer_discount",
   "net_total",
   "discount_amount",
   "vat_rate",
@@ -48,7 +51,13 @@
    "fieldname": "purpose",
    "fieldtype": "Select",
    "label": "Purpose",
-   "options": "Subscription\nUpgrade\nWallet Top-up\nOther"
+   "options": "Subscription\nUpgrade\nWallet Top-up\nAI Credits\nOther"
+  },
+  {
+   "depends_on": "eval:doc.purpose=='AI Credits'",
+   "fieldname": "ai_credits",
+   "fieldtype": "Int",
+   "label": "AI Credits Bought"
   },
   {
    "fieldname": "subscription",
@@ -130,6 +139,19 @@
    "fieldtype": "Link",
    "label": "Coupon",
    "options": "SaaS Coupon"
+  },
+  {
+   "fieldname": "offer",
+   "fieldtype": "Link",
+   "label": "Offer",
+   "options": "SaaS Offer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "offer_discount",
+   "fieldtype": "Currency",
+   "label": "Offer Discount",
+   "read_only": 1
   },
   {
    "fieldname": "net_total",

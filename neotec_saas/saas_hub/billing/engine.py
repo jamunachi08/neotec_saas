@@ -49,6 +49,80 @@ def coupon_discount(coupon: str | None, plan: str | None, net: float, first_invo
 	return min(flt(c.discount_value, 2), net)
 
 
+# ------------------------------------------------------------------ offers
+def active_offers(on_date=None) -> list:
+	"""Enabled offers valid today with redemptions left, with their plan lists."""
+	today = getdate(on_date or nowdate())
+	rows = frappe.get_all(
+		"SaaS Offer",
+		filters={"enabled": 1},
+		fields=["name", "offer_name", "priority", "valid_from", "valid_till", "max_redemptions", "redemptions",
+			"discount_type", "discount_value", "billing_cycle", "first_invoice_only", "badge_en", "badge_ar",
+			"show_banner", "banner_en", "banner_ar"],
+	)
+	out = []
+	for o in rows:
+		if (o.valid_from and getdate(o.valid_from) > today) or (o.valid_till and getdate(o.valid_till) < today):
+			continue
+		if o.max_redemptions and cint(o.redemptions) >= cint(o.max_redemptions):
+			continue
+		o.plans = frappe.get_all("SaaS Offer Plan", filters={"parent": o.name, "parenttype": "SaaS Offer"}, pluck="plan")
+		out.append(o)
+	return out
+
+
+def offer_amount(o, plan: str, cycle: str, net: float) -> float:
+	if o.discount_type == "Extra Free Days":
+		return 0.0  # not a price discount - handled by extra_trial_days()
+	if o.discount_type == "Percentage":
+		return flt(net * flt(o.discount_value) / 100, 2)
+	if o.discount_type == "Amount":
+		return min(flt(o.discount_value, 2), net)
+	monthly = flt(frappe.get_cached_value("SaaS Plan", plan, "monthly_price"))
+	return min(flt(monthly * flt(o.discount_value), 2), net)  # Free Months
+
+
+def best_offer(plan: str | None, cycle: str, net: float, first_invoice: bool, offers=None):
+	"""(offer, discount) giving the customer the biggest saving, or (None, 0)."""
+	if not plan or net <= 0:
+		return None, 0.0
+	best, best_amt = None, 0.0
+	for o in offers if offers is not None else active_offers():
+		if o.discount_type == "Extra Free Days" or (o.plans and plan not in o.plans):
+			continue
+		if o.billing_cycle not in (None, "", "Any") and o.billing_cycle != cycle:
+			continue
+		if o.first_invoice_only and not first_invoice:
+			continue
+		amt = offer_amount(o, plan, cycle, net)
+		if amt > best_amt or (amt == best_amt and best and cint(o.priority) > cint(best.priority)):
+			best, best_amt = o, amt
+	return best, best_amt
+
+
+def extra_trial_days(plan: str, offers=None):
+	"""(days, offer) from the most generous active 'Extra Free Days' offer for this plan."""
+	best, days = None, 0
+	for o in offers if offers is not None else active_offers():
+		if o.discount_type != "Extra Free Days" or (o.plans and plan not in o.plans):
+			continue
+		if cint(o.discount_value) > days:
+			best, days = o, cint(o.discount_value)
+	return days, best
+
+
+def reward_referrer(customer: str):
+	"""First paid subscription invoice of a referred customer credits the referrer's wallet once."""
+	c = frappe.db.get_value("SaaS Customer", customer, ["referred_by", "referral_rewarded"], as_dict=True, for_update=True)
+	if not c or not c.referred_by or cint(c.referral_rewarded):
+		return
+	s = settings()
+	amount = flt(s.referral_reward_amount)
+	if cint(s.referral_enabled) and amount > 0:
+		wallet.credit(c.referred_by, amount, "SaaS Customer", customer, _("Referral reward"))
+	frappe.db.set_value("SaaS Customer", customer, "referral_rewarded", 1, update_modified=False)
+
+
 def compute_invoice(inv):
 	"""Fill totals on a SaaS Invoice doc (called from its validate)."""
 	s = settings()
@@ -58,8 +132,14 @@ def compute_invoice(inv):
 		net += it.amount
 	inv.currency = inv.currency or s.currency or "SAR"
 	first = not frappe.db.exists("SaaS Invoice", {"subscription": inv.subscription, "status": "Paid", "name": ["!=", inv.name or ""]}) if inv.subscription else True
-	inv.discount_amount = coupon_discount(inv.coupon, inv.target_plan, net, first) if inv.purpose != "Wallet Top-up" else 0
-	taxable = flt(net - flt(inv.discount_amount), 2)
+	inv.offer, inv.offer_discount, inv.discount_amount = None, 0, 0
+	if inv.purpose != "Wallet Top-up":
+		cycle = frappe.db.get_value("SaaS Subscription", inv.subscription, "billing_cycle") if inv.subscription else "Monthly"
+		offer, amt = best_offer(inv.target_plan, cycle or "Monthly", net, first)
+		if offer:
+			inv.offer, inv.offer_discount = offer.name, amt
+		inv.discount_amount = coupon_discount(inv.coupon, inv.target_plan, flt(net - flt(inv.offer_discount), 2), first)
+	taxable = max(flt(net - flt(inv.offer_discount) - flt(inv.discount_amount), 2), 0)
 	rate = 0 if inv.purpose == "Wallet Top-up" else flt(s.vat_rate)
 	inv.vat_rate = rate
 	if cint(s.prices_include_vat) and rate:
@@ -123,8 +203,21 @@ def make_invoice(subscription, purpose="Subscription", period_start=None, target
 
 
 # ------------------------------------------------------------------ payments
+def allowed_gateways(plan: str | None) -> list:
+	enabled = frappe.get_all("SaaS Payment Gateway", filters={"enabled": 1}, pluck="name", order_by="priority asc")
+	if not plan:
+		return enabled
+	allowed = frappe.get_all("SaaS Plan Gateway", filters={"parent": plan, "parenttype": "SaaS Plan"}, pluck="gateway")
+	return [g for g in enabled if g in allowed] if allowed else enabled
+
+
 def start_payment(customer: str, amount: float, gateway: str, invoice: str | None = None, purpose="Invoice") -> dict:
 	from .gateways.providers import get_adapter
+
+	if invoice:
+		plan = frappe.db.get_value("SaaS Invoice", invoice, "target_plan")
+		if gateway not in allowed_gateways(plan):
+			frappe.throw(_("This payment method is not available for your plan"))
 
 	cust = frappe.get_doc("SaaS Customer", customer)
 	adapter = get_adapter(gateway)
@@ -173,22 +266,31 @@ def verify_payment(payment_name: str) -> str:
 
 
 def apply_payment(payment_name: str):
-	"""Idempotently book a successful payment (row-locked)."""
-	frappe.db.sql("select name from `tabSaaS Payment` where name=%s for update", payment_name)
-	pay = frappe.get_doc("SaaS Payment", payment_name)
-	if pay.processed:
+	"""Idempotently book a successful payment. The processed flag is read with a
+	locking read so a webhook and a browser return racing each other cannot both book it."""
+	processed = frappe.db.get_value("SaaS Payment", payment_name, "processed", for_update=True)
+	if cint(processed):
 		return
+	pay = frappe.get_doc("SaaS Payment", payment_name)
 	if pay.purpose == "Wallet Top-up":
 		wallet.credit(pay.customer, pay.amount, "SaaS Payment", pay.name, _("Wallet top-up"))
 	elif pay.invoice:
-		mark_paid(pay.invoice, payment=pay.name)
+		status = frappe.db.get_value("SaaS Invoice", pay.invoice, "status", for_update=True)
+		if status == "Paid":
+			# the invoice was already settled another way: keep the customer's money in their wallet
+			wallet.credit(pay.customer, pay.amount, "SaaS Payment", pay.name, _("Overpayment of {0} credited to wallet").format(pay.invoice))
+		else:
+			mark_paid(pay.invoice, payment=pay.name)
 	pay.db_set({"status": "Paid", "processed": 1, "paid_on": now_datetime()})
 
 
 def pay_from_wallet(invoice: str):
+	status = frappe.db.get_value("SaaS Invoice", invoice, "status", for_update=True)
+	if status == "Paid":
+		return frappe.get_doc("SaaS Invoice", invoice)
+	if status == "Cancelled":
+		frappe.throw(_("This invoice is cancelled"))
 	inv = frappe.get_doc("SaaS Invoice", invoice)
-	if inv.status == "Paid":
-		return inv
 	amount = flt(inv.outstanding_amount or inv.grand_total)
 	wallet.debit(inv.customer, amount, "SaaS Invoice", inv.name, _("Payment of {0}").format(inv.name))
 	frappe.get_doc(
@@ -218,13 +320,14 @@ def try_auto_pay(inv) -> bool:
 
 
 def mark_paid(invoice: str, payment: str | None = None, note: str | None = None):
-	frappe.db.sql("select name from `tabSaaS Invoice` where name=%s for update", invoice)
-	inv = frappe.get_doc("SaaS Invoice", invoice)
-	if inv.status == "Paid":
+	if frappe.db.get_value("SaaS Invoice", invoice, "status", for_update=True) == "Paid":
 		return
+	inv = frappe.get_doc("SaaS Invoice", invoice)
 	inv.db_set({"status": "Paid", "paid_amount": inv.grand_total, "outstanding_amount": 0, "paid_on": now_datetime()})
-	if inv.coupon:
+	if inv.coupon and flt(inv.discount_amount):
 		frappe.db.sql("update `tabSaaS Coupon` set redemptions = ifnull(redemptions,0)+1 where name=%s", inv.coupon)
+	if inv.offer:
+		frappe.db.sql("update `tabSaaS Offer` set redemptions = ifnull(redemptions,0)+1 where name=%s", inv.offer)
 	on_invoice_paid(inv)
 	if cint(settings().post_to_erpnext) and flt(inv.grand_total) > 0:
 		frappe.enqueue("neotec_saas.saas_hub.billing.erpnext_posting.post_invoice", invoice=inv.name, enqueue_after_commit=True)
@@ -232,6 +335,14 @@ def mark_paid(invoice: str, payment: str | None = None, note: str | None = None)
 
 
 def on_invoice_paid(inv):
+	if inv.purpose == "AI Credits" and inv.tenant and cint(inv.ai_credits):
+		frappe.db.sql(
+			"update `tabSaaS Tenant` set ai_extra_credits = ifnull(ai_extra_credits,0) + %s where name=%s",
+			(cint(inv.ai_credits), inv.tenant),
+		)
+		return
+	if inv.purpose == "Subscription" and flt(inv.grand_total) > 0:
+		reward_referrer(inv.customer)
 	if not inv.subscription:
 		return
 	sub = frappe.get_doc("SaaS Subscription", inv.subscription)
@@ -247,8 +358,18 @@ def on_invoice_paid(inv):
 		sub.next_billing_date = add_days(inv.period_end, 1)
 		sub.price = plan_price(sub.plan, sub.billing_cycle)
 	was_suspended = sub.status == "Suspended"
-	sub.status = "Active"
+	if inv.purpose == "Subscription":
+		still_open = frappe.db.exists(
+			"SaaS Invoice",
+			{"subscription": sub.name, "purpose": "Subscription", "status": ["in", ["Unpaid", "Overdue"]], "name": ["!=", inv.name]},
+		)
+		if not still_open:
+			sub.status = "Active"
+		elif sub.status not in ("Suspended",):
+			sub.status = "Past Due"
 	sub.save(ignore_permissions=True)
+	if sub.status != "Active":
+		return
 
 	if sub.tenant:
 		tenant = frappe.get_doc("SaaS Tenant", sub.tenant)
@@ -268,6 +389,12 @@ def on_invoice_paid(inv):
 def change_plan(subscription: str, new_plan: str, cycle: str | None = None) -> dict:
 	sub = frappe.get_doc("SaaS Subscription", subscription)
 	cycle = cycle or sub.billing_cycle
+	if new_plan == sub.plan and cycle == sub.billing_cycle:
+		frappe.throw(_("You are already on this plan"))
+	if sub.status not in ("Trial", "Active"):
+		frappe.throw(_("Pay your open invoice first - plan changes are available once your subscription is active."))
+	if sub.status == "Active" and sub.current_period_end and getdate(sub.current_period_end) < getdate(nowdate()):
+		frappe.throw(_("Your billing period has ended. Pay the renewal invoice first."))
 	old_price = plan_price(sub.plan, sub.billing_cycle)
 	new_price = plan_price(new_plan, cycle)
 	if sub.status == "Trial":
@@ -281,6 +408,12 @@ def change_plan(subscription: str, new_plan: str, cycle: str | None = None) -> d
 		total_days = max((end - start).days + 1, 1)
 		left = max((end - getdate(nowdate())).days + 1, 0)
 		amount = flt((new_price - old_price) * left / total_days, 2)
+		if amount <= 0:
+			# nothing to charge (same price tier): switch now, no invoice
+			sub.plan, sub.price = new_plan, new_price
+			sub.save(ignore_permissions=True)
+			frappe.enqueue("neotec_saas.saas_hub.provisioning.push_plan", tenant=sub.tenant, enqueue_after_commit=True)
+			return {"changed": True}
 		inv = make_invoice(
 			sub, purpose="Upgrade", target_plan=new_plan, amount=amount,
 			description=_("Upgrade to {0} for remaining {1} days").format(new_plan, left),
@@ -390,6 +523,14 @@ def _suspend(name):
 
 
 # ------------------------------------------------------------------ email
+def brand_color() -> str:
+	try:
+		w = frappe.get_cached_doc("SaaS Website")
+		return w.primary_color if w.apply_to_emails and w.primary_color else "#0f766e"
+	except Exception:
+		return "#0f766e"
+
+
 def _notify(customer: str, subject: str, template: str, ctx: dict, fmt=()):
 	"""Email in the recipient's language (subject translated for them, body RTL/LTR by language)."""
 	try:
@@ -398,7 +539,7 @@ def _notify(customer: str, subject: str, template: str, ctx: dict, fmt=()):
 		lang = "ar" if c.language == "ar" else "en"
 		brand = (s.brand_name_ar if lang == "ar" and s.brand_name_ar else s.brand_name) or "Neotec Cloud"
 		ctx = dict(
-			ctx, customer=c, language=lang, brand=s.brand_name, brand_ar=s.brand_name_ar,
+			ctx, customer=c, language=lang, brand=s.brand_name, brand_ar=s.brand_name_ar, brand_color=brand_color(),
 			account_url=f"{(s.portal_base_url or frappe.utils.get_url()).rstrip('/')}/cloud",
 		)
 		frappe.sendmail(
@@ -410,3 +551,26 @@ def _notify(customer: str, subject: str, template: str, ctx: dict, fmt=()):
 		)
 	except Exception:
 		frappe.log_error(title=f"SaaS email {template} failed")
+
+
+# ------------------------------------------------------------------ free days
+def extend_subscription(sub, days: int, reason: str, by_customer: bool = False):
+	days = cint(days)
+	if days <= 0 or days > 366:
+		frappe.throw(_("Days must be between 1 and 366"))
+	if sub.status not in ("Trial", "Active"):
+		frappe.throw(_("Free days can be added to trial or active subscriptions only"))
+	if sub.status == "Trial":
+		sub.trial_end = add_days(sub.trial_end or nowdate(), days)
+		sub.current_period_end = sub.trial_end
+	else:
+		sub.current_period_end = add_days(sub.current_period_end or nowdate(), days)
+	sub.next_billing_date = add_days(sub.current_period_end, 1)
+	sub.free_days_granted = cint(sub.free_days_granted) + days
+	if by_customer:
+		sub.trial_extended = 1
+	sub.save(ignore_permissions=True)
+	sub.add_comment("Info", _("{0} free days added: {1}").format(days, reason))
+	if sub.tenant:
+		frappe.enqueue("neotec_saas.saas_hub.provisioning.push_plan", tenant=sub.tenant, enqueue_after_commit=True)
+	return sub

@@ -16,6 +16,11 @@
 					__("ZATCA")
 				);
 			}
+			if (frm.doc.fatoora_invoice && s !== "Phase 1") {
+				frm.add_custom_button(__("PDF/A-3 with XML"), () => {
+					window.open(`/api/method/neotec_saas.fatoora.pdf.download?doctype=${encodeURIComponent(frm.doctype)}&name=${encodeURIComponent(frm.doc.name)}`);
+				}, __("ZATCA"));
+			}
 			if (frm.doc.fatoora_invoice) {
 				frm.add_custom_button(__("ZATCA Log"), () => frappe.set_route("Form", "Fatoora Invoice", frm.doc.fatoora_invoice), __("ZATCA"));
 			}

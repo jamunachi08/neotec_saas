@@ -1,0 +1,12 @@
+<footer class="ns-footer"><div class="ns-wrap">
+	<div>
+		<div>© {{ frappe.utils.nowdate()[:4] }} <span data-en="{{ brand|e }}" data-ar="{{ brand_ar|e }}">{{ brand }}</span></div>
+		{% if footer_text_en %}<div class="ns-muted" data-en="{{ footer_text_en|e }}" data-ar="{{ footer_text_ar|e }}">{{ footer_text_en }}</div>{% endif %}
+	</div>
+	<div class="ns-footer-links">
+		{% for l in footer_links %}<a href="{{ l.url|e }}" data-en="{{ l.label_en|e }}" data-ar="{{ (l.label_ar or l.label_en)|e }}">{{ l.label_en }}</a>{% endfor %}
+		<a href="{{ terms_url }}" data-en="Terms" data-ar="الشروط">Terms</a>
+		<a href="{{ privacy_url }}" data-en="Privacy" data-ar="الخصوصية">Privacy</a>
+		{% if support_email %}<a href="mailto:{{ support_email }}" dir="ltr">{{ support_email }}</a>{% endif %}
+	</div>
+</div></footer>

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: neotec_saas 1.0.1\n"
+"Project-Id-Version: neotec_saas 1.1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
@@ -11,6 +11,36 @@ msgid "A ZATCA standard (B2B) invoice needs the buyer's {0}. Complete the custom
 msgstr ""
 
 msgid "A paid invoice cannot be changed"
+msgstr ""
+
+msgid "A reminder is sent 30 days before"
+msgstr ""
+
+msgid "AI"
+msgstr ""
+
+msgid "AI Answers In"
+msgstr ""
+
+msgid "AI Credits"
+msgstr ""
+
+msgid "AI Credits Bought"
+msgstr ""
+
+msgid "AI Credits Per Month"
+msgstr ""
+
+msgid "AI Mode"
+msgstr ""
+
+msgid "AI On This Site"
+msgstr ""
+
+msgid "AI credits left: {0}"
+msgstr ""
+
+msgid "AI is available while your subscription is active."
 msgstr ""
 
 msgid "API Key"
@@ -25,13 +55,25 @@ msgstr ""
 msgid "Abbreviation"
 msgstr ""
 
+msgid "Accent Colour"
+msgstr ""
+
 msgid "Accept New Tenants"
+msgstr ""
+
+msgid "Accepted by ZATCA"
+msgstr ""
+
+msgid "Accepted with warnings - review the response"
 msgstr ""
 
 msgid "Account blocked. Contact support."
 msgstr ""
 
 msgid "Account exists"
+msgstr ""
+
+msgid "Activate Site"
 msgstr ""
 
 msgid "Active"
@@ -64,6 +106,15 @@ msgstr ""
 msgid "Administrator"
 msgstr ""
 
+msgid "Agent"
+msgstr ""
+
+msgid "Agent Name"
+msgstr ""
+
+msgid "Agent Name (Arabic)"
+msgstr ""
+
 msgid "Allow Self Signup"
 msgstr ""
 
@@ -85,7 +136,34 @@ msgstr ""
 msgid "Amount cannot be zero"
 msgstr ""
 
+msgid "An emoji or short symbol"
+msgstr ""
+
+msgid "Announcement"
+msgstr ""
+
+msgid "Announcement (Arabic)"
+msgstr ""
+
+msgid "Announcement Bar"
+msgstr ""
+
+msgid "Announcement Link"
+msgstr ""
+
+msgid "Answer"
+msgstr ""
+
+msgid "Any"
+msgstr ""
+
+msgid "Applies To Billing"
+msgstr ""
+
 msgid "Apps On Dedicated Sites"
+msgstr ""
+
+msgid "Arabic"
 msgstr ""
 
 msgid "Archive Site"
@@ -94,13 +172,43 @@ msgstr ""
 msgid "Archived"
 msgstr ""
 
+msgid "Ask"
+msgstr ""
+
+msgid "Ask a question"
+msgstr ""
+
+msgid "Ask about your business…"
+msgstr ""
+
+msgid "Attach PDF/A-3 With Embedded XML To Standard Invoices"
+msgstr ""
+
 msgid "Attempts"
+msgstr ""
+
+msgid "Attention"
 msgstr ""
 
 msgid "Auto"
 msgstr ""
 
 msgid "Auto Renew"
+msgstr ""
+
+msgid "Available To Roles (empty = everyone)"
+msgstr ""
+
+msgid "Badge On Plan Card"
+msgstr ""
+
+msgid "Badge On Plan Card (Arabic)"
+msgstr ""
+
+msgid "Badges (one per line)"
+msgstr ""
+
+msgid "Badges - Arabic (one per line)"
 msgstr ""
 
 msgid "Balance After"
@@ -115,7 +223,16 @@ msgstr ""
 msgid "Bank Transfer"
 msgstr ""
 
+msgid "Banner Text"
+msgstr ""
+
+msgid "Banner Text (Arabic)"
+msgstr ""
+
 msgid "Base URL"
+msgstr ""
+
+msgid "Behaviour"
 msgstr ""
 
 msgid "Bench Group (Release Group)"
@@ -151,6 +268,12 @@ msgstr ""
 msgid "Brand & Portal"
 msgstr ""
 
+msgid "Brand Colour (from control plane)"
+msgstr ""
+
+msgid "Brand Logo URL (from control plane)"
+msgstr ""
+
 msgid "Brand Name"
 msgstr ""
 
@@ -169,6 +292,21 @@ msgstr ""
 msgid "Building number must be exactly 4 digits."
 msgstr ""
 
+msgid "Business Description (for AI setup)"
+msgstr ""
+
+msgid "Business Type"
+msgstr ""
+
+msgid "Button Text"
+msgstr ""
+
+msgid "Button Text (Arabic)"
+msgstr ""
+
+msgid "CR Expiry Date"
+msgstr ""
+
 msgid "CR Number"
 msgstr ""
 
@@ -176,6 +314,9 @@ msgid "Cancelled"
 msgstr ""
 
 msgid "Cancelled On"
+msgstr ""
+
+msgid "Card Background"
 msgstr ""
 
 msgid "Cash"
@@ -187,7 +328,16 @@ msgstr ""
 msgid "Chain"
 msgstr ""
 
+msgid "Changes appear on the website as soon as you save. Brand colour and logo are also sent to customer ERPs when 'Use These Colours In Customer ERPs' is ticked."
+msgstr ""
+
+msgid "Chat Model"
+msgstr ""
+
 msgid "Check With Gateway"
+msgstr ""
+
+msgid "Check before saving"
 msgstr ""
 
 msgid "Checkout URL"
@@ -199,7 +349,13 @@ msgstr ""
 msgid "Choose a plan"
 msgstr ""
 
+msgid "Choose an item for: {0}"
+msgstr ""
+
 msgid "Choose at least one role"
+msgstr ""
+
+msgid "Choose the supplier"
 msgstr ""
 
 msgid "City"
@@ -226,7 +382,16 @@ msgstr ""
 msgid "Code expired. Request a new code."
 msgstr ""
 
+msgid "Colours"
+msgstr ""
+
 msgid "Commercial Registration / Other ID"
+msgstr ""
+
+msgid "Commercial Registration No."
+msgstr ""
+
+msgid "Commercial Registration for {0} expires on {1}"
 msgstr ""
 
 msgid "Companies"
@@ -236,6 +401,9 @@ msgid "Company"
 msgstr ""
 
 msgid "Company Name"
+msgstr ""
+
+msgid "Company Name (Arabic)"
 msgstr ""
 
 msgid "Company limit reached"
@@ -283,6 +451,18 @@ msgstr ""
 msgid "Connecting to ZATCA"
 msgstr ""
 
+msgid "Construction & Contracting"
+msgstr ""
+
+msgid "Content"
+msgstr ""
+
+msgid "Context"
+msgstr ""
+
+msgid "Context Type"
+msgstr ""
+
 msgid "Control Plane"
 msgstr ""
 
@@ -292,7 +472,22 @@ msgstr ""
 msgid "Control Plane URL"
 msgstr ""
 
+msgid "Control plane: set Own provider (it serves every tenant). Tenant sites: Managed by control plane."
+msgstr ""
+
+msgid "Conversation"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
 msgid "Copy this secret now"
+msgstr ""
+
+msgid "Corner Roundness (px)"
+msgstr ""
+
+msgid "Could not write site config ({0}); the secret stays in the database"
 msgstr ""
 
 msgid "Country"
@@ -307,7 +502,16 @@ msgstr ""
 msgid "Create Site"
 msgstr ""
 
+msgid "Create draft"
+msgstr ""
+
+msgid "Create draft Purchase Invoice"
+msgstr ""
+
 msgid "Create the site, install neotec_saas, run Claim from the site, then fill Site URL and Shared Secret here."
+msgstr ""
+
+msgid "Created from a scanned invoice by Neotec AI. Check before submitting."
 msgstr ""
 
 msgid "Credentials"
@@ -319,7 +523,28 @@ msgstr ""
 msgid "Credit / Debit Note Reason"
 msgstr ""
 
+msgid "Credit Month"
+msgstr ""
+
 msgid "Credit Note"
+msgstr ""
+
+msgid "Credits"
+msgstr ""
+
+msgid "Credits (control plane)"
+msgstr ""
+
+msgid "Credits In One Top-up Pack"
+msgstr ""
+
+msgid "Credits Per 1,000 Input Tokens"
+msgstr ""
+
+msgid "Credits Per 1,000 Output Tokens"
+msgstr ""
+
+msgid "Credits Used This Month"
 msgstr ""
 
 msgid "Currency"
@@ -329,6 +554,12 @@ msgid "Current Period End"
 msgstr ""
 
 msgid "Current Period Start"
+msgstr ""
+
+msgid "Custom CSS"
+msgstr ""
+
+msgid "Custom CSS cannot contain a closing style tag"
 msgstr ""
 
 msgid "Custom Domain Suffix"
@@ -349,7 +580,22 @@ msgstr ""
 msgid "Customers & Tenants"
 msgstr ""
 
+msgid "Customers can extend their trial once by this many days from their account page. 0 = off"
+msgstr ""
+
 msgid "Date"
+msgstr ""
+
+msgid "Days"
+msgstr ""
+
+msgid "Days must be between 1 and 366"
+msgstr ""
+
+msgid "Deactivate Site"
+msgstr ""
+
+msgid "Deactivate Site On Frappe Cloud When Suspended"
 msgstr ""
 
 msgid "Debit"
@@ -367,7 +613,13 @@ msgstr ""
 msgid "Dedicated Tenant"
 msgstr ""
 
+msgid "Default Agent"
+msgstr ""
+
 msgid "Default Device For Company"
+msgstr ""
+
+msgid "Default Item For Scanned Lines Without A Match"
 msgstr ""
 
 msgid "Default Tenancy Mode"
@@ -397,6 +649,9 @@ msgstr ""
 msgid "Discount Value"
 msgstr ""
 
+msgid "Discount value must be greater than zero"
+msgstr ""
+
 msgid "Display Order"
 msgstr ""
 
@@ -404,6 +659,12 @@ msgid "District"
 msgstr ""
 
 msgid "District (ZATCA)"
+msgstr ""
+
+msgid "Document Scanning"
+msgstr ""
+
+msgid "Documents This Month"
 msgstr ""
 
 msgid "Domain {0} added - Frappe Cloud verifies DNS and issues TLS automatically"
@@ -424,7 +685,13 @@ msgstr ""
 msgid "Draft"
 msgstr ""
 
+msgid "Drafts Created"
+msgstr ""
+
 msgid "Due Date"
+msgstr ""
+
+msgid "E-invoices"
 msgstr ""
 
 msgid "EGS Serial"
@@ -436,13 +703,25 @@ msgstr ""
 msgid "ERPNext Company"
 msgstr ""
 
+msgid "ERPNext Modules Included"
+msgstr ""
+
 msgid "ERPNext Posting"
 msgstr ""
 
 msgid "ERPNext Sales Invoice"
 msgstr ""
 
+msgid "Edit Website & Theme"
+msgstr ""
+
+msgid "Education"
+msgstr ""
+
 msgid "Email"
+msgstr ""
+
+msgid "Email A Daily AI Business Digest"
 msgstr ""
 
 msgid "Email OTP Expiry (minutes)"
@@ -451,7 +730,16 @@ msgstr ""
 msgid "Enable"
 msgstr ""
 
+msgid "Enable Referrals"
+msgstr ""
+
 msgid "Enabled"
+msgstr ""
+
+msgid "Enforces non-payment at hosting level, independent of anything the customer can change on their own site"
+msgstr ""
+
+msgid "English"
 msgstr ""
 
 msgid "Enter the 6-digit OTP from the Fatoora portal (fatoora.zatca.gov.sa > Onboard new solution unit)."
@@ -472,7 +760,28 @@ msgstr ""
 msgid "Expires On"
 msgstr ""
 
+msgid "Extended by customer"
+msgstr ""
+
+msgid "Extra <head> HTML (analytics etc.)"
+msgstr ""
+
+msgid "Extra Free Days"
+msgstr ""
+
+msgid "Extra Free Days For The New Customer"
+msgstr ""
+
 msgid "FAILED: {0}"
+msgstr ""
+
+msgid "FAQ (title = question, text = answer)"
+msgstr ""
+
+msgid "FAQ Title"
+msgstr ""
+
+msgid "FAQ Title (Arabic)"
 msgstr ""
 
 msgid "Failed"
@@ -493,10 +802,25 @@ msgstr ""
 msgid "Fatoora Tax Invoice"
 msgstr ""
 
+msgid "Favicon"
+msgstr ""
+
+msgid "Feature"
+msgstr ""
+
+msgid "Features"
+msgstr ""
+
 msgid "Features (one per line)"
 msgstr ""
 
 msgid "Features - Arabic (one per line)"
+msgstr ""
+
+msgid "Features Title"
+msgstr ""
+
+msgid "Features Title (Arabic)"
 msgstr ""
 
 msgid "Finished"
@@ -505,13 +829,43 @@ msgstr ""
 msgid "First Invoice Only"
 msgstr ""
 
+msgid "Font"
+msgstr ""
+
+msgid "Footer"
+msgstr ""
+
+msgid "Footer Text"
+msgstr ""
+
+msgid "Footer Text (Arabic)"
+msgstr ""
+
 msgid "Frappe Cloud API key/secret not set in SaaS Settings"
 msgstr ""
 
 msgid "Frappe Cloud status: {0}"
 msgstr ""
 
+msgid "Free Days"
+msgstr ""
+
+msgid "Free Days Granted"
+msgstr ""
+
+msgid "Free Months"
+msgstr ""
+
 msgid "Free Plan"
+msgstr ""
+
+msgid "Free days added"
+msgstr ""
+
+msgid "Free days can be added to trial or active subscriptions only"
+msgstr ""
+
+msgid "From Date"
 msgstr ""
 
 msgid "Full Name"
@@ -527,6 +881,9 @@ msgid "Gateway Name"
 msgstr ""
 
 msgid "Gateway Reference"
+msgstr ""
+
+msgid "Gemini, OpenAI, Anthropic (OpenAI SDK compatibility), OpenRouter, or your own NeotecAI / vLLM server"
 msgstr ""
 
 msgid "Generate Shared Secret"
@@ -547,19 +904,73 @@ msgstr ""
 msgid "Grand Total"
 msgstr ""
 
+msgid "Grant Free Days"
+msgstr ""
+
 msgid "HMAC secret shared with the control plane. Generate on a Shared Pool site and paste it into the SaaS Pool Site record."
+msgstr ""
+
+msgid "Header"
+msgstr ""
+
+msgid "Header & Footer"
+msgstr ""
+
+msgid "Headline"
+msgstr ""
+
+msgid "Headline (Arabic)"
+msgstr ""
+
+msgid "Healthcare"
 msgstr ""
 
 msgid "Hello"
 msgstr ""
 
+msgid "Hero"
+msgstr ""
+
+msgid "Hero Image (optional)"
+msgstr ""
+
+msgid "Higher wins when two offers give the same discount"
+msgstr ""
+
 msgid "Highlight As Most Popular"
+msgstr ""
+
+msgid "Home Page"
+msgstr ""
+
+msgid "Hosting Note"
+msgstr ""
+
+msgid "Hosting Note (Arabic)"
+msgstr ""
+
+msgid "Hours Since Issue"
+msgstr ""
+
+msgid "How It Works Title"
+msgstr ""
+
+msgid "How It Works Title (Arabic)"
+msgstr ""
+
+msgid "I could not finish this within the step limit. Try a narrower question."
 msgstr ""
 
 msgid "ID Type"
 msgstr ""
 
 msgid "IP Address"
+msgstr ""
+
+msgid "Icon"
+msgstr ""
+
+msgid "Includes Neotec AI"
 msgstr ""
 
 msgid "Includes ZATCA Phase 2"
@@ -572,6 +983,18 @@ msgid "Industry"
 msgstr ""
 
 msgid "Initiated"
+msgstr ""
+
+msgid "Input Tokens"
+msgstr ""
+
+msgid "Inserted - save the form to keep it"
+msgstr ""
+
+msgid "Inserted as-is on every portal page. Only paste code from sources you trust."
+msgstr ""
+
+msgid "Instructions"
 msgstr ""
 
 msgid "Insufficient wallet balance"
@@ -616,10 +1039,22 @@ msgstr ""
 msgid "Invoices"
 msgstr ""
 
+msgid "Item"
+msgstr ""
+
 msgid "Items"
 msgstr ""
 
+msgid "Keep Working 3 Days After Trial Ends"
+msgstr ""
+
 msgid "Kind"
+msgstr ""
+
+msgid "Label"
+msgstr ""
+
+msgid "Label (Arabic)"
 msgstr ""
 
 msgid "Label On Checkout"
@@ -643,6 +1078,12 @@ msgstr ""
 msgid "Last Login"
 msgstr ""
 
+msgid "Leave empty to allow every enabled payment method"
+msgstr ""
+
+msgid "Leave empty to include every module"
+msgstr ""
+
 msgid "Leave empty to use this device for all invoices of the company"
 msgstr ""
 
@@ -652,13 +1093,22 @@ msgstr ""
 msgid "Limits (dedicated tenant)"
 msgstr ""
 
+msgid "Lines"
+msgstr ""
+
 msgid "Link To Control Plane"
+msgstr ""
+
+msgid "Links"
 msgstr ""
 
 msgid "Local Bench"
 msgstr ""
 
 msgid "Local Bench only"
+msgstr ""
+
+msgid "Location"
 msgstr ""
 
 msgid "Log"
@@ -676,13 +1126,22 @@ msgstr ""
 msgid "Login link expired. Open your ERP again from your account page."
 msgstr ""
 
+msgid "Logo"
+msgstr ""
+
 msgid "Manage subscription"
+msgstr ""
+
+msgid "Managed by control plane"
 msgstr ""
 
 msgid "Manual"
 msgstr ""
 
 msgid "Manual adjustment by {0}"
+msgstr ""
+
+msgid "Manufacturing"
 msgstr ""
 
 msgid "MariaDB Root Password"
@@ -709,6 +1168,9 @@ msgstr ""
 msgid "Max Users"
 msgstr ""
 
+msgid "May Prepare Drafts Of"
+msgstr ""
+
 msgid "Message"
 msgstr ""
 
@@ -727,6 +1189,15 @@ msgstr ""
 msgid "Mode of Payment"
 msgstr ""
 
+msgid "Model"
+msgstr ""
+
+msgid "Module"
+msgstr ""
+
+msgid "Modules Included In Plan"
+msgstr ""
+
 msgid "Monthly"
 msgstr ""
 
@@ -739,10 +1210,43 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
+msgid "Need attention"
+msgstr ""
+
+msgid "Neotec AI"
+msgstr ""
+
+msgid "Neotec AI Agent"
+msgstr ""
+
+msgid "Neotec AI Agent Role"
+msgstr ""
+
+msgid "Neotec AI Knowledge"
+msgstr ""
+
+msgid "Neotec AI Log"
+msgstr ""
+
+msgid "Neotec AI credits: {0}"
+msgstr ""
+
+msgid "Neotec AI is not enabled on this site"
+msgstr ""
+
+msgid "Neotec AI is writing…"
+msgstr ""
+
 msgid "Net Total"
 msgstr ""
 
+msgid "New Subscriptions Only"
+msgstr ""
+
 msgid "New balance: {0}"
+msgstr ""
+
+msgid "New chat"
 msgstr ""
 
 msgid "Next Billing Date"
@@ -751,7 +1255,13 @@ msgstr ""
 msgid "Next step: connect ZATCA from Fatoora Device in your ERP (takes 2 minutes with your Fatoora OTP)."
 msgstr ""
 
+msgid "No AI assistant is available for your role"
+msgstr ""
+
 msgid "No ZATCA record for this invoice"
+msgstr ""
+
+msgid "No answer"
 msgstr ""
 
 msgid "No customer account for this login"
@@ -766,10 +1276,28 @@ msgstr ""
 msgid "Not Onboarded"
 msgstr ""
 
+msgid "Not cleared - do not share with buyer"
+msgstr ""
+
 msgid "Not permitted"
 msgstr ""
 
 msgid "OTP Hash"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "Offer"
+msgstr ""
+
+msgid "Offer Discount"
+msgstr ""
+
+msgid "Offer Name"
+msgstr ""
+
+msgid "Offers"
 msgstr ""
 
 msgid "Onboarded On"
@@ -778,10 +1306,31 @@ msgstr ""
 msgid "Onboarding Log"
 msgstr ""
 
+msgid "One DocType per line. Drafts are only created after the user clicks Create."
+msgstr ""
+
+msgid "One per line: business_snapshot, list_records, get_record, aggregate, knowledge_search, explain_zatca, propose_draft, open_view"
+msgstr ""
+
+msgid "Only For Agent (empty = all)"
+msgstr ""
+
 msgid "Only For Plan"
 msgstr ""
 
+msgid "Only Needing Attention"
+msgstr ""
+
+msgid "Only the site Administrator can do this"
+msgstr ""
+
+msgid "Only the site Administrator can link this site"
+msgstr ""
+
 msgid "Only your company administrator can manage users"
+msgstr ""
+
+msgid "Open"
 msgstr ""
 
 msgid "Open ERP As Admin"
@@ -802,13 +1351,28 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
+msgid "Output Tokens"
+msgstr ""
+
 msgid "Outstanding"
 msgstr ""
 
 msgid "Overdue"
 msgstr ""
 
+msgid "Overpayment of {0} credited to wallet"
+msgstr ""
+
+msgid "Own provider"
+msgstr ""
+
+msgid "PDF/A-3 with XML"
+msgstr ""
+
 msgid "POS Profile (optional)"
+msgstr ""
+
+msgid "Page Background"
 msgstr ""
 
 msgid "Page not available"
@@ -823,6 +1387,9 @@ msgstr ""
 msgid "Paid invoices cannot be deleted. Issue a credit instead."
 msgstr ""
 
+msgid "Password (encrypted)"
+msgstr ""
+
 msgid "Password must be at least 8 characters"
 msgstr ""
 
@@ -832,7 +1399,16 @@ msgstr ""
 msgid "Pay now"
 msgstr ""
 
+msgid "Pay your open invoice first - plan changes are available once your subscription is active."
+msgstr ""
+
 msgid "Payload"
+msgstr ""
+
+msgid "Payment Method"
+msgstr ""
+
+msgid "Payment Methods For This Plan"
 msgstr ""
 
 msgid "Payment is overdue. Pay now to avoid interruption."
@@ -859,6 +1435,12 @@ msgstr ""
 msgid "Percentage must be between 0 and 100"
 msgstr ""
 
+msgid "Percentage, SAR amount, number of free months (valued at the monthly price), or extra trial days for new signups"
+msgstr ""
+
+msgid "Percentage, SAR amount, or number of free months (valued at the monthly price)"
+msgstr ""
+
 msgid "Period End"
 msgstr ""
 
@@ -883,6 +1465,12 @@ msgstr ""
 msgid "Plan Being Bought"
 msgstr ""
 
+msgid "Plan Contents"
+msgstr ""
+
+msgid "Plan Limit Check"
+msgstr ""
+
 msgid "Plan Name"
 msgstr ""
 
@@ -895,10 +1483,16 @@ msgstr ""
 msgid "Plan not available"
 msgstr ""
 
+msgid "Plans (empty = all plans)"
+msgstr ""
+
 msgid "Platform Role"
 msgstr ""
 
 msgid "Please log in"
+msgstr ""
+
+msgid "Policies, price rules, FAQs, procedures. Agents quote this when it is relevant."
 msgstr ""
 
 msgid "Pool Site"
@@ -922,7 +1516,22 @@ msgstr ""
 msgid "Previous Invoice Hash (PIH)"
 msgstr ""
 
+msgid "Price Of One Pack (before VAT)"
+msgstr ""
+
 msgid "Price Per Cycle (before VAT)"
+msgstr ""
+
+msgid "Pricing Title"
+msgstr ""
+
+msgid "Pricing Title (Arabic)"
+msgstr ""
+
+msgid "Primary Colour"
+msgstr ""
+
+msgid "Priority"
 msgstr ""
 
 msgid "Privacy URL"
@@ -949,6 +1558,9 @@ msgstr ""
 msgid "Provider"
 msgstr ""
 
+msgid "Provider (OpenAI-compatible)"
+msgstr ""
+
 msgid "Provisioned On"
 msgstr ""
 
@@ -967,6 +1579,9 @@ msgstr ""
 msgid "Publishable Key"
 msgstr ""
 
+msgid "Purchased Credits Left"
+msgstr ""
+
 msgid "Purpose"
 msgstr ""
 
@@ -974,6 +1589,9 @@ msgid "QR (TLV base64)"
 msgstr ""
 
 msgid "Qty"
+msgstr ""
+
+msgid "Question"
 msgstr ""
 
 msgid "Queued"
@@ -994,6 +1612,12 @@ msgstr ""
 msgid "Read-only"
 msgstr ""
 
+msgid "Reading the invoice…"
+msgstr ""
+
+msgid "Reason"
+msgstr ""
+
 msgid "Record Offline Payment"
 msgstr ""
 
@@ -1009,6 +1633,24 @@ msgstr ""
 msgid "Reference Type"
 msgstr ""
 
+msgid "Referral Code"
+msgstr ""
+
+msgid "Referral Programme"
+msgstr ""
+
+msgid "Referral reward"
+msgstr ""
+
+msgid "Referrals"
+msgstr ""
+
+msgid "Referred By"
+msgstr ""
+
+msgid "Referrer Rewarded"
+msgstr ""
+
 msgid "Region"
 msgstr ""
 
@@ -1018,16 +1660,25 @@ msgstr ""
 msgid "Rejected"
 msgstr ""
 
+msgid "Rejected - fix and issue a credit note / new invoice"
+msgstr ""
+
 msgid "Remarks"
 msgstr ""
 
 msgid "Remote Job"
 msgstr ""
 
+msgid "Renew the CR and update it on the ZATCA device {0} so invoices keep the right seller ID."
+msgstr ""
+
 msgid "Replay detected"
 msgstr ""
 
 msgid "Report Simplified Invoices Immediately"
+msgstr ""
+
+msgid "Report now - 24-hour B2C reporting window"
 msgstr ""
 
 msgid "Reported"
@@ -1054,7 +1705,16 @@ msgstr ""
 msgid "Reserved Subdomains"
 msgstr ""
 
+msgid "Restaurants & Cafes"
+msgstr ""
+
 msgid "Restore access"
+msgstr ""
+
+msgid "Retail"
+msgstr ""
+
+msgid "Role"
 msgstr ""
 
 msgid "Roles"
@@ -1072,7 +1732,13 @@ msgstr ""
 msgid "Running"
 msgstr ""
 
+msgid "SEO & Advanced"
+msgstr ""
+
 msgid "SaaS -> ERPNext posting failed for {0}"
+msgstr ""
+
+msgid "SaaS AI Usage"
 msgstr ""
 
 msgid "SaaS Admin"
@@ -1093,6 +1759,12 @@ msgstr ""
 msgid "SaaS Invoice Item"
 msgstr ""
 
+msgid "SaaS Offer"
+msgstr ""
+
+msgid "SaaS Offer Plan"
+msgstr ""
+
 msgid "SaaS Payment"
 msgstr ""
 
@@ -1100,6 +1772,12 @@ msgid "SaaS Payment Gateway"
 msgstr ""
 
 msgid "SaaS Plan"
+msgstr ""
+
+msgid "SaaS Plan Gateway"
+msgstr ""
+
+msgid "SaaS Plan Module"
 msgstr ""
 
 msgid "SaaS Pool Site"
@@ -1123,10 +1801,25 @@ msgstr ""
 msgid "SaaS Tenant Company"
 msgstr ""
 
+msgid "SaaS Usage Log"
+msgstr ""
+
 msgid "SaaS Wallet Transaction"
 msgstr ""
 
+msgid "SaaS Website"
+msgstr ""
+
+msgid "SaaS Website Item"
+msgstr ""
+
+msgid "SaaS Website Link"
+msgstr ""
+
 msgid "Sales Invoices"
+msgstr ""
+
+msgid "Sales Invoices (total)"
 msgstr ""
 
 msgid "Sales Taxes Template"
@@ -1138,16 +1831,34 @@ msgstr ""
 msgid "Sandbox uses the fixed OTP 123345."
 msgstr ""
 
+msgid "Scan a supplier invoice"
+msgstr ""
+
+msgid "Scanned supplier invoice"
+msgstr ""
+
 msgid "Scheme"
 msgstr ""
 
+msgid "Search Description"
+msgstr ""
+
+msgid "Search Description (Arabic)"
+msgstr ""
+
 msgid "Secret / Server Key / Access Token"
+msgstr ""
+
+msgid "Sections"
 msgstr ""
 
 msgid "Security"
 msgstr ""
 
 msgid "Self-hosted Bench"
+msgstr ""
+
+msgid "Self-service Trial Extension (days)"
 msgstr ""
 
 msgid "Seller (as registered with ZATCA)"
@@ -1162,13 +1873,22 @@ msgstr ""
 msgid "Seller Legal Name"
 msgstr ""
 
+msgid "Seller Legal Name (Arabic)"
+msgstr ""
+
 msgid "Seller VAT Number"
 msgstr ""
 
 msgid "Send to ZATCA again"
 msgstr ""
 
+msgid "Services"
+msgstr ""
+
 msgid "Set a monthly or yearly price, or tick Free Plan"
+msgstr ""
+
+msgid "Set the AI provider in SaaS Settings > AI"
 msgstr ""
 
 msgid "Setting up company, chart of accounts and ZATCA defaults..."
@@ -1198,7 +1918,28 @@ msgstr ""
 msgid "Short Description (Arabic)"
 msgstr ""
 
+msgid "Show Announcement Bar"
+msgstr ""
+
+msgid "Show FAQ"
+msgstr ""
+
+msgid "Show Features"
+msgstr ""
+
+msgid "Show How It Works"
+msgstr ""
+
+msgid "Show In Website Announcement Bar"
+msgstr ""
+
 msgid "Show On Pricing Page"
+msgstr ""
+
+msgid "Show Pricing"
+msgstr ""
+
+msgid "Shown on the pricing card, e.g. Hosted in Riyadh"
 msgstr ""
 
 msgid "Shown to customers as <subdomain>.<root domain>"
@@ -1231,6 +1972,9 @@ msgstr ""
 msgid "Site URL"
 msgstr ""
 
+msgid "Site config not applied yet; the secret stays in the database"
+msgstr ""
+
 msgid "Site not linked"
 msgstr ""
 
@@ -1238,6 +1982,9 @@ msgid "Site {0} requested"
 msgstr ""
 
 msgid "Skipped"
+msgstr ""
+
+msgid "Something went wrong. Please try again."
 msgstr ""
 
 msgid "Sort Order"
@@ -1273,6 +2020,12 @@ msgstr ""
 msgid "Street"
 msgstr ""
 
+msgid "Sub-headline"
+msgstr ""
+
+msgid "Sub-headline (Arabic)"
+msgstr ""
+
 msgid "Subdomain"
 msgstr ""
 
@@ -1291,6 +2044,18 @@ msgstr ""
 msgid "Subscription suspended"
 msgstr ""
 
+msgid "Suggested Questions (one per line)"
+msgstr ""
+
+msgid "Suggested Questions - Arabic (one per line)"
+msgstr ""
+
+msgid "Supplier"
+msgstr ""
+
+msgid "Supplier Invoice No"
+msgstr ""
+
 msgid "Support Email"
 msgstr ""
 
@@ -1300,7 +2065,13 @@ msgstr ""
 msgid "Synced On"
 msgstr ""
 
+msgid "Taken From Purchased Credits"
+msgstr ""
+
 msgid "Tax Details"
+msgstr ""
+
+msgid "Tax Invoice"
 msgstr ""
 
 msgid "Team"
@@ -1321,6 +2092,9 @@ msgstr ""
 msgid "Tenant ID"
 msgstr ""
 
+msgid "Tenant mismatch"
+msgstr ""
+
 msgid "Tenants"
 msgstr ""
 
@@ -1330,10 +2104,49 @@ msgstr ""
 msgid "Test Mode"
 msgstr ""
 
+msgid "Text"
+msgstr ""
+
+msgid "Text (Arabic)"
+msgstr ""
+
+msgid "Text Colour"
+msgstr ""
+
+msgid "The AI could not read this invoice. Try a clearer image."
+msgstr ""
+
+msgid "The AI provider is not configured (SaaS Settings > AI)"
+msgstr ""
+
+msgid "The AI service is busy or unavailable. Please try again in a moment."
+msgstr ""
+
 msgid "The code expires in {0} minutes. If you did not request it, ignore this email."
 msgstr ""
 
+msgid "The tenant of a record cannot be changed"
+msgstr ""
+
+msgid "Theme"
+msgstr ""
+
+msgid "These invoices need attention (see the ZATCA Compliance Audit report):"
+msgstr ""
+
+msgid "These settings are managed by your provider and cannot be changed here."
+msgstr ""
+
+msgid "Thinking…"
+msgstr ""
+
+msgid "This PDF is a scanned image. Upload a photo or screenshot of the invoice (JPG/PNG) instead."
+msgstr ""
+
 msgid "This Site As Tenant"
+msgstr ""
+
+msgid "This action is not available here"
 msgstr ""
 
 msgid "This device has signed invoices and cannot be deleted."
@@ -1345,10 +2158,22 @@ msgstr ""
 msgid "This email is already registered. Please log in."
 msgstr ""
 
+msgid "This invoice has no ZATCA XML yet"
+msgstr ""
+
+msgid "This invoice is cancelled"
+msgstr ""
+
 msgid "This invoice was already {0} by ZATCA and cannot be cancelled. Issue a Credit Note (Return) instead."
 msgstr ""
 
+msgid "This payment method is not available for your plan"
+msgstr ""
+
 msgid "This plan is not available for your hosting type"
+msgstr ""
+
+msgid "This proposal has expired. Ask the assistant again."
 msgstr ""
 
 msgid "This site hosts many customer companies in one database. Paste the shared secret into the SaaS Pool Site record on the control plane."
@@ -1363,6 +2188,9 @@ msgstr ""
 msgid "This site is not linked to a control plane"
 msgstr ""
 
+msgid "This site is not linked to a control plane for AI"
+msgstr ""
+
 msgid "This site is one customer's ERP, managed by {0}."
 msgstr ""
 
@@ -1372,16 +2200,37 @@ msgstr ""
 msgid "This subdomain is reserved"
 msgstr ""
 
+msgid "Timeout (seconds)"
+msgstr ""
+
 msgid "Tip: keep a wallet balance and renewals are paid automatically."
 msgstr ""
 
+msgid "Title"
+msgstr ""
+
+msgid "Title (Arabic)"
+msgstr ""
+
+msgid "To Date"
+msgstr ""
+
 msgid "Too many attempts. Request a new code."
+msgstr ""
+
+msgid "Tool Calls (audit)"
+msgstr ""
+
+msgid "Tools"
 msgstr ""
 
 msgid "Top-up amount must be between 10 and 100,000"
 msgstr ""
 
 msgid "Total With VAT"
+msgstr ""
+
+msgid "Total on the invoice"
 msgstr ""
 
 msgid "Totals"
@@ -1399,10 +2248,31 @@ msgstr ""
 msgid "Trial Ends"
 msgstr ""
 
+msgid "Trial Extended By Customer"
+msgstr ""
+
+msgid "Trial extension is not available"
+msgstr ""
+
 msgid "Trial: {0} days left on the {1} plan."
 msgstr ""
 
+msgid "Trials & Referrals"
+msgstr ""
+
 msgid "Type"
+msgstr ""
+
+msgid "Typography & Brand"
+msgstr ""
+
+msgid "URL"
+msgstr ""
+
+msgid "Unknown AI action"
+msgstr ""
+
+msgid "Unknown tenant"
 msgstr ""
 
 msgid "Unknown tenant {0}"
@@ -1411,10 +2281,16 @@ msgstr ""
 msgid "Unpaid"
 msgstr ""
 
+msgid "Update Site Config"
+msgstr ""
+
 msgid "Upgrade"
 msgstr ""
 
 msgid "Upgrade to {0} for remaining {1} days"
+msgstr ""
+
+msgid "Upload a JPG, PNG, WEBP or PDF file"
 msgstr ""
 
 msgid "Usage"
@@ -1423,10 +2299,25 @@ msgstr ""
 msgid "Use MADA on a separate gateway record with the mada entity ID"
 msgstr ""
 
+msgid "Use These Colours In Customer ERPs"
+msgstr ""
+
+msgid "Use These Colours In Emails"
+msgstr ""
+
+msgid "Use as description"
+msgstr ""
+
 msgid "Use the wallet API (or 'Adjust Wallet' on the customer) to post wallet transactions."
 msgstr ""
 
+msgid "Used as the registration name sent to ZATCA when filled; both names print on invoices"
+msgstr ""
+
 msgid "User"
+msgstr ""
+
+msgid "User language"
 msgstr ""
 
 msgid "User limit reached"
@@ -1456,6 +2347,9 @@ msgstr ""
 msgid "VAT Rate %"
 msgstr ""
 
+msgid "VAT number and totals look consistent."
+msgstr ""
+
 msgid "VAT number must be 15 digits, starting and ending with 3"
 msgstr ""
 
@@ -1474,6 +2368,9 @@ msgstr ""
 msgid "Valid Till"
 msgstr ""
 
+msgid "Valid Till cannot be before Valid From"
+msgstr ""
+
 msgid "Valid Until"
 msgstr ""
 
@@ -1486,7 +2383,19 @@ msgstr ""
 msgid "View"
 msgstr ""
 
+msgid "View Signup Page"
+msgstr ""
+
+msgid "View Website"
+msgstr ""
+
 msgid "View invoices"
+msgstr ""
+
+msgid "Vision Model (document scanning)"
+msgstr ""
+
+msgid "Waiting to be reported"
 msgstr ""
 
 msgid "Wallet"
@@ -1496,6 +2405,9 @@ msgid "Wallet Adjustment"
 msgstr ""
 
 msgid "Wallet Balance"
+msgstr ""
+
+msgid "Wallet Credit For The Referrer (on first payment)"
 msgstr ""
 
 msgid "Wallet Ledger"
@@ -1519,16 +2431,40 @@ msgstr ""
 msgid "We received your payment for invoice {0}: {1} {2} (incl. VAT {3})."
 msgstr ""
 
+msgid "Website & Offers"
+msgstr ""
+
+msgid "What It Does"
+msgstr ""
+
+msgid "What It Does (Arabic)"
+msgstr ""
+
+msgid "Wholesale & Distribution"
+msgstr ""
+
+msgid "Written like a briefing for a new colleague: tone, what to focus on, what never to do"
+msgstr ""
+
 msgid "Yearly"
 msgstr ""
 
 msgid "Yearly Price"
 msgstr ""
 
+msgid "You already have a company on every shared pool. Choose dedicated hosting for this company, or ask us to add a pool."
+msgstr ""
+
 msgid "You already have companies being set up. Please wait for them to finish."
 msgstr ""
 
+msgid "You are already on this plan"
+msgstr ""
+
 msgid "You cannot disable yourself"
+msgstr ""
+
+msgid "Your AI credits for this month are used up. Buy a credit pack from your account page."
 msgstr ""
 
 msgid "Your ERP for {0} is ready."
@@ -1546,7 +2482,16 @@ msgstr ""
 msgid "Your ERP is ready"
 msgstr ""
 
+msgid "Your billing period has ended. Pay the renewal invoice first."
+msgstr ""
+
 msgid "Your free trial ends on {0}. Add a payment or top up your wallet to keep working without interruption."
+msgstr ""
+
+msgid "Your morning brief - {0}"
+msgstr ""
+
+msgid "Your plan does not include Neotec AI. Upgrade to use it."
 msgstr ""
 
 msgid "Your subscription ended - data is read-only."
@@ -1562,6 +2507,9 @@ msgid "Your subscription is {0}. Data is read-only until it is renewed."
 msgstr ""
 
 msgid "Your subscription renews in {0} days."
+msgstr ""
+
+msgid "Your trial can be extended once"
 msgstr ""
 
 msgid "Your trial ends on {0}"
@@ -1594,6 +2542,9 @@ msgstr ""
 msgid "ZATCA Buyer ID Type"
 msgstr ""
 
+msgid "ZATCA Compliance Audit"
+msgstr ""
+
 msgid "ZATCA E-Invoicing"
 msgstr ""
 
@@ -1618,6 +2569,9 @@ msgstr ""
 msgid "ZATCA Record"
 msgstr ""
 
+msgid "ZATCA Reports"
+msgstr ""
+
 msgid "ZATCA Response"
 msgstr ""
 
@@ -1625,6 +2579,9 @@ msgid "ZATCA Status"
 msgstr ""
 
 msgid "ZATCA UUID"
+msgstr ""
+
+msgid "ZATCA Unit Code (UN/ECE)"
 msgstr ""
 
 msgid "ZATCA certificate for {0} expires on {1}"
@@ -1660,6 +2617,12 @@ msgstr ""
 msgid "district"
 msgstr ""
 
+msgid "e.g. Ramadan offer -30%"
+msgstr ""
+
+msgid "lines"
+msgstr ""
+
 msgid "nginx not regenerated ({0}). With a wildcard server block this is not required."
 msgstr ""
 
@@ -1670,6 +2633,15 @@ msgid "street (Address Line 1)"
 msgstr ""
 
 msgid "tenant_id missing"
+msgstr ""
+
+msgid "{0} free days added: {1}"
+msgstr ""
+
+msgid "{0} invoices are not yet accepted by ZATCA"
+msgstr ""
+
+msgid "{0} must be a colour like #0f766e"
 msgstr ""
 
 msgid "{0} opened the tenant ERP via support login"

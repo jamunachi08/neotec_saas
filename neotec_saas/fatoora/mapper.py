@@ -7,12 +7,13 @@ import frappe
 from frappe import _
 from frappe.utils import flt, get_time, getdate
 
+from .uom import unit_code
 from .zatca.constants import PAYMENT_MEANS, VATEX
 
 
 def seller_from_device(device) -> dict:
 	return {
-		"name": device.seller_name,
+		"name": device.get("seller_name_ar") or device.seller_name,
 		"vat": device.vat_number,
 		"crn": device.crn,
 		"crn_scheme": device.crn_scheme or "CRN",
@@ -116,7 +117,7 @@ def invoice_to_dict(doc, device, icv: int, pih: str) -> dict:
 			"qty": abs(flt(it.qty)) or 1,
 			"unit_price": abs(flt(it.net_rate)),
 			"line_ext": abs(flt(it.net_amount, 2)),
-			"uom_code": "PCE",
+			"uom_code": unit_code(it.get("uom") or it.get("stock_uom")),
 		}
 		if pct > 0:
 			line.update(tax_category="S", tax_percent=pct)

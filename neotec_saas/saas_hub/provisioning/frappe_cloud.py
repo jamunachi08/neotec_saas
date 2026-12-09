@@ -1,7 +1,9 @@
 """Dedicated-database provisioning on Frappe Cloud via its REST API (press.api.*)."""
 
+import json
 import re
 
+import frappe
 import requests
 from frappe import _
 
@@ -15,6 +17,7 @@ class FrappeCloudProvisioner(Provisioner):
 		("Create site on Frappe Cloud", "step_fc_create"),
 		("Wait for site to be active", "step_fc_wait"),
 		("Link site to control plane", "step_fc_claim"),
+		("Protect shared secret", "step_fc_seal"),
 		("Set up company", "step_setup_company"),
 		("Wait for company setup", "step_wait_setup"),
 		("Apply plan", "step_apply_plan"),
@@ -77,6 +80,34 @@ class FrappeCloudProvisioner(Provisioner):
 			raise Exception(f"Could not obtain an Administrator session from Frappe Cloud: {res}")
 		claim_site(self.tenant, sid=sid)
 		return DONE
+
+	def step_fc_seal(self):
+		"""Move the shared secret into site_config (not readable from the customer's desk)."""
+		key = f"nsaas_seal_tries:{self.tenant.name}"
+		tries = int(frappe.cache.get_value(key) or 0)
+		if tries == 0:
+			try:
+				self.fc("fc_method_update_config", {
+					"name": self.tenant.site_name,
+					"config": json.dumps([{"key": "neotec_saas_secret", "value": self.tenant.get_password("tenant_secret"), "type": "String"}]),
+				})
+			except Exception as exc:
+				self.note(_("Could not write site config ({0}); the secret stays in the database").format(str(exc)[:200]))
+				return "skipped"
+		frappe.cache.set_value(key, tries + 1, expires_in_sec=3600)
+		res = self.call("seal_secret") or {}
+		if res.get("sealed"):
+			frappe.cache.delete_value(key)
+			return DONE
+		if tries >= 10:
+			self.note(_("Site config not applied yet; the secret stays in the database"))
+			return "skipped"
+		return WAIT
+
+	def set_active(self, active: bool):
+		if not self.settings.fc_deactivate_on_suspend or not self.tenant.site_name:
+			return
+		self.fc("fc_method_activate" if active else "fc_method_deactivate", {"name": self.tenant.site_name})
 
 	def step_fc_domain(self):
 		suffix = (self.settings.fc_custom_domain_suffix or "").strip(". ")

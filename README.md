@@ -1,4 +1,4 @@
-# Neotec SaaS Hub (`neotec_saas`) v1.0.0
+# Neotec SaaS Hub (`neotec_saas`) v1.1.0
 
 Self-service SaaS for ERPNext in KSA/GCC. A customer signs up on the web, verifies their email,
 names a company, pays (card / mada / Apple Pay / STC Pay through Moyasar, Tap, PayTabs or HyperPay,
@@ -65,7 +65,52 @@ python verify_tree.py        # structural guard (run before each commit)
 Adding strings: wrap them in `_()` / `__()`, add the Arabic line to `dev/ar.tsv`, run `python dev/build_translations.py`
 (it fails on any untranslated string or broken `{0}` placeholder). `verify_tree.py` runs it too.
 
+## Website, theme and offers (v1.0.2)
+
+- **SaaS Website** (single): colours, font, logo, favicon, corner roundness, announcement bar, hero text and image,
+  feature cards, steps, FAQ, header/footer links, SEO text, custom CSS and extra head HTML - all in English and Arabic.
+  Brand colour and logo can also be pushed to every customer ERP and used in emails.
+- **SaaS Offer**: automatic promotions (percentage, amount or free months) by plan, billing cycle, dates and
+  redemption cap. The best offer is applied automatically, a coupon can stack on top, plan cards show a badge and the
+  struck-through price, and offers can feature in the announcement bar.
+
+## Neotec AI (v1.1.0)
+
+- **Gateway on the control plane**: tenants call it signed with their secret; it holds the provider key (Gemini,
+  OpenAI, Anthropic's OpenAI-compatible endpoint, OpenRouter, or your own NeotecAI/vLLM server) and meters credits
+  per plan (monthly allowance + purchased packs). Other Neotec apps on a site use the same layer:
+  `from neotec_saas.neotec_ai.client import chat`.
+- **Agents** (Neotec AI Agent): Business Copilot, Sales Assistant, VAT & ZATCA Accountant, Purchasing Clerk - each with
+  instructions, tools, roles, draft permissions and starter questions; company knowledge in Neotec AI Knowledge.
+- **Copilot panel** on every desk screen (Ctrl+Shift+A): answers from live data with the user's own permissions;
+  prepares drafts that are saved only when the user clicks Create; every question, tool call and draft is logged
+  in Neotec AI Log.
+- **Document AI**: scan a supplier invoice (photo or text PDF) into a draft Purchase Invoice, with VAT-number and
+  total checks.
+- **AI actions** on forms: summarise, product descriptions (EN+AR), customer/supplier emails, next step, payment reminders.
+- **AI onboarding**: the signup description becomes starter item groups, items and customer groups.
+- **Daily AI brief** by email (opt-in).
+
+## Free days (v1.1.0)
+
+Plan trial days; 'Extra Free Days' offers for new signups; referral programme (bonus days for the newcomer, wallet
+credit for the referrer on first payment); back-office Grant Free Days; one self-service trial extension.
+
 ## Changelog
 
+- **1.1.0** Neotec AI layer and free-days features (see above); landing page AI section; account page AI credits,
+  trial extension and referral link.
+- **1.0.3** Security/billing fixes from the v1.0.2 review: plan changes only in good standing and no free upgrades;
+  payments booked once under locking reads, overpayments to wallet; activation only when no other invoice is open;
+  password applied only on OTP verification; shared-pool ownership read from the database on every save, tenant
+  value forced server-side, company checked by stored value, users can't change their tenant; pools never reuse an
+  existing company or another user; customer-managed settings locked; claim Administrator-only; shared secret moved
+  to site_config; Frappe Cloud deactivation on suspension; daily plan re-assert and over-limit flag; signatures bound
+  to the endpoint; ZATCA retry back-off covering 72 hours plus unsent-invoice alerts; more record types isolated;
+  regression tests (`neotec_saas/tests/test_review_fixes.py`).
+- **1.0.2** Editable website + colour theme (portal, emails, customer ERPs), automatic offers, payment methods and
+  ERPNext modules per plan, hosting note per plan, Arabic legal name (signup, company, ZATCA XML), business type,
+  Saudi units with ZATCA unit codes, PDF/A-3 with embedded XML, ZATCA Compliance Audit report, CR expiry reminders,
+  daily usage log with documents-per-month.
 - **1.0.1** Full Arabic translation (558 strings), RTL/LTR across portal, emails and print formats, language persistence.
 - **1.0.0** Initial release.

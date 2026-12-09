@@ -67,7 +67,75 @@ def current_state(user: str | None = None) -> dict | None:
 
 
 # ------------------------------------------------------------------ hooks
+BUSINESS_MODULES = (
+	"Accounts", "Selling", "Buying", "Stock", "Manufacturing", "Projects", "CRM", "Assets",
+	"Quality Management", "Support", "Maintenance", "Subcontracting",
+)
+
+
+def allowed_modules(tenant_id: str | None = None) -> list:
+	if tenant_id:
+		raw = frappe.db.get_value("SaaS Tenant Company", tenant_id, "allowed_modules")
+	else:
+		raw = frappe.db.get_single_value("SaaS Settings", "allowed_modules")
+	return [m.strip() for m in (raw or "").split(",") if m.strip()]
+
+
+def blocked_modules(tenant_id: str | None = None) -> list:
+	allowed = allowed_modules(tenant_id)
+	if not allowed:
+		return []
+	existing = frappe.get_all("Module Def", filters={"name": ["in", list(BUSINESS_MODULES)]}, pluck="name")
+	return [m for m in existing if m not in allowed]
+
+
+def _set_blocks(user_doc, blocked):
+	"""Replace only the business-module rows we manage; keep anything an admin set by hand."""
+	keep = [r for r in user_doc.get("block_modules") or [] if r.module not in BUSINESS_MODULES]
+	user_doc.set("block_modules", [])
+	for r in keep:
+		user_doc.append("block_modules", {"module": r.module})
+	for m in blocked:
+		user_doc.append("block_modules", {"module": m})
+
+
+def apply_module_limits(tenant_id: str | None = None):
+	blocked = blocked_modules(tenant_id)
+	filters = {"user_type": "System User", "name": ["not in", ["Administrator", "Guest"]]}
+	if tenant_id:
+		filters["nsaas_tenant"] = tenant_id
+	frappe.flags.nsaas_system = True
+	for name in frappe.get_all("User", filters=filters, pluck="name"):
+		u = frappe.get_doc("User", name)
+		before = sorted(r.module for r in u.get("block_modules") or [] if r.module in BUSINESS_MODULES)
+		if before == sorted(blocked):
+			continue
+		_set_blocks(u, blocked)
+		u.flags.ignore_permissions = True
+		u.save(ignore_permissions=True)
+
+
+def apply_blocks_to_new_user(doc, method=None):
+	"""User.validate: new system users inherit the plan's module limits."""
+	if _role() not in ("Dedicated Tenant", "Shared Pool") or doc.name in ("Administrator", "Guest") or not doc.is_new():
+		return
+	tid = doc.get("nsaas_tenant") if _role() == "Shared Pool" else None
+	if _role() == "Shared Pool" and not tid:
+		return
+	_set_blocks(doc, blocked_modules(tid))
+
+
 def boot_session(bootinfo):
+	try:
+		mode = _settings().ai_mode or "Off"
+		if mode != "Off" and frappe.session.user != "Guest" and frappe.get_roles() and "System User" == frappe.db.get_value("User", frappe.session.user, "user_type"):
+			bootinfo.nsaas_ai = {"enabled": 1}
+	except Exception:
+		pass
+	if _role() in ("Dedicated Tenant", "Shared Pool"):
+		s = _settings()
+		if s.theme_primary or s.theme_logo:
+			bootinfo.nsaas_theme = {"primary": s.theme_primary, "logo": s.theme_logo}
 	try:
 		st = current_state()
 	except Exception:

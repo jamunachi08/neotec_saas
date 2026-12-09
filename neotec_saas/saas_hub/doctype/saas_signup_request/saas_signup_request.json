@@ -12,10 +12,12 @@
   "user",
   "column_break_1",
   "otp_hash",
+  "password_enc",
   "attempts",
   "expires_on",
   "verified",
-  "ip_address"
+  "ip_address",
+  "referral_code"
  ],
  "fields": [
   {
@@ -58,6 +60,13 @@
    "label": "OTP Hash"
   },
   {
+   "fieldname": "password_enc",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Password (encrypted)",
+   "read_only": 1
+  },
+  {
    "fieldname": "attempts",
    "fieldtype": "Int",
    "label": "Attempts",
@@ -80,6 +89,12 @@
    "fieldname": "ip_address",
    "fieldtype": "Data",
    "label": "IP Address",
+   "read_only": 1
+  },
+  {
+   "fieldname": "referral_code",
+   "fieldtype": "Data",
+   "label": "Referral Code",
    "read_only": 1
   }
  ],

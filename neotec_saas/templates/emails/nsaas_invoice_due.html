@@ -1,7 +1,7 @@
 {% extends "templates/emails/nsaas_base.html" %}
 {% block en %}<p>Hello {{ customer.full_name }},</p><p>Invoice <b>{{ invoice.name }}</b> for <span dir="ltr">{{ invoice.currency }} {{ "%.2f"|format(invoice.grand_total) }}</span> is due on {{ invoice.due_date }}.</p>
-<p style="text-align:center"><a href="{{ account_url }}" style="display:inline-block;background:#0f766e;color:#fff;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:600">Pay now</a></p>
+<p style="text-align:center"><a href="{{ account_url }}" style="display:inline-block;background:{{ brand_color or "#0f766e" }};color:#fff;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:600">Pay now</a></p>
 <p style="color:#6b7280">Tip: keep a wallet balance and renewals are paid automatically.</p>{% endblock %}
 {% block ar %}<p>مرحباً {{ customer.full_name }}،</p><p>الفاتورة <b>{{ invoice.name }}</b> بمبلغ <span dir="ltr">{{ "%.2f"|format(invoice.grand_total) }} {{ invoice.currency }}</span> مستحقة في {{ invoice.due_date }}.</p>
-<p style="text-align:center"><a href="{{ account_url }}" style="display:inline-block;background:#0f766e;color:#fff;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:600">ادفع الآن</a></p>
+<p style="text-align:center"><a href="{{ account_url }}" style="display:inline-block;background:{{ brand_color or "#0f766e" }};color:#fff;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:600">ادفع الآن</a></p>
 <p style="color:#6b7280">نصيحة: احتفظ برصيد في المحفظة لتُدفع التجديدات تلقائياً.</p>{% endblock %}

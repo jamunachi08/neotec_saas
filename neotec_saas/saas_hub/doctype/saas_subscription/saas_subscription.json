@@ -19,7 +19,9 @@
   "current_period_end",
   "next_billing_date",
   "pending_plan",
-  "cancelled_on"
+  "cancelled_on",
+  "trial_extended",
+  "free_days_granted"
  ],
  "fields": [
   {
@@ -112,6 +114,18 @@
    "fieldname": "cancelled_on",
    "fieldtype": "Date",
    "label": "Cancelled On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "trial_extended",
+   "fieldtype": "Check",
+   "label": "Trial Extended By Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "free_days_granted",
+   "fieldtype": "Int",
+   "label": "Free Days Granted",
    "read_only": 1
   }
  ],

@@ -1,3 +1,17 @@
+// Brand colour + logo pushed from the control plane (SaaS Website > Theme)
+$(document).on("app_ready", () => {
+	const th = frappe.boot && frappe.boot.nsaas_theme;
+	if (!th) return;
+	if (th.primary && /^#[0-9a-fA-F]{3,8}$/.test(th.primary)) {
+		const css = `:root, [data-theme] { --primary: ${th.primary}; --btn-primary: ${th.primary}; --primary-color: ${th.primary};
+			--blue-500: ${th.primary}; --sidebar-select-color: color-mix(in srgb, ${th.primary} 12%, transparent); }`;
+		$("<style id='nsaas-theme'>").text(css).appendTo("head");
+	}
+	if (th.logo) {
+		$(".navbar-brand .app-logo, .navbar-home img").attr("src", th.logo);
+	}
+});
+
 // Subscription banner for tenant sites (trial / past due / read-only / suspended)
 $(document).on("app_ready", () => {
 	const s = frappe.boot && frappe.boot.nsaas;

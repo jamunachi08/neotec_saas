@@ -43,7 +43,10 @@
 	<section data-step="3" hidden>
 		<h2 data-i18n="s3">Your company</h2>
 		<form id="f3">
-			<div class="ns-field"><label data-i18n="company_name">Company name</label><input class="ns-input" name="company_name" required></div>
+			<div class="ns-row">
+				<div class="ns-field"><label data-i18n="company_name">Company name</label><input class="ns-input" name="company_name" required dir="auto"></div>
+				<div class="ns-field"><label data-i18n="company_name_ar">Company name (Arabic)</label><input class="ns-input" name="company_name_ar" dir="rtl" lang="ar"></div>
+			</div>
 			<div class="ns-field"><label data-i18n="subdomain">Your ERP address</label>
 				<div class="ns-suffix"><input class="ns-input" name="subdomain" required pattern="[a-z][a-z0-9-]{2,30}[a-z0-9]" dir="ltr"><span>{{ ('.' + root_domain) if root_domain else '' }}</span></div>
 				<div class="hint" id="sub-msg"></div></div>
@@ -51,12 +54,21 @@
 				<div class="ns-field"><label data-i18n="vat">VAT</label><input class="ns-input" name="vat_number" inputmode="numeric" maxlength="15" dir="ltr"><div class="hint" data-i18n="vat_hint"></div></div>
 				<div class="ns-field"><label data-i18n="cr">CR</label><input class="ns-input" name="cr_number" dir="ltr"></div>
 			</div>
-			<div class="ns-field"><label data-i18n="city">City</label><input class="ns-input" name="city" value="Riyadh"></div>
+			<div class="ns-row">
+				<div class="ns-field"><label data-i18n="city">City</label><input class="ns-input" name="city" value="Riyadh"></div>
+				<div class="ns-field"><label data-i18n="business_type">Business type</label>
+					<select class="ns-select" name="business_type">
+						{% for bt in business_types %}<option value="{{ bt.value }}" data-en="{{ bt.en }}" data-ar="{{ bt.ar }}">{{ bt.en }}</option>{% endfor %}
+					</select></div>
+			</div>
 
+			<div class="ns-field"><label data-i18n="describe">Describe your business (optional)</label>
+				<textarea class="ns-input" name="business_description" rows="2" maxlength="1000" dir="auto" data-i18n-ph="describe_ph"></textarea>
+				<div class="hint" data-i18n="describe_hint"></div></div>
 			<div class="ns-field"><label data-i18n="plan">Plan</label>
 				<div class="ns-pick" id="plans">
 				{% for p in plans %}
-					<label><input type="radio" name="plan" value="{{ p.name }}" data-modes="{{ p.tenancy_modes }}" data-m="{{ p.monthly_price or 0 }}" data-y="{{ p.yearly_price or 0 }}" data-free="{{ p.is_free }}" data-trial="{{ p.trial_days or 0 }}"
+					<label><input type="radio" name="plan" value="{{ p.name }}" data-modes="{{ p.tenancy_modes }}" data-m="{{ p.offer_monthly_price if p.offer_monthly_price is not none else (p.monthly_price or 0) }}" data-y="{{ p.offer_yearly_price if p.offer_yearly_price is not none else (p.yearly_price or 0) }}" data-bm="{{ p.offer_monthly_badge_en|e }}" data-bma="{{ p.offer_monthly_badge_ar|e }}" data-by="{{ p.offer_yearly_badge_en|e }}" data-bya="{{ p.offer_yearly_badge_ar|e }}" data-free="{{ p.is_free }}" data-trial="{{ p.trial_days or 0 }}"
 						{{ 'checked' if (pre_plan == p.name or (not pre_plan and p.highlight)) else '' }}>
 						<div><div class="t" data-en="{{ p.plan_name }}" data-ar="{{ p.plan_name_ar or p.plan_name }}">{{ p.plan_name }}</div><div class="s price"></div></div></label>
 				{% endfor %}
@@ -84,6 +96,7 @@
 		<div id="s4-provision" hidden>
 			<h2 data-i18n="setting_up">Setting up your ERP</h2>
 			<p class="ns-muted" data-i18n="setting_up_s"></p>
+			<div class="ns-info" id="trial-info" hidden></div>
 			<ul class="ns-plist" id="steps"></ul>
 			<div class="ns-actions ns-center" style="justify-content:center">
 				<button class="ns-btn ns-btn-primary ns-btn-lg" id="btn-open" hidden data-i18n="open_erp">Open my ERP</button>
@@ -100,6 +113,7 @@
 	{% endif %}
 </div>
 </div>
+{% include "templates/includes/nsaas_footer.html" %}
 </div>
 <script>
 (function () {
@@ -109,6 +123,8 @@
 	let state = {};
 	try { state = JSON.parse(sessionStorage.getItem("ns_signup") || "{}"); } catch (e) {}
 	const save = () => sessionStorage.setItem("ns_signup", JSON.stringify(state));
+	const refParam = new URLSearchParams(location.search).get("ref");
+	if (refParam) { state.ref = refParam.toUpperCase().slice(0, 12); save(); }
 
 	function go(n) {
 		document.querySelectorAll("#wiz section").forEach((s) => (s.hidden = s.dataset.step != n));
@@ -122,7 +138,7 @@
 		e.preventDefault(); const btn = f1.querySelector("button"); NS.busy(btn, true);
 		const d = Object.fromEntries(new FormData(f1));
 		try {
-			const r = await NS.api("neotec_saas.saas_hub.api.signup.start", { ...d, language: NS.lang });
+			const r = await NS.api("neotec_saas.saas_hub.api.signup.start", { ...d, language: NS.lang, ref: state.ref || "" });
 			state.request = r.request; state.email = d.email; go(2); setupOtp();
 		} catch (x) { NS.showErr(err(), x); } finally { NS.busy(btn, false); }
 	});
@@ -164,7 +180,8 @@
 		const cyc = f3.billing_cycle.value;
 		f3.querySelectorAll("input[name=plan]").forEach((r) => {
 			const p = r.closest("label").querySelector(".price");
-			p.textContent = r.dataset.free === "1" ? NS.t("free") : NS.money(cyc === "Yearly" ? r.dataset.y : r.dataset.m) + " " + NS.t(cyc === "Yearly" ? "per_year" : "per_month");
+			const badge = cyc === "Yearly" ? (NS.lang === "ar" ? r.dataset.bya : r.dataset.by) : (NS.lang === "ar" ? r.dataset.bma : r.dataset.bm);
+			p.textContent = (r.dataset.free === "1" ? NS.t("free") : NS.money(cyc === "Yearly" ? r.dataset.y : r.dataset.m) + " " + NS.t(cyc === "Yearly" ? "per_year" : "per_month")) + (badge ? ` · ${badge}` : "");
 		});
 		const modes = sel ? sel.dataset.modes : "Both";
 		const wrap = document.getElementById("hosting-wrap");
@@ -199,7 +216,7 @@
 			const d = Object.fromEntries(new FormData(f3));
 			try {
 				const r = await NS.api("neotec_saas.saas_hub.api.signup.create_company", d);
-				state.tenant = r.tenant; state.invoice = r.invoice; state.amount = r.amount; save();
+				state.tenant = r.tenant; state.invoice = r.invoice; state.amount = r.amount; state.trial_days = r.trial_days; save();
 				go(4); r.needs_payment ? showPay() : poll();
 			} catch (x) { NS.showErr(err(), x); } finally { NS.busy(btn, false); }
 		});
@@ -208,6 +225,7 @@
 	// ---- step 4
 	async function poll() {
 		document.getElementById("s4-provision").hidden = false; document.getElementById("s4-pay").hidden = true;
+		if (state.trial_days) { const ti = document.getElementById("trial-info"); ti.hidden = false; ti.textContent = NS.t("trial_days_msg").replace("{0}", state.trial_days); }
 		let r;
 		try { r = await NS.api("neotec_saas.saas_hub.api.account.provision_status", { tenant: state.tenant }, "GET"); }
 		catch (x) { NS.showErr(err(), x); return; }
@@ -226,7 +244,8 @@
 		document.getElementById("pay-amount").textContent = NS.money(state.amount);
 		const d = await NS.api("neotec_saas.saas_hub.api.account.dashboard", {}, "GET");
 		const box = document.getElementById("gateways");
-		const opts = d.gateways.map((g, i) => `<label><input type="radio" name="gw" value="${NS.esc(g.name)}" ${i === 0 ? "checked" : ""}><div><div class="t">${NS.esc(NS.lang === "ar" ? g.display_name_ar || g.display_name : g.display_name || g.name)}</div></div></label>`);
+		const inv = (d.invoices || []).find((i) => i.name === state.invoice) || {};
+		const opts = d.gateways.filter((g) => !inv.gateways || inv.gateways.includes(g.name)).map((g, i) => `<label><input type="radio" name="gw" value="${NS.esc(g.name)}" ${i === 0 ? "checked" : ""}><div><div class="t">${NS.esc(NS.lang === "ar" ? g.display_name_ar || g.display_name : g.display_name || g.name)}</div></div></label>`);
 		if (+d.customer.wallet_balance >= +state.amount) opts.unshift(`<label><input type="radio" name="gw" value="__wallet" checked><div><div class="t">${NS.t("wallet")}</div><div class="s">${NS.money(d.customer.wallet_balance)}</div></div></label>`);
 		box.innerHTML = opts.join("");
 		document.getElementById("btn-pay").onclick = async (ev) => {

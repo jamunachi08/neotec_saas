@@ -7,8 +7,12 @@ import re
 import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
-from frappe.utils import add_days, add_to_date, cint, get_datetime, now_datetime, nowdate, validate_email_address
+from frappe.utils import add_days, add_to_date, cint, flt, get_datetime, now_datetime, nowdate, validate_email_address
 
+BUSINESS_TYPES = (
+	"Retail", "Wholesale & Distribution", "Services", "Manufacturing", "Construction & Contracting",
+	"Restaurants & Cafes", "Healthcare", "Education", "Other",
+)
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
@@ -35,12 +39,22 @@ def plans():
 		fields=[
 			"name", "plan_name", "plan_name_ar", "monthly_price", "yearly_price", "currency", "trial_days", "is_free",
 			"highlight", "max_users", "max_companies", "max_storage_mb", "include_zatca", "tenancy_modes",
-			"description", "description_ar", "features_en", "features_ar",
+			"description", "description_ar", "features_en", "features_ar", "hosting_region", "hosting_region_ar",
 		],
 		order_by="sort_order asc, monthly_price asc",
 	)
+	from neotec_saas.saas_hub.billing.engine import active_offers, best_offer
+
+	offers = active_offers()
+	for p in rows:
+		for cycle, price in (("Monthly", p.monthly_price), ("Yearly", p.yearly_price)):
+			o, amt = best_offer(p.name, cycle, flt(price), True, offers)
+			p[f"offer_{cycle.lower()}"] = (
+				{"name": o.name, "discount": amt, "price": flt(price) - amt, "badge_en": o.badge_en, "badge_ar": o.badge_ar} if o else None
+			)
 	s = _settings()
 	return {
+		"banners": [{"en": o.banner_en, "ar": o.banner_ar or o.banner_en} for o in offers if o.show_banner and (o.banner_en or o.banner_ar)],
 		"plans": rows,
 		"vat_rate": s.vat_rate,
 		"prices_include_vat": s.prices_include_vat,
@@ -51,7 +65,7 @@ def plans():
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
 @rate_limit(limit=8, seconds=3600)
-def start(full_name: str, email: str, password: str, mobile: str | None = None, language: str = "en"):
+def start(full_name: str, email: str, password: str, mobile: str | None = None, language: str = "en", ref: str | None = None):
 	s = _require_control_plane()
 	email = (email or "").strip().lower()
 	full_name = (full_name or "").strip()
@@ -89,9 +103,9 @@ def start(full_name: str, email: str, password: str, mobile: str | None = None, 
 		user.flags.no_welcome_mail = True
 		user.insert(ignore_permissions=True)
 	user.add_roles("SaaS Customer")
-	from frappe.utils.password import update_password
-
-	update_password(email, password)
+	# the password is applied only when THIS request's code is verified, so someone who
+	# merely knows a pending email cannot set the password the real owner will end up with
+	from frappe.utils.password import encrypt
 
 	otp = f"{random.SystemRandom().randint(0, 999999):06d}"
 	req = frappe.get_doc(
@@ -104,20 +118,24 @@ def start(full_name: str, email: str, password: str, mobile: str | None = None, 
 			"user": email,
 			"expires_on": add_to_date(now_datetime(), minutes=cint(s.otp_expiry_minutes or 10)),
 			"ip_address": frappe.local.request_ip,
+			"referral_code": (ref or "").strip().upper()[:12] or None,
 		}
 	).insert(ignore_permissions=True)
-	req.db_set("otp_hash", _otp_hash(req.name, otp))
+	req.db_set({"otp_hash": _otp_hash(req.name, otp), "password_enc": encrypt(password)})
 	_send_otp(email, full_name, otp, language)
 	return {"request": req.name}
 
 
 def _send_otp(email, name, otp, language):
+	from neotec_saas.saas_hub.billing.engine import brand_color
+
 	s = _settings()
 	frappe.sendmail(
 		recipients=[email],
 		subject=(f"رمز التحقق {otp} - {s.brand_name_ar or s.brand_name}" if language == "ar" else f"{otp} is your {s.brand_name} verification code"),
 		template="nsaas_otp",
-		args={"otp": otp, "name": name, "brand": s.brand_name, "brand_ar": s.brand_name_ar, "minutes": s.otp_expiry_minutes or 10, "language": language},
+		args={"otp": otp, "name": name, "brand": s.brand_name, "brand_ar": s.brand_name_ar, "minutes": s.otp_expiry_minutes or 10, "language": language,
+			"brand_color": brand_color()},
 		now=True,
 	)
 
@@ -151,7 +169,11 @@ def verify(request: str, otp: str):
 		frappe.db.commit()
 		frappe.throw(_("Incorrect code"))
 
-	req.db_set({"verified": 1, "otp_hash": None})
+	from frappe.utils.password import decrypt, update_password
+
+	if req.password_enc:
+		update_password(req.user, decrypt(req.password_enc))
+	req.db_set({"verified": 1, "otp_hash": None, "password_enc": None})
 	frappe.db.set_value("User", req.user, "enabled", 1)
 	cust = frappe.db.get_value("SaaS Customer", {"email": req.email}, "name")
 	if not cust:
@@ -163,11 +185,21 @@ def verify(request: str, otp: str):
 				"mobile": req.mobile,
 				"user": req.user,
 				"language": "ar" if req.language == "ar" else "en",
+				"referred_by": _referrer(req.referral_code, req.email),
 			}
 		).insert(ignore_permissions=True).name
 	frappe.db.commit()
 	frappe.local.login_manager.login_as(req.user)
 	return {"customer": cust}
+
+
+def _referrer(code, email):
+	if not code or not cint(_settings().referral_enabled):
+		return None
+	ref = frappe.db.get_value("SaaS Customer", {"referral_code": code}, ["name", "email"], as_dict=True)
+	if not ref or ref.email == email:
+		return None
+	return ref.name
 
 
 @frappe.whitelist(allow_guest=True)
@@ -209,6 +241,9 @@ def create_company(
 	cr_number: str | None = None,
 	city: str | None = None,
 	coupon: str | None = None,
+	company_name_ar: str | None = None,
+	business_type: str | None = None,
+	business_description: str | None = None,
 ):
 	s = _require_control_plane()
 	cust = current_customer()
@@ -244,6 +279,9 @@ def create_company(
 			"doctype": "SaaS Tenant",
 			"customer": cust.name,
 			"company_name": company_name,
+			"company_name_ar": (company_name_ar or "").strip() or None,
+			"business_type": business_type if business_type in BUSINESS_TYPES else None,
+			"business_description": (business_description or "").strip()[:1000] or None,
 			"subdomain": subdomain,
 			"plan": p.name,
 			"tenancy_mode": mode,
@@ -261,6 +299,19 @@ def create_company(
 	tenant.insert(ignore_permissions=True)
 
 	trial_days = cint(p.trial_days if p.trial_days is not None else s.default_trial_days)
+	first_company = not frappe.db.exists("SaaS Subscription", {"customer": cust.name})
+	bonus_note = []
+	if not p.is_free and first_company:
+		from neotec_saas.saas_hub.billing.engine import extra_trial_days
+
+		days, offer = extra_trial_days(p.name)
+		if days:
+			trial_days += days
+			bonus_note.append(offer.offer_name)
+			frappe.db.sql("update `tabSaaS Offer` set redemptions = ifnull(redemptions,0)+1 where name=%s", offer.name)
+		if cust.referred_by and cint(s.referral_enabled) and cint(s.referral_bonus_days):
+			trial_days += cint(s.referral_bonus_days)
+			bonus_note.append("referral")
 	is_trial = not p.is_free and trial_days > 0
 	sub = frappe.get_doc(
 		{
@@ -287,7 +338,7 @@ def create_company(
 
 	if is_trial or p.is_free:
 		start_provisioning(tenant.name)
-		return {"tenant": tenant.name, "needs_payment": False}
+		return {"tenant": tenant.name, "needs_payment": False, "trial_days": trial_days if is_trial else 0}
 
 	inv = make_invoice(sub, period_start=nowdate())
 	if try_auto_pay(inv):

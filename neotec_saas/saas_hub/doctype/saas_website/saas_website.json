@@ -1,0 +1,442 @@
+{
+ "actions": [],
+ "creation": "2026-12-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_theme_tab",
+  "section_break_1",
+  "primary_color",
+  "accent_color",
+  "background_color",
+  "column_break_1",
+  "text_color",
+  "card_color",
+  "radius",
+  "section_break_2",
+  "font",
+  "logo",
+  "favicon",
+  "column_break_2",
+  "apply_to_tenants",
+  "apply_to_emails",
+  "tab_home_tab",
+  "section_break_3",
+  "show_announcement",
+  "announcement_en",
+  "announcement_ar",
+  "announcement_link",
+  "section_break_4",
+  "hero_title_en",
+  "hero_subtitle_en",
+  "hero_cta_en",
+  "badges_en",
+  "column_break_3",
+  "hero_title_ar",
+  "hero_subtitle_ar",
+  "hero_cta_ar",
+  "badges_ar",
+  "hero_image",
+  "section_break_5",
+  "show_pricing",
+  "pricing_title_en",
+  "pricing_title_ar",
+  "column_break_4",
+  "show_features",
+  "features_title_en",
+  "features_title_ar",
+  "features",
+  "section_break_6",
+  "show_steps",
+  "steps_title_en",
+  "steps_title_ar",
+  "steps",
+  "section_break_7",
+  "show_faq",
+  "faq_title_en",
+  "faq_title_ar",
+  "faq",
+  "tab_links_tab",
+  "links",
+  "footer_text_en",
+  "footer_text_ar",
+  "tab_seo_tab",
+  "meta_description_en",
+  "meta_description_ar",
+  "custom_css",
+  "head_html"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_theme_tab",
+   "fieldtype": "Tab Break",
+   "label": "Theme"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Colours"
+  },
+  {
+   "default": "#0f766e",
+   "fieldname": "primary_color",
+   "fieldtype": "Color",
+   "label": "Primary Colour"
+  },
+  {
+   "default": "#b45309",
+   "fieldname": "accent_color",
+   "fieldtype": "Color",
+   "label": "Accent Colour"
+  },
+  {
+   "default": "#f8fafc",
+   "fieldname": "background_color",
+   "fieldtype": "Color",
+   "label": "Page Background"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "#0f172a",
+   "fieldname": "text_color",
+   "fieldtype": "Color",
+   "label": "Text Colour"
+  },
+  {
+   "default": "#ffffff",
+   "fieldname": "card_color",
+   "fieldtype": "Color",
+   "label": "Card Background"
+  },
+  {
+   "default": "14",
+   "fieldname": "radius",
+   "fieldtype": "Int",
+   "label": "Corner Roundness (px)"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Typography & Brand"
+  },
+  {
+   "default": "IBM Plex Sans Arabic",
+   "fieldname": "font",
+   "fieldtype": "Select",
+   "label": "Font",
+   "options": "IBM Plex Sans Arabic\nTajawal\nCairo\nAlmarai\nNoto Kufi Arabic"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "favicon",
+   "fieldtype": "Attach Image",
+   "label": "Favicon"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "apply_to_tenants",
+   "fieldtype": "Check",
+   "label": "Use These Colours In Customer ERPs"
+  },
+  {
+   "default": "1",
+   "fieldname": "apply_to_emails",
+   "fieldtype": "Check",
+   "label": "Use These Colours In Emails"
+  },
+  {
+   "fieldname": "tab_home_tab",
+   "fieldtype": "Tab Break",
+   "label": "Home Page"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Announcement Bar"
+  },
+  {
+   "fieldname": "show_announcement",
+   "fieldtype": "Check",
+   "label": "Show Announcement Bar"
+  },
+  {
+   "fieldname": "announcement_en",
+   "fieldtype": "Data",
+   "label": "Announcement"
+  },
+  {
+   "fieldname": "announcement_ar",
+   "fieldtype": "Data",
+   "label": "Announcement (Arabic)"
+  },
+  {
+   "fieldname": "announcement_link",
+   "fieldtype": "Data",
+   "label": "Announcement Link"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Hero"
+  },
+  {
+   "default": "Run your Saudi business on ERPNext — ZATCA-ready in minutes",
+   "fieldname": "hero_title_en",
+   "fieldtype": "Small Text",
+   "label": "Headline"
+  },
+  {
+   "default": "Sign up, name your company and start invoicing. Accounting, sales, inventory, POS and HR in Arabic and English, with Fatoora Phase 1 & 2 built in.",
+   "fieldname": "hero_subtitle_en",
+   "fieldtype": "Small Text",
+   "label": "Sub-headline"
+  },
+  {
+   "default": "Start free trial",
+   "fieldname": "hero_cta_en",
+   "fieldtype": "Data",
+   "label": "Button Text"
+  },
+  {
+   "default": "ZATCA Phase 1 & 2\nmada · Apple Pay · Visa · STC Pay\nOwn database or economical shared\nعربي / English",
+   "fieldname": "badges_en",
+   "fieldtype": "Small Text",
+   "label": "Badges (one per line)"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "أدِر أعمالك في السعودية على ERPNext — جاهز لهيئة الزكاة خلال دقائق",
+   "fieldname": "hero_title_ar",
+   "fieldtype": "Small Text",
+   "label": "Headline (Arabic)"
+  },
+  {
+   "default": "سجّل، أدخل اسم شركتك وابدأ الفوترة. محاسبة ومبيعات ومخزون ونقاط بيع وموارد بشرية بالعربية والإنجليزية، مع الفوترة الإلكترونية للمرحلتين الأولى والثانية.",
+   "fieldname": "hero_subtitle_ar",
+   "fieldtype": "Small Text",
+   "label": "Sub-headline (Arabic)"
+  },
+  {
+   "default": "ابدأ التجربة المجانية",
+   "fieldname": "hero_cta_ar",
+   "fieldtype": "Data",
+   "label": "Button Text (Arabic)"
+  },
+  {
+   "default": "الفوترة الإلكترونية المرحلة 1 و 2\nمدى · Apple Pay · فيزا · STC Pay\nقاعدة بيانات مستقلة أو مشتركة اقتصادية\nعربي / English",
+   "fieldname": "badges_ar",
+   "fieldtype": "Small Text",
+   "label": "Badges - Arabic (one per line)"
+  },
+  {
+   "fieldname": "hero_image",
+   "fieldtype": "Attach Image",
+   "label": "Hero Image (optional)"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Sections"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_pricing",
+   "fieldtype": "Check",
+   "label": "Show Pricing"
+  },
+  {
+   "default": "Simple plans, VAT-ready invoices",
+   "fieldname": "pricing_title_en",
+   "fieldtype": "Data",
+   "label": "Pricing Title"
+  },
+  {
+   "default": "باقات بسيطة وفواتير جاهزة للضريبة",
+   "fieldname": "pricing_title_ar",
+   "fieldtype": "Data",
+   "label": "Pricing Title (Arabic)"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_features",
+   "fieldtype": "Check",
+   "label": "Show Features"
+  },
+  {
+   "default": "Everything a Saudi business needs",
+   "fieldname": "features_title_en",
+   "fieldtype": "Data",
+   "label": "Features Title"
+  },
+  {
+   "default": "كل ما تحتاجه منشأتك في السعودية",
+   "fieldname": "features_title_ar",
+   "fieldtype": "Data",
+   "label": "Features Title (Arabic)"
+  },
+  {
+   "fieldname": "features",
+   "fieldtype": "Table",
+   "label": "Features",
+   "options": "SaaS Website Item"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_steps",
+   "fieldtype": "Check",
+   "label": "Show How It Works"
+  },
+  {
+   "default": "Live in three steps",
+   "fieldname": "steps_title_en",
+   "fieldtype": "Data",
+   "label": "How It Works Title"
+  },
+  {
+   "default": "ابدأ في ثلاث خطوات",
+   "fieldname": "steps_title_ar",
+   "fieldtype": "Data",
+   "label": "How It Works Title (Arabic)"
+  },
+  {
+   "fieldname": "steps",
+   "fieldtype": "Table",
+   "label": "Steps",
+   "options": "SaaS Website Item"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_faq",
+   "fieldtype": "Check",
+   "label": "Show FAQ"
+  },
+  {
+   "default": "Questions",
+   "fieldname": "faq_title_en",
+   "fieldtype": "Data",
+   "label": "FAQ Title"
+  },
+  {
+   "default": "الأسئلة الشائعة",
+   "fieldname": "faq_title_ar",
+   "fieldtype": "Data",
+   "label": "FAQ Title (Arabic)"
+  },
+  {
+   "fieldname": "faq",
+   "fieldtype": "Table",
+   "label": "FAQ (title = question, text = answer)",
+   "options": "SaaS Website Item"
+  },
+  {
+   "fieldname": "tab_links_tab",
+   "fieldtype": "Tab Break",
+   "label": "Header & Footer"
+  },
+  {
+   "fieldname": "links",
+   "fieldtype": "Table",
+   "label": "Links",
+   "options": "SaaS Website Link"
+  },
+  {
+   "fieldname": "footer_text_en",
+   "fieldtype": "Small Text",
+   "label": "Footer Text"
+  },
+  {
+   "fieldname": "footer_text_ar",
+   "fieldtype": "Small Text",
+   "label": "Footer Text (Arabic)"
+  },
+  {
+   "fieldname": "tab_seo_tab",
+   "fieldtype": "Tab Break",
+   "label": "SEO & Advanced"
+  },
+  {
+   "fieldname": "meta_description_en",
+   "fieldtype": "Small Text",
+   "label": "Search Description"
+  },
+  {
+   "fieldname": "meta_description_ar",
+   "fieldtype": "Small Text",
+   "label": "Search Description (Arabic)"
+  },
+  {
+   "fieldname": "custom_css",
+   "fieldtype": "Code",
+   "label": "Custom CSS",
+   "options": "CSS"
+  },
+  {
+   "description": "Inserted as-is on every portal page. Only paste code from sources you trust.",
+   "fieldname": "head_html",
+   "fieldtype": "Code",
+   "label": "Extra <head> HTML (analytics etc.)",
+   "options": "HTML"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-09 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS Hub",
+ "name": "SaaS Website",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "SaaS Admin",
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

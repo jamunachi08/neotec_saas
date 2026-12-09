@@ -14,6 +14,7 @@ required_apps = ["erpnext"]
 app_include_js = [
 	"/assets/neotec_saas/js/nsaas_desk.js",
 	"/assets/neotec_saas/js/fatoora_invoice_form.js",
+	"/assets/neotec_saas/js/nsaas_ai.js",
 ]
 
 after_install = "neotec_saas.install.after_install"
@@ -31,14 +32,23 @@ doc_events = {
 		"on_submit": "neotec_saas.fatoora.events.on_submit",
 		"before_cancel": "neotec_saas.fatoora.events.before_cancel",
 	},
-	"User": {"validate": "neotec_saas.saas_tenant.guard.check_user_limit"},
+	"User": {
+		"validate": [
+			"neotec_saas.saas_tenant.guard.check_user_limit",
+			"neotec_saas.saas_tenant.guard.apply_blocks_to_new_user",
+		],
+		"on_update": "neotec_saas.saas_tenant.isolation.on_user_update",
+	},
 	"Company": {"before_insert": "neotec_saas.saas_tenant.guard.check_company_limit"},
 	"*": {
 		"before_insert": [
 			"neotec_saas.saas_tenant.isolation.stamp",
 			"neotec_saas.saas_tenant.guard.block_if_read_only",
 		],
-		"validate": "neotec_saas.saas_tenant.guard.block_if_read_only",
+		"validate": [
+			"neotec_saas.saas_tenant.isolation.guard_update",
+			"neotec_saas.saas_tenant.guard.block_if_read_only",
+		],
 		"on_trash": "neotec_saas.saas_tenant.guard.block_if_read_only",
 	},
 }
@@ -52,7 +62,7 @@ scheduler_events = {
 		"* * * * *": ["neotec_saas.saas_hub.provisioning.tick"],
 		"*/10 * * * *": ["neotec_saas.fatoora.events.retry_pending"],
 	},
-	"hourly": ["neotec_saas.saas_hub.tasks.hourly"],
+	"hourly": ["neotec_saas.saas_hub.tasks.hourly", "neotec_saas.fatoora.events.alert_unsent"],
 	"daily": [
 		"neotec_saas.saas_hub.tasks.daily",
 		"neotec_saas.fatoora.onboarding.certificate_expiry_alerts",

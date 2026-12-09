@@ -11,6 +11,16 @@ def get_context(context):
 	context.require_mobile = s.require_mobile
 	context.default_tenancy = s.default_tenancy_mode or "Dedicated Database"
 	context.plans = public_plans()
+	context.business_types = [
+		{"value": v, "en": en, "ar": ar}
+		for v, en, ar in (
+			("Retail", "Retail", "تجزئة"), ("Wholesale & Distribution", "Wholesale & Distribution", "جملة وتوزيع"),
+			("Services", "Services", "خدمات"), ("Manufacturing", "Manufacturing", "تصنيع"),
+			("Construction & Contracting", "Construction & Contracting", "إنشاءات ومقاولات"),
+			("Restaurants & Cafes", "Restaurants & Cafes", "مطاعم ومقاهي"), ("Healthcare", "Healthcare", "رعاية صحية"),
+			("Education", "Education", "تعليم"), ("Other", "Other", "أخرى"),
+		)
+	]
 	context.has_customer = bool(
 		context.logged_in and frappe.db.exists("SaaS Customer", {"user": frappe.session.user})
 	)

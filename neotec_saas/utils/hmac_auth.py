@@ -13,23 +13,26 @@ from frappe import _
 WINDOW = 300  # seconds
 
 
-def _sig(secret: str, ts: str, nonce: str, body: str) -> str:
-	return hmac.new(secret.encode(), f"{ts}.{nonce}.{body}".encode(), hashlib.sha256).hexdigest()
+def _sig(secret: str, ts: str, nonce: str, body: str, path: str = "") -> str:
+	"""Signature covers time, nonce, endpoint path and body, so a captured call cannot be
+	replayed against a different endpoint."""
+	return hmac.new(secret.encode(), f"{ts}.{nonce}.{path}.{body}".encode(), hashlib.sha256).hexdigest()
 
 
 def signed_call(base_url: str, method: str, secret: str, payload: dict | None = None, timeout: int = 60) -> dict:
 	"""POST to <base_url>/api/method/<method> with an HMAC signature. Returns `message`."""
 	body = json.dumps(payload or {}, separators=(",", ":"), sort_keys=True, default=str)
 	ts, nonce = str(int(time.time())), frappe.generate_hash(length=16)
+	path = f"/api/method/{method}"
 	resp = requests.post(
-		f"{base_url.rstrip('/')}/api/method/{method}",
+		f"{base_url.rstrip('/')}{path}",
 		data=body,
 		headers={
 			"Content-Type": "application/json",
 			"Accept": "application/json",
 			"X-NSaaS-Timestamp": ts,
 			"X-NSaaS-Nonce": nonce,
-			"X-NSaaS-Signature": _sig(secret, ts, nonce, body),
+			"X-NSaaS-Signature": _sig(secret, ts, nonce, body, path),
 		},
 		timeout=timeout,
 	)
@@ -44,17 +47,18 @@ def signed_call(base_url: str, method: str, secret: str, payload: dict | None = 
 
 
 def site_secret() -> str:
-	secret = None
+	if frappe.conf.get("neotec_saas_secret"):
+		return frappe.conf.get("neotec_saas_secret")
 	try:
-		secret = frappe.get_single("SaaS Settings").get_password("tenant_secret", raise_exception=False)
+		return frappe.get_single("SaaS Settings").get_password("tenant_secret", raise_exception=False) or ""
 	except Exception:
-		secret = None
-	return secret or frappe.conf.get("neotec_saas_secret") or ""
+		return ""
 
 
-def verify_signed_request() -> dict:
-	"""Validate an incoming signed request on a tenant/pool site; returns the JSON payload."""
-	secret = site_secret()
+def verify_signed_request(secret: str | None = None) -> dict:
+	"""Validate an incoming signed request; returns the JSON payload. Tenant/pool sites use their
+	own secret; the control plane passes the calling tenant's secret explicitly."""
+	secret = secret or site_secret()
 	if not secret:
 		frappe.throw(_("This site is not linked to a control plane"), frappe.AuthenticationError)
 	req = frappe.request
@@ -64,7 +68,8 @@ def verify_signed_request() -> dict:
 	body = req.get_data(as_text=True) or ""
 	if not ts.isdigit() or abs(time.time() - int(ts)) > WINDOW:
 		frappe.throw(_("Request expired"), frappe.AuthenticationError)
-	if not hmac.compare_digest(_sig(secret, ts, nonce, body), sig):
+	path = (req.path or "").rstrip("/")
+	if not hmac.compare_digest(_sig(secret, ts, nonce, body, path), sig):
 		frappe.throw(_("Invalid signature"), frappe.AuthenticationError)
 	key = f"nsaas_nonce:{nonce}"
 	if frappe.cache.get_value(key):

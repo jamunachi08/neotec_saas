@@ -25,6 +25,8 @@ frappe.ui.form.on("SaaS Settings", {
 		if (role === "Control Plane") {
 			frm.add_custom_button(__("Open Signup Page"), () => window.open("/signup"));
 			frm.add_custom_button(__("Open Pricing Page"), () => window.open("/saas"));
+			frm.add_custom_button(__("Edit Website & Theme"), () => frappe.set_route("Form", "SaaS Website"));
+			frm.add_custom_button(__("Offers"), () => frappe.set_route("List", "SaaS Offer"));
 		}
 	},
 });

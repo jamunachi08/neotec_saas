@@ -1,0 +1,201 @@
+{
+ "actions": [],
+ "autoname": "field:offer_name",
+ "creation": "2026-12-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "offer_name",
+  "enabled",
+  "priority",
+  "column_break_1",
+  "valid_from",
+  "valid_till",
+  "max_redemptions",
+  "redemptions",
+  "section_break_1",
+  "discount_type",
+  "discount_value",
+  "billing_cycle",
+  "column_break_2",
+  "first_invoice_only",
+  "plans",
+  "section_break_2",
+  "badge_en",
+  "badge_ar",
+  "show_banner",
+  "column_break_3",
+  "banner_en",
+  "banner_ar"
+ ],
+ "fields": [
+  {
+   "fieldname": "offer_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Offer Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "description": "Higher wins when two offers give the same discount",
+   "fieldname": "priority",
+   "fieldtype": "Int",
+   "label": "Priority"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Valid From"
+  },
+  {
+   "fieldname": "valid_till",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Valid Till"
+  },
+  {
+   "fieldname": "max_redemptions",
+   "fieldtype": "Int",
+   "label": "Max Redemptions (0 = unlimited)"
+  },
+  {
+   "fieldname": "redemptions",
+   "fieldtype": "Int",
+   "label": "Redemptions",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Discount"
+  },
+  {
+   "default": "Percentage",
+   "fieldname": "discount_type",
+   "fieldtype": "Select",
+   "label": "Discount Type",
+   "options": "Percentage\nAmount\nFree Months\nExtra Free Days",
+   "reqd": 1
+  },
+  {
+   "description": "Percentage, SAR amount, number of free months (valued at the monthly price), or extra trial days for new signups",
+   "fieldname": "discount_value",
+   "fieldtype": "Float",
+   "label": "Discount Value",
+   "reqd": 1
+  },
+  {
+   "default": "Any",
+   "fieldname": "billing_cycle",
+   "fieldtype": "Select",
+   "label": "Applies To Billing",
+   "options": "Any\nMonthly\nYearly"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "first_invoice_only",
+   "fieldtype": "Check",
+   "label": "New Subscriptions Only"
+  },
+  {
+   "fieldname": "plans",
+   "fieldtype": "Table MultiSelect",
+   "label": "Plans (empty = all plans)",
+   "options": "SaaS Offer Plan"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Marketing"
+  },
+  {
+   "description": "e.g. Ramadan offer -30%",
+   "fieldname": "badge_en",
+   "fieldtype": "Data",
+   "label": "Badge On Plan Card"
+  },
+  {
+   "fieldname": "badge_ar",
+   "fieldtype": "Data",
+   "label": "Badge On Plan Card (Arabic)"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_banner",
+   "fieldtype": "Check",
+   "label": "Show In Website Announcement Bar"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "banner_en",
+   "fieldtype": "Small Text",
+   "label": "Banner Text"
+  },
+  {
+   "fieldname": "banner_ar",
+   "fieldtype": "Small Text",
+   "label": "Banner Text (Arabic)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-09 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS Hub",
+ "name": "SaaS Offer",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "SaaS Admin",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "offer_name",
+ "track_changes": 1
+}
