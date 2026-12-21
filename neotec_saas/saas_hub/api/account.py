@@ -61,7 +61,7 @@ def dashboard():
 		if g.provider != "Bank Transfer":
 			g.pop("bank_details", None)
 	from .signup import plans as public_plans
-	from neotec_saas.neotec_ai.gateway import credit_status
+	from neotec_saas.saas_ai.gateway import credit_status
 	from neotec_saas.saas_hub import catalog as cat_mod
 
 	cat = cat_mod.catalog()

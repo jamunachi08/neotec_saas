@@ -605,8 +605,8 @@ def save_member_for(tid, data: dict) -> dict:
 
 def suggest_access_for(tid, job_description: str) -> dict:
 	"""Neotec AI: map a plain-language job description to access profiles + limits (suggestion only)."""
-	from neotec_saas.neotec_ai.client import chat
-	from neotec_saas.neotec_ai.provider import parse_json
+	from neotec_saas.saas_ai.client import chat
+	from neotec_saas.saas_ai.provider import parse_json
 
 	job_description = (job_description or "").strip()[:600]
 	if len(job_description) < 4:

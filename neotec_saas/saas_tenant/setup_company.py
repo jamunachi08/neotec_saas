@@ -45,7 +45,7 @@ def _ai_seed(tid, payload, shared=False):
 		return
 	try:
 		_state(tid, "running", "Preparing starter items with Neotec AI")
-		from neotec_saas.neotec_ai.onboarding import seed
+		from neotec_saas.saas_ai.onboarding import seed
 
 		frappe.flags.nsaas_system = True
 		seed(payload, tenant_id=tid if shared else None)

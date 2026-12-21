@@ -1534,18 +1534,6 @@ msgstr ""
 msgid "Neotec AI"
 msgstr ""
 
-msgid "Neotec AI Agent"
-msgstr ""
-
-msgid "Neotec AI Agent Role"
-msgstr ""
-
-msgid "Neotec AI Knowledge"
-msgstr ""
-
-msgid "Neotec AI Log"
-msgstr ""
-
 msgid "Neotec AI credits: {0}"
 msgstr ""
 
@@ -2123,6 +2111,18 @@ msgid "SEO & Advanced"
 msgstr ""
 
 msgid "SaaS -> ERPNext posting failed for {0}"
+msgstr ""
+
+msgid "SaaS AI Agent"
+msgstr ""
+
+msgid "SaaS AI Agent Role"
+msgstr ""
+
+msgid "SaaS AI Knowledge"
+msgstr ""
+
+msgid "SaaS AI Log"
 msgstr ""
 
 msgid "SaaS AI Usage"

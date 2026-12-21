@@ -206,10 +206,10 @@ AGENTS = [
 
 
 def seed_ai_agents():
-	if not frappe.db.exists("DocType", "Neotec AI Agent") or frappe.db.count("Neotec AI Agent"):
+	if not frappe.db.exists("DocType", "SaaS AI Agent") or frappe.db.count("SaaS AI Agent"):
 		return
 	for a in AGENTS:
-		frappe.get_doc(dict(doctype="Neotec AI Agent", enabled=1, **a)).insert(ignore_permissions=True)
+		frappe.get_doc(dict(doctype="SaaS AI Agent", enabled=1, **a)).insert(ignore_permissions=True)
 
 
 # ------------------------------------------------------------------ v1.2 module catalog + access profiles

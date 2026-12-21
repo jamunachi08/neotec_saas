@@ -1536,18 +1536,6 @@ msgstr "تتطلب هذه الوحدات"
 msgid "Neotec AI"
 msgstr "Neotec AI"
 
-msgid "Neotec AI Agent"
-msgstr "مساعد Neotec AI"
-
-msgid "Neotec AI Agent Role"
-msgstr "دور مساعد Neotec AI"
-
-msgid "Neotec AI Knowledge"
-msgstr "معرفة Neotec AI"
-
-msgid "Neotec AI Log"
-msgstr "سجل Neotec AI"
-
 msgid "Neotec AI credits: {0}"
 msgstr "رصيد Neotec AI: {0}"
 
@@ -2126,6 +2114,18 @@ msgstr "محركات البحث ومتقدم"
 
 msgid "SaaS -> ERPNext posting failed for {0}"
 msgstr "فشل ترحيل {0} من المنصة إلى ERPNext"
+
+msgid "SaaS AI Agent"
+msgstr "مساعد Neotec AI"
+
+msgid "SaaS AI Agent Role"
+msgstr "دور مساعد Neotec AI"
+
+msgid "SaaS AI Knowledge"
+msgstr "معرفة Neotec AI"
+
+msgid "SaaS AI Log"
+msgstr "سجل Neotec AI"
 
 msgid "SaaS AI Usage"
 msgstr "استخدام الذكاء الاصطناعي"

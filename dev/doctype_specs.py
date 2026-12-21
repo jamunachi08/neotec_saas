@@ -926,10 +926,10 @@ SPECS = [
 			F("from_extra", "Int", "Taken From Purchased Credits"),
 		],
 	),
-	dict(name="Neotec AI Agent Role", module="Neotec AI", istable=1, permissions=[],
+	dict(name="SaaS AI Agent Role", module="SaaS AI", istable=1, permissions=[],
 		fields=[F("role", "Link", "Role", "Role", reqd=1, in_list_view=1)]),
 	dict(
-		name="Neotec AI Agent", module="Neotec AI", autoname="field:agent_name", title_field="agent_name", track_changes=1,
+		name="SaaS AI Agent", module="SaaS AI", autoname="field:agent_name", title_field="agent_name", track_changes=1,
 		permissions=perms("System Manager", read_only=("All",)),
 		fields=[
 			F("agent_name", "Data", "Agent Name", reqd=1, unique=1, in_list_view=1),
@@ -940,7 +940,7 @@ SPECS = [
 			C(),
 			F("description", "Small Text", "What It Does"),
 			F("description_ar", "Small Text", "What It Does (Arabic)"),
-			F("roles", "Table MultiSelect", "Available To Roles (empty = everyone)", "Neotec AI Agent Role"),
+			F("roles", "Table MultiSelect", "Available To Roles (empty = everyone)", "SaaS AI Agent Role"),
 			S("Behaviour"),
 			F("instructions", "Text", "Instructions", description="Written like a briefing for a new colleague: tone, what to focus on, what never to do"),
 			F("tools", "Small Text", "Tools",
@@ -953,22 +953,22 @@ SPECS = [
 		],
 	),
 	dict(
-		name="Neotec AI Knowledge", module="Neotec AI", autoname="hash", title_field="title",
+		name="SaaS AI Knowledge", module="SaaS AI", autoname="hash", title_field="title",
 		permissions=perms("System Manager", read_only=("All",)),
 		fields=[
 			F("title", "Data", "Title", reqd=1, in_list_view=1),
-			F("agent", "Link", "Only For Agent (empty = all)", "Neotec AI Agent", in_list_view=1),
+			F("agent", "Link", "Only For Agent (empty = all)", "SaaS AI Agent", in_list_view=1),
 			F("enabled", "Check", "Enabled", default="1"),
 			F("content", "Text Editor", "Content", reqd=1,
 				description="Policies, price rules, FAQs, procedures. Agents quote this when it is relevant."),
 		],
 	),
 	dict(
-		name="Neotec AI Log", module="Neotec AI", autoname="hash",
+		name="SaaS AI Log", module="SaaS AI", autoname="hash",
 		permissions=perms("System Manager", write=False, create=False, delete=True),
 		fields=[
 			F("user", "Link", "User", "User", in_list_view=1),
-			F("agent", "Link", "Agent", "Neotec AI Agent", in_list_view=1),
+			F("agent", "Link", "Agent", "SaaS AI Agent", in_list_view=1),
 			F("feature", "Data", "Feature", in_list_view=1),
 			F("credits", "Int", "Credits", in_list_view=1),
 			C(),

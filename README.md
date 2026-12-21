@@ -1,4 +1,4 @@
-# Neotec SaaS Hub (`neotec_saas`) v1.2.1
+# Neotec SaaS Hub (`neotec_saas`) v1.2.2
 
 Self-service SaaS for ERPNext in KSA/GCC. A customer signs up on the web, verifies their email,
 names a company, pays (card / mada / Apple Pay / STC Pay through Moyasar, Tap, PayTabs or HyperPay,
@@ -79,12 +79,12 @@ Adding strings: wrap them in `_()` / `__()`, add the Arabic line to `dev/ar.tsv`
 - **Gateway on the control plane**: tenants call it signed with their secret; it holds the provider key (Gemini,
   OpenAI, Anthropic's OpenAI-compatible endpoint, OpenRouter, or your own NeotecAI/vLLM server) and meters credits
   per plan (monthly allowance + purchased packs). Other Neotec apps on a site use the same layer:
-  `from neotec_saas.neotec_ai.client import chat`.
-- **Agents** (Neotec AI Agent): Business Copilot, Sales Assistant, VAT & ZATCA Accountant, Purchasing Clerk - each with
-  instructions, tools, roles, draft permissions and starter questions; company knowledge in Neotec AI Knowledge.
+  `from neotec_saas.saas_ai.client import chat`.
+- **Agents** (SaaS AI Agent): Business Copilot, Sales Assistant, VAT & ZATCA Accountant, Purchasing Clerk - each with
+  instructions, tools, roles, draft permissions and starter questions; company knowledge in SaaS AI Knowledge.
 - **Copilot panel** on every desk screen (Ctrl+Shift+A): answers from live data with the user's own permissions;
   prepares drafts that are saved only when the user clicks Create; every question, tool call and draft is logged
-  in Neotec AI Log.
+  in SaaS AI Log.
 - **Document AI**: scan a supplier invoice (photo or text PDF) into a draft Purchase Invoice, with VAT-number and
   total checks.
 - **AI actions** on forms: summarise, product descriptions (EN+AR), customer/supplier emails, next step, payment reminders.
@@ -122,6 +122,7 @@ credit for the referrer on first payment); back-office Grant Free Days; one self
 
 ## Changelog
 
+- **1.2.2** Installs next to the neotec_ai app. The built-in AI moved from module "Neotec AI" to "SaaS AI" (package `neotec_saas.saas_ai`; DocTypes SaaS AI Agent, SaaS AI Agent Role, SaaS AI Knowledge, SaaS AI Log), because "Neotec AI" and "Neotec AI Log" belong to neotec_ai and made install fail with `No module named 'neotec_ai.neotec_ai.doctype.neotec_ai_knowledge'`. Sites already on 1.1.0-1.2.1 keep their agents, knowledge and logs: a pre-sync patch renames the tables in place.
 - **1.2.1** /saas and /signup no longer show a lasting 404 after a site is switched to Control Plane: switching role clears Frappe's website cache (and seeds the module catalog and access profiles), and on other roles these pages redirect home instead of returning 404.
 - **1.2.0** Users, modules and access (see above): module catalog, seat purchases, access profiles, team members.
 - **1.1.0** Neotec AI layer and free-days features (see above); landing page AI section; account page AI credits,

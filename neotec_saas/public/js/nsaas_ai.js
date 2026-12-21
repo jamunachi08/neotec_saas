@@ -61,7 +61,7 @@
 	}
 
 	function loadAgents() {
-		frappe.call("neotec_saas.neotec_ai.copilot.agents").then((r) => {
+		frappe.call("neotec_saas.saas_ai.copilot.agents").then((r) => {
 			agents = (r.message && r.message.agents) || [];
 			const $s = $panel.find(".nai-agent").empty();
 			agents.forEach((a) => $s.append(`<option value="${esc(a.name)}" ${a.default ? "selected" : ""}>${esc(a.icon)} ${esc(a.label)}</option>`));
@@ -93,7 +93,7 @@
 		add("user", esc(q));
 		const $wait = add("assistant", `<p>${__("Thinking…")}</p>`);
 		const ctx = cur_frm && !cur_frm.is_new() && frappe.get_route()[0] === "Form" ? { context_doctype: cur_frm.doctype, context_name: cur_frm.doc.name } : {};
-		frappe.call({ method: "neotec_saas.neotec_ai.copilot.ask", args: { question: q, agent: current().name, history: JSON.stringify(history), ...ctx } })
+		frappe.call({ method: "neotec_saas.saas_ai.copilot.ask", args: { question: q, agent: current().name, history: JSON.stringify(history), ...ctx } })
 			.then((r) => {
 				const m = r.message || {};
 				$wait.html(md(m.answer || __("No answer")));
@@ -103,7 +103,7 @@
 						<button class="btn btn-xs btn-primary" style="margin-top:6px">${__("Create draft")}</button></div>`).appendTo($wait);
 					$card.find("button").on("click", function () {
 						$(this).prop("disabled", true);
-						frappe.call({ method: "neotec_saas.neotec_ai.tools.confirm_draft", args: { proposal_id: p.id } })
+						frappe.call({ method: "neotec_saas.saas_ai.tools.confirm_draft", args: { proposal_id: p.id } })
 							.then((x) => { $card.find("button").replaceWith(`<a href="${x.message.route}">${__("Open")} ${esc(x.message.name)} →</a>`); })
 							.catch(() => $(this).prop("disabled", false));
 					});
@@ -122,7 +122,7 @@
 			restrictions: { allowed_file_types: [".pdf", ".png", ".jpg", ".jpeg", ".webp"] },
 			make_attachments_public: false,
 			on_success(file) {
-				frappe.call({ method: "neotec_saas.neotec_ai.document.scan_purchase_invoice", args: { file_url: file.file_url }, freeze: true, freeze_message: __("Reading the invoice…") })
+				frappe.call({ method: "neotec_saas.saas_ai.document.scan_purchase_invoice", args: { file_url: file.file_url }, freeze: true, freeze_message: __("Reading the invoice…") })
 					.then((r) => reviewScan(r.message, file.file_url));
 			},
 		});
@@ -153,7 +153,7 @@
 			primary_action_label: __("Create draft Purchase Invoice"),
 			primary_action(v) {
 				const data = Object.assign({}, d0, { invoice_number: v.bill_no });
-				frappe.call({ method: "neotec_saas.neotec_ai.document.create_purchase_invoice",
+				frappe.call({ method: "neotec_saas.saas_ai.document.create_purchase_invoice",
 					args: { data: JSON.stringify(data), supplier: v.supplier, company: v.company, items: JSON.stringify(v.items), file_url }, freeze: true })
 					.then((r) => { d.hide(); frappe.set_route("Form", "Purchase Invoice", r.message.name); });
 			},
@@ -166,13 +166,13 @@
 	// ---------------------------------------------------------------- AI actions on forms
 	const actionCache = {};
 	const getActions = (dt) => actionCache[dt] ? Promise.resolve(actionCache[dt])
-		: frappe.call({ method: "neotec_saas.neotec_ai.actions.available", args: { doctype: dt } }).then((r) => (actionCache[dt] = r.message || []));
+		: frappe.call({ method: "neotec_saas.saas_ai.actions.available", args: { doctype: dt } }).then((r) => (actionCache[dt] = r.message || []));
 	$(document).on("form-refresh", (e, frm) => {
 		if (!frappe.boot.nsaas_ai || !frm || frm.is_new()) return;
 		getActions(frm.doctype).then((list) => {
 			(list || []).forEach((a) =>
 				frm.add_custom_button(a.label, () =>
-					frappe.call({ method: "neotec_saas.neotec_ai.actions.run", args: { action: a.action, doctype: frm.doctype, name: frm.doc.name }, freeze: true, freeze_message: __("Neotec AI is writing…") })
+					frappe.call({ method: "neotec_saas.saas_ai.actions.run", args: { action: a.action, doctype: frm.doctype, name: frm.doc.name }, freeze: true, freeze_message: __("Neotec AI is writing…") })
 						.then((x) => {
 							const res = x.message || {};
 							const d = new frappe.ui.Dialog({

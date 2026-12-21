@@ -9,7 +9,7 @@ def _role():
 def daily():
 	role = _role()
 	try:
-		from neotec_saas.neotec_ai.digest import send_daily
+		from neotec_saas.saas_ai.digest import send_daily
 
 		send_daily()
 	except Exception:
