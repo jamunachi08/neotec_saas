@@ -1,4 +1,7 @@
 [pre_model_sync]
-neotec_saas.patches.v1_2_2.rename_ai_module
+neotec_saas.patches.v1_3_0.rename_ai_module
 
 [post_model_sync]
+neotec_saas.patches.v1_3_0.drop_old_fatoora_module
+neotec_saas.patches.fatoora.vat_account_types
+neotec_saas.patches.fatoora.repair_damaged_xml

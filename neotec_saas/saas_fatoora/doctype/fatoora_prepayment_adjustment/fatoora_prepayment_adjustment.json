@@ -1,0 +1,107 @@
+{
+ "actions": [],
+ "creation": "2026-12-09 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "prepayment_invoice",
+  "taxable_amount",
+  "tax_amount",
+  "tax_category",
+  "tax_percent",
+  "remaining_amount",
+  "exemption_code",
+  "prepayment_uuid",
+  "prepayment_date",
+  "prepayment_time"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "prepayment_invoice",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Advance (386) Invoice",
+   "options": "Sales Invoice",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "taxable_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount Deducted (excl. VAT)",
+   "options": "currency"
+  },
+  {
+   "columns": 2,
+   "fieldname": "tax_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "VAT Deducted",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "tax_category",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "VAT Category",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "tax_percent",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "VAT %",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "remaining_amount",
+   "fieldtype": "Currency",
+   "label": "Remaining Before This Invoice",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "exemption_code",
+   "fieldtype": "Data",
+   "label": "Exemption Reason",
+   "read_only": 1
+  },
+  {
+   "fieldname": "prepayment_uuid",
+   "fieldtype": "Data",
+   "label": "UUID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "prepayment_date",
+   "fieldtype": "Date",
+   "label": "Issue Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "prepayment_time",
+   "fieldtype": "Time",
+   "label": "Issue Time",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-09 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS Fatoora",
+ "name": "Fatoora Prepayment Adjustment",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

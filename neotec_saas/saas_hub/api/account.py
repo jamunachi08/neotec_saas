@@ -206,7 +206,7 @@ def invoice_print(invoice: str):
 	cust = current_customer()
 	inv = _own("SaaS Invoice", invoice, cust)
 	s = frappe.get_cached_doc("SaaS Settings")
-	from neotec_saas.fatoora.utils import qr_image
+	from neotec_saas.saas_fatoora.utils import qr_image
 
 	return frappe.render_template(
 		"templates/includes/saas_invoice.html",

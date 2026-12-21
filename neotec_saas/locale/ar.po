@@ -1,16 +1,52 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: neotec_saas 1.1.0\n"
+"Project-Id-Version: neotec_saas 1.3.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: ar\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
+msgid "(not chosen on the customer yet)"
+msgstr "(لم يُحدد في العميل بعد)"
+
+msgid ", due {0}"
+msgstr "، تستحق في {0}"
+
+msgid "0% VAT without a ZATCA exemption reason: invoices will ask for one"
+msgstr "ضريبة 0% بدون سبب إعفاء لزاتكا: ستطلب الفواتير تحديده"
+
+msgid "0% purchases with no ZATCA category - fix the tax template or item"
+msgstr "مشتريات بنسبة 0% بدون فئة ضريبية - صحّح قالب الضريبة أو الصنف"
+
+msgid "0% sales with no ZATCA category - fix the tax template or item"
+msgstr "مبيعات بنسبة 0% بدون فئة ضريبية - صحّح قالب الضريبة أو الصنف"
+
 msgid "1100 = Standard + Simplified, 1000 = Standard (B2B) only, 0100 = Simplified (B2C) only"
 msgstr "1100 = قياسية + مبسطة، 1000 = قياسية (بين المنشآت) فقط، 0100 = مبسطة (للمستهلكين) فقط"
 
+msgid "15%, 15% inclusive, zero rated exports, transport, medicines, metals, education, healthcare, military, exempt and out of scope"
+msgstr "15%، و15% شاملة، والصادرات الخاضعة لنسبة صفر، والنقل، والأدوية، والمعادن، والتعليم، والصحة، والعسكرية، والمعفاة، وخارج النطاق"
+
+msgid "700 number must be exactly 10 digits starting with 7"
+msgstr "الرقم 700 يجب أن يكون 10 أرقام بالضبط ويبدأ بـ 7"
+
+msgid "95% of calls faster than"
+msgstr "95% من الطلبات أسرع من"
+
+msgid "A Saudi address needs the national address for ZATCA: {0}."
+msgstr "العنوان السعودي يحتاج إلى العنوان الوطني للهيئة: {0}."
+
+msgid "A ZATCA credit or debit note must reference the original invoice. Set Return Against, or add it under Original Invoices."
+msgstr "يجب أن يشير إشعار الدائن أو المدين إلى الفاتورة الأصلية. حدّد \"مرتجع مقابل\" أو أضفها في الفواتير الأصلية."
+
 msgid "A ZATCA standard (B2B) invoice needs the buyer's {0}. Complete the customer and address, or set Invoice Type to Simplified."
 msgstr "الفاتورة الضريبية القياسية (بين المنشآت) تتطلب من بيانات المشتري: {0}. أكمل بيانات العميل والعنوان، أو اجعل نوع الفاتورة مبسطة."
+
+msgid "A credit note cannot be an advance payment invoice"
+msgstr "لا يمكن أن يكون إشعار الدائن فاتورة دفعة مقدمة"
+
+msgid "A foreign customer needs its tax number in Tax ID, or an ID in ZATCA Buyer ID Number"
+msgstr "العميل الأجنبي يحتاج رقمه الضريبي في Tax ID أو معرّفاً في رقم معرّف المشتري"
 
 msgid "A module cannot depend on itself"
 msgstr "لا يمكن أن تعتمد الوحدة على نفسها"
@@ -23,6 +59,27 @@ msgstr "توجد صلاحية بهذا الاسم مسبقاً"
 
 msgid "A reminder is sent 30 days before"
 msgstr "يُرسل تذكير قبل 30 يوماً"
+
+msgid "A reverse charge purchase cannot be self-billed. Self-billing is for VAT-registered suppliers in the Kingdom."
+msgstr "لا يمكن أن تكون مشتريات الاحتساب العكسي فوترة ذاتية. الفوترة الذاتية للموردين المسجلين في ضريبة القيمة المضافة داخل المملكة."
+
+msgid "A self-billed credit note must reference the original self-billed invoice (Return Against)"
+msgstr "يجب أن يشير إشعار الدائن ذو الفوترة الذاتية إلى الفاتورة الأصلية (مرتجع مقابل)"
+
+msgid "A self-billed invoice needs a ZATCA device for {0}"
+msgstr "تحتاج فاتورة الفوترة الذاتية إلى جهاز هيئة لـ {0}"
+
+msgid "A self-billed invoice needs the supplier's {0}. Complete the supplier and its address."
+msgstr "تحتاج فاتورة الفوترة الذاتية إلى {0} للمورد. أكمل بيانات المورد وعنوانه."
+
+msgid "A self-billing supplier needs its commercial registration (10 digits): ZATCA requires the seller's ID."
+msgstr "مورد الفوترة الذاتية يحتاج إلى السجل التجاري (10 أرقام): الهيئة تشترط معرّف البائع."
+
+msgid "A standard (B2B) invoice needs the customer's address"
+msgstr "الفاتورة الضريبية (B2B) تحتاج إلى عنوان العميل"
+
+msgid "A summary invoice needs the Supply Date and the Supply End Date"
+msgstr "تحتاج الفاتورة الملخصة إلى تاريخ التوريد وتاريخ انتهاء التوريد"
 
 msgid "AI"
 msgstr "الذكاء الاصطناعي"
@@ -51,8 +108,14 @@ msgstr "الرصيد المتبقي للذكاء الاصطناعي: {0}"
 msgid "AI is available while your subscription is active."
 msgstr "الذكاء الاصطناعي متاح أثناء سريان اشتراكك."
 
+msgid "API Calls"
+msgstr "طلبات الواجهة"
+
 msgid "API Key"
 msgstr "مفتاح API"
+
+msgid "API Log"
+msgstr "سجل الواجهة البرمجية"
 
 msgid "API Methods (override only if Frappe Cloud renames them)"
 msgstr "دوال API (غيّرها فقط إذا أعادت Frappe Cloud تسميتها)"
@@ -69,8 +132,23 @@ msgstr "اللون الثانوي"
 msgid "Accept New Tenants"
 msgstr "قبول مستأجرين جدد"
 
+msgid "Accepted"
+msgstr "مقبولة"
+
+msgid "Accepted On"
+msgstr "تاريخ القبول"
+
 msgid "Accepted by ZATCA"
 msgstr "مقبولة لدى الهيئة"
+
+msgid "Accepted by ZATCA ({0})"
+msgstr "قبلتها الهيئة ({0})"
+
+msgid "Accepted by ZATCA with {0} warning(s): {1}"
+msgstr "قبلتها الهيئة مع {0} تحذير: {1}"
+
+msgid "Accepted with warnings"
+msgstr "مقبولة بتحذيرات"
 
 msgid "Accepted with warnings - review the response"
 msgstr "مقبولة مع تحذيرات - راجع رد الهيئة"
@@ -93,6 +171,9 @@ msgstr "ملفات الصلاحيات"
 msgid "Access ended on {0}"
 msgstr "انتهت الصلاحية في {0}"
 
+msgid "Account"
+msgstr "الحساب"
+
 msgid "Account Owner"
 msgstr "مالك الحساب"
 
@@ -101,6 +182,12 @@ msgstr "الحساب موقوف. تواصل مع الدعم."
 
 msgid "Account exists"
 msgstr "الحساب موجود"
+
+msgid "Account {0} does not belong to {1}"
+msgstr "الحساب {0} لا يتبع {1}"
+
+msgid "Accounts Settings rounds tax row-wise. ZATCA rounds VAT once on the total, so printed VAT can differ from the e-invoice. Untick it."
+msgstr "إعدادات الحسابات تقرّب الضريبة لكل سطر. الهيئة تقرّب الضريبة مرة واحدة على الإجمالي، لذا قد تختلف الضريبة المطبوعة عن الفاتورة الإلكترونية. ألغِ هذا الخيار."
 
 msgid "Activate Site"
 msgstr "تفعيل الموقع"
@@ -120,6 +207,9 @@ msgstr "أضف بنداً واحداً على الأقل"
 msgid "Add at least one role"
 msgstr "أضف دوراً واحداً على الأقل"
 
+msgid "Add the advance item {0} with a negative amount of {1} (excl. VAT) to the items so the invoice total matches the deduction. Currently {2}."
+msgstr "أضف صنف الدفعة المقدمة {0} بمبلغ سالب {1} (غير شامل الضريبة) إلى الأصناف ليتطابق إجمالي الفاتورة مع الخصم. الحالي {2}."
+
 msgid "Add-on"
 msgstr "إضافة"
 
@@ -138,11 +228,26 @@ msgstr "تُضاف تلقائياً عند اختيار هذه الوحدة"
 msgid "Additional No"
 msgstr "الرقم الإضافي"
 
+msgid "Additional No (4 digits)"
+msgstr "الرقم الإضافي (4 أرقام)"
+
+msgid "Additional No (ZATCA)"
+msgstr "الرقم الإضافي (الهيئة)"
+
 msgid "Additional companies are created from your account page."
 msgstr "تُنشأ الشركات الإضافية من صفحة حسابك."
 
+msgid "Additional number"
+msgstr "الرقم الإضافي"
+
+msgid "Additional number must be exactly 4 digits (from the national address)."
+msgstr "يجب أن يكون الرقم الإضافي 4 أرقام بالضبط (من العنوان الوطني)."
+
 msgid "Adjust Wallet"
 msgstr "تعديل المحفظة"
+
+msgid "Adjustment (SAR)"
+msgstr "التعديلات (ريال)"
 
 msgid "Admin Email"
 msgstr "بريد المسؤول"
@@ -156,6 +261,57 @@ msgstr "المستخدم المسؤول"
 msgid "Administrator"
 msgstr "مدير النظام"
 
+msgid "Advance"
+msgstr "الدفعة المقدمة"
+
+msgid "Advance (386) Invoice"
+msgstr "فاتورة الدفعة المقدمة (386)"
+
+msgid "Advance Payment Invoice (386)"
+msgstr "فاتورة دفعة مقدمة (386)"
+
+msgid "Advance Payment Item"
+msgstr "صنف الدفعة المقدمة"
+
+msgid "Advance Payments Deducted"
+msgstr "الدفعات المقدمة المخصومة"
+
+msgid "Advance invoice {0} belongs to another company or customer"
+msgstr "فاتورة الدفعة المقدمة {0} تخص شركة أو عميلاً آخر"
+
+msgid "Advance invoice {0} has more than one VAT category; deduct it in separate advance invoices per category"
+msgstr "فاتورة الدفعة المقدمة {0} بها أكثر من فئة ضريبية؛ استخدم فاتورة دفعة مقدمة منفصلة لكل فئة"
+
+msgid "Advance invoice {0} is in {1}; this invoice is in {2}"
+msgstr "فاتورة الدفعة المقدمة {0} بعملة {1}؛ وهذه الفاتورة بعملة {2}"
+
+msgid "Advance invoice {0} is listed twice"
+msgstr "فاتورة الدفعة المقدمة {0} مدرجة مرتين"
+
+msgid "Advance invoice {0} is not yet accepted by ZATCA ({1})"
+msgstr "فاتورة الدفعة المقدمة {0} لم تقبلها الهيئة بعد ({1})"
+
+msgid "Advance invoice {0}: you can deduct up to {1} (excl. VAT)"
+msgstr "فاتورة الدفعة المقدمة {0}: يمكنك خصم حتى {1} (غير شامل الضريبة)"
+
+msgid "Advance payment (386)"
+msgstr "دفعة مقدمة (386)"
+
+msgid "Advance payment invoices exist but no Advance Payment Item is set in Fatoora Settings"
+msgstr "توجد فواتير دفعات مقدمة ولكن لم يُحدد صنف الدفعة المقدمة في إعدادات فاتورة"
+
+msgid "Advance payment {0}"
+msgstr "دفعة مقدمة {0}"
+
+msgid "Advance payments can only be deducted on a Sales Invoice"
+msgstr "لا يمكن خصم الدفعات المقدمة إلا في فاتورة المبيعات"
+
+msgid "After each save of a draft invoice, run the ZATCA check and show the result on the form. Nothing is sent."
+msgstr "بعد كل حفظ لمسودة فاتورة، يُشغَّل فحص الهيئة وتظهر النتيجة في النموذج. لا يُرسل شيء."
+
+msgid "Age (hours)"
+msgstr "العمر (ساعات)"
+
 msgid "Agent"
 msgstr "المساعد"
 
@@ -164,6 +320,18 @@ msgstr "اسم المساعد"
 
 msgid "Agent Name (Arabic)"
 msgstr "اسم المساعد (عربي)"
+
+msgid "Alert Immediately On Rejection"
+msgstr "تنبيه فوري عند الرفض"
+
+msgid "Alert When Not Accepted After (hours)"
+msgstr "التنبيه إذا لم تُقبل بعد (ساعات)"
+
+msgid "Alerts"
+msgstr "التنبيهات"
+
+msgid "All ZATCA Errors And Warnings"
+msgstr "جميع أخطاء وتحذيرات الهيئة"
 
 msgid "All users in use"
 msgstr "جميع المستخدمين مستخدَمون"
@@ -177,6 +345,12 @@ msgstr "جميع مستخدمي باقتك مستخدَمون. تم حفظ هذ�
 msgid "All {0} users of your plan are in use. Buy more users from your account page and they are activated at once: {1}"
 msgstr "جميع مستخدمي باقتك ({0}) مستخدَمون. اشترِ مستخدمين إضافيين من صفحة حسابك ويتم تفعيلهم فوراً: {1}"
 
+msgid "Allow Credit Notes For Invoices Outside ERPNext"
+msgstr "السماح بإشعارات دائنة لفواتير خارج النظام"
+
+msgid "Allow Profit Margin Scheme Invoices (not sent to ZATCA)"
+msgstr "السماح بفواتير نظام هامش الربح (لا تُرسل للهيئة)"
+
 msgid "Allow Self Signup"
 msgstr "السماح بالتسجيل الذاتي"
 
@@ -189,14 +363,29 @@ msgstr "نوع الاستضافة المسموح"
 msgid "Already taken"
 msgstr "محجوز مسبقاً"
 
+msgid "Already there, unchanged"
+msgstr "موجودة مسبقاً، دون تغيير"
+
 msgid "Already verified. Please log in."
 msgstr "تم التحقق مسبقاً. يرجى تسجيل الدخول."
+
+msgid "Also Show Waiting And Rejected"
+msgstr "عرض المعلقة والمرفوضة أيضاً"
 
 msgid "Amount"
 msgstr "المبلغ"
 
+msgid "Amount (SAR)"
+msgstr "المبلغ (ريال)"
+
 msgid "Amount (negative to debit)"
 msgstr "المبلغ (بالسالب للخصم)"
+
+msgid "Amount Deducted (excl. VAT)"
+msgstr "المبلغ المخصوم (غير شامل الضريبة)"
+
+msgid "Amount Due Now"
+msgstr "المبلغ المستحق الآن"
 
 msgid "Amount cannot be zero"
 msgstr "لا يمكن أن يكون المبلغ صفراً"
@@ -204,8 +393,17 @@ msgstr "لا يمكن أن يكون المبلغ صفراً"
 msgid "An ERPNext role name, e.g. Accounts User"
 msgstr "اسم دور في ERPNext، مثل Accounts User"
 
+msgid "An advance payment invoice cannot deduct another advance"
+msgstr "لا يمكن لفاتورة دفعة مقدمة أن تخصم دفعة مقدمة أخرى"
+
 msgid "An emoji or short symbol"
 msgstr "رمز تعبيري أو رمز قصير"
+
+msgid "An export invoice must be a standard (B2B) invoice"
+msgstr "يجب أن تكون فاتورة التصدير فاتورة ضريبية قياسية"
+
+msgid "An invoice from the customs authority cannot be self-billed"
+msgstr "لا يمكن أن تكون فاتورة الجمارك فوترة ذاتية"
 
 msgid "Announcement"
 msgstr "الإعلان"
@@ -218,6 +416,15 @@ msgstr "شريط الإعلانات"
 
 msgid "Announcement Link"
 msgstr "رابط الإعلان"
+
+msgid "Another ZATCA app is installed on this site: {0}. Make sure only one app sends each company's invoices to ZATCA."
+msgstr "يوجد تطبيق زاتكا آخر مثبت على هذا الموقع: {0}. تأكد أن تطبيقاً واحداً فقط يرسل فواتير كل شركة إلى زاتكا."
+
+msgid "Another device for the same {0} has no cashiers listed. List the cashiers on each device so every invoice goes to the right one."
+msgstr "جهاز آخر لنفس {0} بدون كاشيرات. حدّد الكاشيرات في كل جهاز لتذهب كل فاتورة إلى الجهاز الصحيح."
+
+msgid "Another e-invoicing app is installed: {0}. Neotec Fatoora ignores its fields and QR, but it may still add its own QR or checks to invoices. Turn off its ZATCA features or uninstall it."
+msgstr "يوجد تطبيق فوترة إلكترونية آخر مثبت: {0}. يتجاهل Neotec Fatoora حقوله ورمز QR الخاص به، لكنه قد يضيف رمز QR أو فحوصات خاصة به إلى الفواتير. أوقف ميزات الهيئة فيه أو أزل تثبيته."
 
 msgid "Answer"
 msgstr "الإجابة"
@@ -234,11 +441,17 @@ msgstr "التطبيقات على المواقع المستقلة"
 msgid "Arabic"
 msgstr "العربية"
 
+msgid "Arabic If Available"
+msgstr "العربية إن وجدت"
+
 msgid "Archive Site"
 msgstr "أرشفة الموقع"
 
 msgid "Archived"
 msgstr "مؤرشف"
+
+msgid "As Entered"
+msgstr "كما أُدخل"
 
 msgid "Ask"
 msgstr "اسأل"
@@ -267,6 +480,24 @@ msgstr "التجديد التلقائي"
 msgid "Available To Roles (empty = everyone)"
 msgstr "متاح للأدوار (فارغ = الجميع)"
 
+msgid "Average response"
+msgstr "متوسط الاستجابة"
+
+msgid "B2B invoices not cleared"
+msgstr "فواتير B2B غير المعتمدة"
+
+msgid "B2C 24-hour reporting deadline"
+msgstr "مهلة الإبلاغ 24 ساعة لفواتير B2C"
+
+msgid "Background Sending Last Ran"
+msgstr "آخر تشغيل للإرسال في الخلفية"
+
+msgid "Background sending has never run on this site. Check that the scheduler and background workers are running, or click 'Send to ZATCA again'."
+msgstr "لم يعمل الإرسال في الخلفية على هذا الموقع أبداً. تأكد من تشغيل المجدول والعمليات الخلفية، أو اضغط \"إرسال إلى الهيئة مجدداً\"."
+
+msgid "Background sending last ran {0} minutes ago, so the site's scheduler or workers seem stopped. Check them, or click 'Send to ZATCA again'."
+msgstr "آخر تشغيل للإرسال في الخلفية قبل {0} دقيقة، ويبدو أن المجدول أو العمليات الخلفية متوقفة. افحصها أو اضغط \"إرسال إلى الهيئة مجدداً\"."
+
 msgid "Badge On Plan Card"
 msgstr "الشارة على بطاقة الباقة"
 
@@ -281,6 +512,9 @@ msgstr "الشارات بالعربية (شارة في كل سطر)"
 
 msgid "Balance After"
 msgstr "الرصيد بعد العملية"
+
+msgid "Bank Account On Printed Invoice"
+msgstr "الحساب البنكي على الفاتورة المطبوعة"
 
 msgid "Bank Card"
 msgstr "بطاقة بنكية"
@@ -299,6 +533,9 @@ msgstr "نص الإعلان (عربي)"
 
 msgid "Base URL"
 msgstr "الرابط الأساسي"
+
+msgid "Batches go out every 10 minutes, always well inside the 24-hour limit. Standard invoices are always cleared on submit."
+msgstr "تُرسل الدفعات كل 10 دقائق، ضمن مهلة 24 ساعة دائماً. الفواتير القياسية تُعتمد دائماً عند الترحيل."
 
 msgid "Behaviour"
 msgstr "السلوك"
@@ -324,6 +561,9 @@ msgstr "دورة الفوترة"
 msgid "Block Conflicting Access Profiles"
 msgstr "منع ملفات الصلاحيات المتعارضة"
 
+msgid "Block On Errors"
+msgstr "منع عند وجود أخطاء"
+
 msgid "Block Submit If Clearance Fails"
 msgstr "منع الاعتماد إذا فشل التخليص"
 
@@ -333,8 +573,26 @@ msgstr "موقوف"
 msgid "Both"
 msgstr "كلاهما"
 
+msgid "Box"
+msgstr "الخانة"
+
+msgid "Box 1 VAT includes reverse charge VAT"
+msgstr "ضريبة الخانة 1 تشمل ضريبة الاحتساب العكسي"
+
+msgid "Box 14 only accepts corrections between SAR -5,000 and 5,000. Larger errors need a corrected return."
+msgstr "الخانة 14 تقبل تصحيحات بين -5,000 و5,000 ريال فقط. الأخطاء الأكبر تحتاج إقراراً معدلاً."
+
+msgid "Box 14: Corrections"
+msgstr "الخانة 14: التصحيحات"
+
+msgid "Box 15: Credit Carried Forward"
+msgstr "الخانة 15: الرصيد المرحّل"
+
 msgid "Branch"
 msgstr "الفرع"
+
+msgid "Branch (optional)"
+msgstr "الفرع (اختياري)"
 
 msgid "Branch / Unit Name"
 msgstr "اسم الفرع / الوحدة"
@@ -363,11 +621,17 @@ msgstr "رقم المبنى (4 أرقام)"
 msgid "Building No (ZATCA)"
 msgstr "رقم المبنى (الزكاة)"
 
+msgid "Building number"
+msgstr "رقم المبنى"
+
 msgid "Building number must be exactly 4 digits."
 msgstr "يجب أن يتكون رقم المبنى من 4 أرقام بالضبط."
 
 msgid "Business Description (for AI setup)"
 msgstr "وصف النشاط (لتجهيز الذكاء الاصطناعي)"
+
+msgid "Business Not VAT Registered"
+msgstr "منشأة غير مسجلة في الضريبة"
 
 msgid "Business Type"
 msgstr "نوع النشاط"
@@ -381,11 +645,23 @@ msgstr "نص الزر (عربي)"
 msgid "Buy more users"
 msgstr "شراء مستخدمين إضافيين"
 
+msgid "Buyer Name On E-Invoice"
+msgstr "اسم المشتري في الفاتورة الإلكترونية"
+
+msgid "Buyer and seller data for the e-invoice"
+msgstr "بيانات المشتري والبائع للفاتورة الإلكترونية"
+
 msgid "CR Expiry Date"
 msgstr "تاريخ انتهاء السجل التجاري"
 
 msgid "CR Number"
 msgstr "رقم السجل التجاري"
+
+msgid "CSID Renewal"
+msgstr "تجديد شهادة CSID"
+
+msgid "Calls"
+msgstr "الطلبات"
 
 msgid "Can manage users, seats and settings"
 msgstr "يدير المستخدمين والمقاعد والإعدادات"
@@ -402,11 +678,29 @@ msgstr "خلفية البطاقات"
 msgid "Cash"
 msgstr "نقداً"
 
+msgid "Cashiers (optional)"
+msgstr "الكاشيرات (اختياري)"
+
 msgid "Category"
 msgstr "الفئة"
 
+msgid "Category is Standard but the VAT rate is 0%"
+msgstr "الفئة خاضعة للنسبة الأساسية لكن نسبة الضريبة 0%"
+
+msgid "Category is {0} but the VAT rate is {1}%"
+msgstr "الفئة {0} لكن نسبة الضريبة {1}%"
+
+msgid "Certificate"
+msgstr "الشهادة"
+
 msgid "Certificate Expires"
 msgstr "انتهاء الشهادة"
+
+msgid "Certificate expired"
+msgstr "انتهت صلاحية الشهادة"
+
+msgid "Certificate expires in {0} days"
+msgstr "تنتهي الشهادة خلال {0} يوماً"
 
 msgid "Chain"
 msgstr "السلسلة"
@@ -414,11 +708,32 @@ msgstr "السلسلة"
 msgid "Changes appear on the website as soon as you save. Brand colour and logo are also sent to customer ERPs when 'Use These Colours In Customer ERPs' is ticked."
 msgstr "تظهر التغييرات على الموقع فور الحفظ. ويُرسل لون العلامة والشعار إلى أنظمة العملاء عند تفعيل \"استخدام هذه الألوان في أنظمة العملاء\"."
 
+msgid "Charge Accounts"
+msgstr "حسابات الرسوم"
+
+msgid "Charges Sent As Document Charges"
+msgstr "رسوم تُرسل كرسوم على مستوى الفاتورة"
+
 msgid "Chat Model"
 msgstr "نموذج المحادثة"
 
+msgid "Check Invoices Before Sending"
+msgstr "فحص الفواتير قبل الإرسال"
+
 msgid "Check With Gateway"
 msgstr "التحقق من بوابة الدفع"
+
+msgid "Check ZATCA"
+msgstr "فحص الهيئة"
+
+msgid "Check ZATCA When A Draft Is Saved"
+msgstr "فحص الهيئة عند حفظ المسودة"
+
+msgid "Check again"
+msgstr "فحص مجدداً"
+
+msgid "Check against the ledger"
+msgstr "المطابقة مع دفتر الأستاذ"
 
 msgid "Check before saving"
 msgstr "راجع قبل الحفظ"
@@ -426,11 +741,23 @@ msgstr "راجع قبل الحفظ"
 msgid "Check this access"
 msgstr "راجع هذه الصلاحيات"
 
+msgid "Checking invoice chain and devices…"
+msgstr "جارٍ فحص سلسلة الفواتير والأجهزة…"
+
+msgid "Checking with ZATCA rules"
+msgstr "جارٍ الفحص وفق قواعد الهيئة"
+
 msgid "Checkout URL"
 msgstr "رابط الدفع"
 
+msgid "Checks the XML against ZATCA's main business rules before it is signed and sent"
+msgstr "يفحص ملف XML وفق قواعد الهيئة الرئيسية قبل التوقيع والإرسال"
+
 msgid "Choose a payment method"
 msgstr "اختر طريقة الدفع"
+
+msgid "Choose a period of one year or less"
+msgstr "اختر فترة لا تزيد عن سنة"
 
 msgid "Choose a plan"
 msgstr "اختر باقة"
@@ -444,6 +771,9 @@ msgstr "اختر ملف صلاحيات واحداً على الأقل"
 msgid "Choose at least one role"
 msgstr "اختر دوراً واحداً على الأقل"
 
+msgid "Choose the ZATCA exemption reason for {0}"
+msgstr "اختر سبب الإعفاء لزاتكا لـ {0}"
+
 msgid "Choose the supplier"
 msgstr "اختر المورد"
 
@@ -456,11 +786,20 @@ msgstr "المدينة"
 msgid "Claimed On"
 msgstr "تاريخ الربط"
 
+msgid "Clearance"
+msgstr "الاعتماد"
+
 msgid "Cleared"
 msgstr "معتمدة (مخلصة)"
 
+msgid "Cleared (B2B)"
+msgstr "معتمدة (B2B)"
+
 msgid "Cleared XML (from ZATCA)"
 msgstr "ملف XML المعتمد (من الهيئة)"
+
+msgid "Cleared by ZATCA during submit; submit stops if ZATCA rejects it"
+msgstr "تُعتمد من الهيئة أثناء الترحيل؛ ويتوقف الترحيل إذا رفضتها الهيئة"
 
 msgid "Cleared with Warnings"
 msgstr "معتمدة مع تحذيرات"
@@ -477,17 +816,29 @@ msgstr "انتهت صلاحية الرمز. اطلب رمزاً جديداً."
 msgid "Colours"
 msgstr "الألوان"
 
+msgid "Comma separated"
+msgstr "مفصولة بفواصل"
+
 msgid "Comma separated, e.g. Retail, Restaurants & Cafes"
 msgstr "مفصولة بفواصل، مثل Retail, Restaurants & Cafes"
 
 msgid "Comma separated. Empty = any"
 msgstr "مفصولة بفواصل. فارغ = أي عنوان"
 
+msgid "Comma separated. Users with the Fatoora Manager role always get alerts"
+msgstr "مفصولة بفواصل. يتلقى أصحاب دور مدير الفوترة التنبيهات دائماً"
+
 msgid "Commercial Registration / Other ID"
 msgstr "السجل التجاري / معرّف آخر"
 
 msgid "Commercial Registration No."
 msgstr "رقم السجل التجاري"
+
+msgid "Commercial Registration No. (ZATCA)"
+msgstr "رقم السجل التجاري (الهيئة)"
+
+msgid "Commercial Registration expires on {0}"
+msgstr "ينتهي السجل التجاري في {0}"
 
 msgid "Commercial Registration for {0} expires on {1}"
 msgstr "السجل التجاري لـ {0} ينتهي في {1}"
@@ -510,6 +861,9 @@ msgstr "اسم الشركة (عربي)"
 msgid "Company limit reached"
 msgstr "تم بلوغ الحد الأقصى للشركات"
 
+msgid "Company {0} not found"
+msgstr "الشركة {0} غير موجودة"
+
 msgid "Complete the seller's registered address (street, building no, district, postal code) and CR number first - they are sent to ZATCA."
 msgstr "أكمل العنوان المسجل للبائع (الشارع، رقم المبنى، الحي، الرمز البريدي) ورقم السجل التجاري أولاً، فهي تُرسل إلى الهيئة."
 
@@ -522,6 +876,9 @@ msgstr "شهادة الامتثال (CSID)"
 msgid "Compliance CSID Issued"
 msgstr "صدرت شهادة الامتثال"
 
+msgid "Compliance Check"
+msgstr "فحص الامتثال"
+
 msgid "Compliance Passed"
 msgstr "اجتاز فحص الامتثال"
 
@@ -530,6 +887,9 @@ msgstr "رقم طلب الامتثال"
 
 msgid "Compliance Secret (encrypted)"
 msgstr "سر الامتثال (مشفّر)"
+
+msgid "Compliance check passed: {0}"
+msgstr "نجح فحص الامتثال: {0}"
 
 msgid "Compliance check passed: {0}{1}"
 msgstr "تم اجتياز فحص الامتثال: {0}{1}"
@@ -555,6 +915,9 @@ msgstr "تم الربط مع هيئة الزكاة"
 msgid "Connecting to ZATCA"
 msgstr "جارٍ الربط مع هيئة الزكاة"
 
+msgid "Consolidated POS invoice: the POS invoices were sent individually."
+msgstr "فاتورة نقاط بيع مجمعة: أُرسلت فواتير نقاط البيع كل على حدة."
+
 msgid "Construction & Contracting"
 msgstr "إنشاءات ومقاولات"
 
@@ -566,6 +929,9 @@ msgstr "السياق"
 
 msgid "Context Type"
 msgstr "نوع السياق"
+
+msgid "Contract Reference"
+msgstr "مرجع العقد"
 
 msgid "Control Plane"
 msgstr "لوحة التحكم المركزية"
@@ -606,8 +972,17 @@ msgstr "استدارة الزوايا (بكسل)"
 msgid "Cost Center"
 msgstr "مركز التكلفة"
 
+msgid "Cost Center (optional)"
+msgstr "مركز التكلفة (اختياري)"
+
+msgid "Could not be sent: {0}: {1}. Next try at {2}."
+msgstr "تعذّر الإرسال: {0}: {1}. المحاولة التالية في {2}."
+
 msgid "Could not write site config ({0}); the secret stays in the database"
 msgstr "تعذّرت كتابة إعدادات الموقع ({0})؛ سيبقى السر في قاعدة البيانات"
+
+msgid "Count"
+msgstr "العدد"
 
 msgid "Country"
 msgstr "الدولة"
@@ -621,6 +996,9 @@ msgstr "إنشاء"
 msgid "Create ERPNext Sales Invoice On Payment"
 msgstr "إنشاء فاتورة مبيعات في ERPNext عند الدفع"
 
+msgid "Create KSA Tax Templates"
+msgstr "إنشاء قوالب الضريبة السعودية"
+
 msgid "Create Site"
 msgstr "إنشاء موقع"
 
@@ -633,8 +1011,14 @@ msgstr "إنشاء مسودة فاتورة شراء"
 msgid "Create the site, install neotec_saas, run Claim from the site, then fill Site URL and Shared Secret here."
 msgstr "أنشئ الموقع وثبّت neotec_saas ونفّذ الربط من الموقع، ثم أدخل رابط الموقع والسر المشترك هنا."
 
+msgid "Created"
+msgstr "تم الإنشاء"
+
 msgid "Created from a scanned invoice by Neotec AI. Check before submitting."
 msgstr "أُنشئت من فاتورة ممسوحة بواسطة Neotec AI. راجعها قبل الاعتماد."
+
+msgid "Creating tax templates"
+msgstr "جارٍ إنشاء قوالب الضريبة"
 
 msgid "Credentials"
 msgstr "بيانات الاعتماد"
@@ -645,11 +1029,20 @@ msgstr "آجل / دائن"
 msgid "Credit / Debit Note Reason"
 msgstr "سبب إشعار الدائن / المدين"
 
+msgid "Credit / debit note reason"
+msgstr "سبب إشعار الدائن / المدين"
+
 msgid "Credit Month"
 msgstr "شهر الرصيد"
 
 msgid "Credit Note"
 msgstr "إشعار دائن"
+
+msgid "Credit Note Reason"
+msgstr "سبب إشعار الدائن"
+
+msgid "Credit notes for invoices outside ERPNext are not enabled in Fatoora Settings"
+msgstr "إشعارات الدائن لفواتير خارج النظام غير مفعّلة في إعدادات فاتورة"
 
 msgid "Credits"
 msgstr "الرصيد"
@@ -668,6 +1061,9 @@ msgstr "الرصيد لكل 1,000 رمز مُخرج"
 
 msgid "Credits Used This Month"
 msgstr "الرصيد المستخدم هذا الشهر"
+
+msgid "Critical"
+msgstr "حرج"
 
 msgid "Currency"
 msgstr "العملة"
@@ -690,14 +1086,38 @@ msgstr "لاحقة النطاق المخصص"
 msgid "Customer"
 msgstr "العميل"
 
+msgid "Customer ID"
+msgstr "معرّف العميل"
+
+msgid "Customer Name (Arabic)"
+msgstr "اسم العميل (عربي)"
+
 msgid "Customer Picks Modules At Signup"
 msgstr "العميل يختار الوحدات عند التسجيل"
+
+msgid "Customer Retention Balance"
+msgstr "رصيد ضمان العميل"
 
 msgid "Customer Type is Company"
 msgstr "نوع العميل شركة"
 
+msgid "Customer VAT number"
+msgstr "الرقم الضريبي للعميل"
+
 msgid "Customer has VAT number"
 msgstr "للعميل رقم ضريبي"
+
+msgid "Customer national address"
+msgstr "العنوان الوطني للعميل"
+
+msgid "Customer type for ZATCA"
+msgstr "نوع العميل للهيئة"
+
+msgid "Customer {0} ({1}) is not complete for ZATCA:"
+msgstr "بيانات العميل {0} ({1}) غير مكتملة للهيئة:"
+
+msgid "Customer {0} is a {1}, but device {2} only issues simplified (B2C) invoices. Use a device that issues standard invoices."
+msgstr "العميل {0} من نوع {1}، لكن الجهاز {2} يصدر فواتير مبسطة فقط. استخدم جهازاً يصدر الفواتير الضريبية."
 
 msgid "Customer {0} not found"
 msgstr "العميل {0} غير موجود"
@@ -711,11 +1131,26 @@ msgstr "يمكن للعملاء تمديد تجربتهم مرة واحدة به
 msgid "Customers on a paid plan can try this add-on free once. 0 = no trial"
 msgstr "يمكن لعملاء الباقات المدفوعة تجربة هذه الإضافة مجاناً مرة واحدة. 0 = بدون تجربة"
 
+msgid "Customers with Tax Category 'KSA Export' get the zero-rated export template automatically"
+msgstr "العملاء ذوو الفئة الضريبية 'KSA Export' يحصلون على قالب التصدير بنسبة صفر تلقائياً"
+
+msgid "Customers with Tax Category '{0}' now get the export template automatically"
+msgstr "العملاء ذوو الفئة الضريبية '{0}' يحصلون الآن على قالب التصدير تلقائياً"
+
+msgid "Customs Authority (import VAT, VAT return box 8)"
+msgstr "هيئة الجمارك (ضريبة الاستيراد، الخانة 8)"
+
+msgid "Data quality"
+msgstr "جودة البيانات"
+
 msgid "Date"
 msgstr "التاريخ"
 
 msgid "Days"
 msgstr "الأيام"
+
+msgid "Days To Due"
+msgstr "أيام حتى الاستحقاق"
 
 msgid "Days must be between 1 and 366"
 msgstr "يجب أن تكون الأيام بين 1 و366"
@@ -786,6 +1221,21 @@ msgstr "الجهاز"
 msgid "Device Name"
 msgstr "اسم الجهاز"
 
+msgid "Devices (EGS units)"
+msgstr "الأجهزة (وحدات EGS)"
+
+msgid "Difference"
+msgstr "الفرق"
+
+msgid "Difference (box 12 VAT - ledger)"
+msgstr "الفرق (ضريبة الخانة 12 - الدفتر)"
+
+msgid "Difference (box 6 VAT - ledger)"
+msgstr "الفرق (ضريبة الخانة 6 - الدفتر)"
+
+msgid "Difference = VAT on submitted invoices in ERPNext minus VAT accepted, waiting or Phase 1. Rejected invoices and invoices with no ZATCA record show up here."
+msgstr "الفرق = ضريبة الفواتير المعتمدة في ERPNext ناقص الضريبة المقبولة أو المعلقة أو المرحلة الأولى. تظهر هنا الفواتير المرفوضة والفواتير التي ليس لها سجل في زاتكا."
+
 msgid "Disable"
 msgstr "تعطيل"
 
@@ -803,6 +1253,9 @@ msgstr "قيمة الخصم"
 
 msgid "Discount value must be greater than zero"
 msgstr "يجب أن تكون قيمة الخصم أكبر من صفر"
+
+msgid "Discounts On The E-Invoice"
+msgstr "الخصومات في الفاتورة الإلكترونية"
 
 msgid "Display Order"
 msgstr "ترتيب العرض"
@@ -825,6 +1278,9 @@ msgstr "تمت إضافة النطاق {0}، وستتحقق Frappe Cloud من DN
 msgid "Done"
 msgstr "تم"
 
+msgid "Done. Certificate renewed until {0}. The invoice counter and chain continue."
+msgstr "تم. جُددت الشهادة حتى {0}. يستمر عداد الفواتير والسلسلة."
+
 msgid "Done. Device is active - invoices will now be signed and sent to ZATCA."
 msgstr "تم. الجهاز نشط، وستُوقَّع الفواتير وتُرسل إلى الهيئة من الآن."
 
@@ -834,14 +1290,26 @@ msgstr "التخفيض عند التجديد إلى"
 msgid "Download XML"
 msgstr "تنزيل XML"
 
+msgid "Download XML preview"
+msgstr "تنزيل معاينة XML"
+
 msgid "Draft"
 msgstr "مسودة"
 
 msgid "Drafts Created"
 msgstr "المسودات المنشأة"
 
+msgid "Due"
+msgstr "مستحق"
+
 msgid "Due Date"
 msgstr "تاريخ الاستحقاق"
+
+msgid "Duplicate UUIDs"
+msgstr "معرّفات UUID مكررة"
+
+msgid "E-invoice built and signed"
+msgstr "إنشاء الفاتورة الإلكترونية وتوقيعها"
 
 msgid "E-invoices"
 msgstr "الفواتير الإلكترونية"
@@ -855,6 +1323,9 @@ msgstr "وحدة الفوترة الإلكترونية"
 msgid "ERPNext Company"
 msgstr "شركة ERPNext"
 
+msgid "ERPNext Invoices"
+msgstr "فواتير ERPNext"
+
 msgid "ERPNext Modules"
 msgstr "وحدات ERPNext"
 
@@ -866,6 +1337,15 @@ msgstr "الترحيل إلى ERPNext"
 
 msgid "ERPNext Sales Invoice"
 msgstr "فاتورة مبيعات ERPNext"
+
+msgid "ERPNext amount due {0} differs from the e-invoice amount due {1}"
+msgstr "المبلغ المستحق في النظام {0} يختلف عن المبلغ المستحق في الفاتورة الإلكترونية {1}"
+
+msgid "ERPNext and the e-invoice agree"
+msgstr "النظام والفاتورة الإلكترونية متطابقان"
+
+msgid "Earlier invoices"
+msgstr "الفواتير السابقة"
 
 msgid "Edit"
 msgstr "تعديل"
@@ -906,8 +1386,14 @@ msgstr "يطبّق الإيقاف لعدم السداد على مستوى الا
 msgid "English"
 msgstr "الإنجليزية"
 
+msgid "Enter the 6-digit OTP from the Fatoora portal (Renew existing solution unit)."
+msgstr "أدخل رمز التحقق المكون من 6 أرقام من بوابة فاتورة (تجديد وحدة حل قائمة)."
+
 msgid "Enter the 6-digit OTP from the Fatoora portal (fatoora.zatca.gov.sa > Onboard new solution unit)."
 msgstr "أدخل رمز OTP المكوّن من 6 أرقام من بوابة فاتورة (fatoora.zatca.gov.sa > تسجيل وحدة حل جديدة)."
+
+msgid "Enter the real reason for this credit or debit note, for example 'Goods returned damaged' or 'Price corrected'. ZATCA requires it."
+msgstr "أدخل السبب الفعلي لإشعار الدائن أو المدين، مثل \"إرجاع بضاعة تالفة\" أو \"تصحيح السعر\". الهيئة تشترطه."
 
 msgid "Enter your company name"
 msgstr "أدخل اسم شركتك"
@@ -921,14 +1407,56 @@ msgstr "معرّف الكيان (HyperPay)"
 msgid "Environment"
 msgstr "البيئة"
 
+msgid "Error"
+msgstr "خطأ"
+
+msgid "Errors"
+msgstr "الأخطاء"
+
+msgid "Every simplified invoice has been reported."
+msgstr "تم الإبلاغ عن جميع الفواتير المبسطة."
+
+msgid "Every standard invoice is cleared."
+msgstr "تم اعتماد جميع الفواتير الضريبية."
+
+msgid "Every submitted invoice has a ZATCA record."
+msgstr "لكل فاتورة معتمدة سجل في زاتكا."
+
+msgid "Exempt (E)"
+msgstr "معفاة (E)"
+
+msgid "Exemption Reason"
+msgstr "سبب الإعفاء"
+
+msgid "Exemption reason {0} belongs to category {1}, not {2}"
+msgstr "سبب الإعفاء {0} يتبع الفئة {1} وليس {2}"
+
+msgid "Expired"
+msgstr "منتهية"
+
 msgid "Expires On"
 msgstr "ينتهي في"
+
+msgid "Export"
+msgstr "تصدير"
+
+msgid "Export Invoice"
+msgstr "فاتورة تصدير"
+
+msgid "Export tax rule"
+msgstr "قاعدة ضريبة التصدير"
 
 msgid "Extended by customer"
 msgstr "مدّدها العميل"
 
 msgid "Extra <head> HTML (analytics etc.)"
 msgstr "كود HTML إضافي داخل head (التحليلات وغيرها)"
+
+msgid "Extra Alert Emails"
+msgstr "بريد إضافي للتنبيهات"
+
+msgid "Extra Daily Summary Emails"
+msgstr "بريد إضافي للملخص اليومي"
 
 msgid "Extra ERPNext Modules (advanced)"
 msgstr "وحدات ERPNext إضافية (متقدم)"
@@ -975,8 +1503,23 @@ msgstr "عنوان الأسئلة الشائعة (عربي)"
 msgid "Failed"
 msgstr "فشل"
 
+msgid "Failed calls"
+msgstr "طلبات فاشلة"
+
+msgid "Fatoora API Log"
+msgstr "سجل واجهة فاتورة"
+
+msgid "Fatoora Billing Reference"
+msgstr "مرجع فاتورة أصلية"
+
+msgid "Fatoora Charge Account"
+msgstr "حساب رسوم فاتورة"
+
 msgid "Fatoora Device"
 msgstr "جهاز فاتورة"
+
+msgid "Fatoora Device User"
+msgstr "كاشير جهاز فاتورة"
 
 msgid "Fatoora Invoice"
 msgstr "سجل فاتورة الزكاة"
@@ -984,11 +1527,29 @@ msgstr "سجل فاتورة الزكاة"
 msgid "Fatoora Manager"
 msgstr "مسؤول الفوترة الإلكترونية"
 
+msgid "Fatoora Prepayment Adjustment"
+msgstr "تسوية دفعة مقدمة"
+
 msgid "Fatoora QR image generation failed"
 msgstr "فشل إنشاء صورة رمز QR"
 
+msgid "Fatoora Retention Account"
+msgstr "حساب ضمان فاتورة"
+
+msgid "Fatoora Self-Billed Invoice"
+msgstr "فاتورة فوترة ذاتية"
+
+msgid "Fatoora Settings"
+msgstr "إعدادات فاتورة"
+
 msgid "Fatoora Tax Invoice"
 msgstr "الفاتورة الضريبية (فاتورة)"
+
+msgid "Fatoora User"
+msgstr "مستخدم الفوترة"
+
+msgid "Fatoora VAT Account"
+msgstr "حساب ضريبة فاتورة"
 
 msgid "Favicon"
 msgstr "أيقونة المتصفح"
@@ -1011,17 +1572,29 @@ msgstr "عنوان المزايا"
 msgid "Features Title (Arabic)"
 msgstr "عنوان المزايا (عربي)"
 
+msgid "Fill ZATCA fields on existing templates"
+msgstr "تعبئة حقول الهيئة في القوالب الموجودة"
+
+msgid "Filled on invoices automatically for 0% VAT lines"
+msgstr "يُعبأ تلقائياً في الفواتير لأسطر الضريبة 0%"
+
 msgid "Finance"
 msgstr "المالية"
 
 msgid "Finished"
 msgstr "انتهى"
 
+msgid "First Error / Warning"
+msgstr "أول خطأ / تحذير"
+
 msgid "First Invoice Only"
 msgstr "الفاتورة الأولى فقط"
 
 msgid "First Name"
 msgstr "الاسم الأول"
+
+msgid "Fix the data and issue a new invoice, or a credit note if it was already delivered."
+msgstr "صحّح البيانات وأصدر فاتورة جديدة، أو إشعاراً دائناً إذا سُلّمت الفاتورة."
 
 msgid "Flag Users Inactive For (days)"
 msgstr "تنبيه عن المستخدمين غير النشطين لمدة (أيام)"
@@ -1038,11 +1611,17 @@ msgstr "نص التذييل"
 msgid "Footer Text (Arabic)"
 msgstr "نص التذييل (عربي)"
 
+msgid "For items always taxed one way: 15%, medicines, metals, military goods, means of transport, exempt, out of scope"
+msgstr "للأصناف ذات المعاملة الضريبية الثابتة: 15%، الأدوية، المعادن، السلع العسكرية، وسائل النقل، المعفاة، خارج النطاق"
+
 msgid "For pick-N plans: the customer picks this many of the included modules"
 msgstr "لباقات الاختيار: يختار العميل هذا العدد من الوحدات المشمولة"
 
 msgid "For temporary staff, auditors or consultants"
 msgstr "للموظفين المؤقتين أو المدققين أو المستشارين"
+
+msgid "Foreign Customer"
+msgstr "عميل أجنبي"
 
 msgid "Frappe Cloud API key/secret not set in SaaS Settings"
 msgstr "لم يتم إدخال مفتاح/سر Frappe Cloud في إعدادات المنصة"
@@ -1073,6 +1652,9 @@ msgstr "تمت إضافة الأيام المجانية"
 
 msgid "Free days can be added to trial or active subscriptions only"
 msgstr "تُضاف الأيام المجانية للاشتراكات التجريبية أو النشطة فقط"
+
+msgid "From"
+msgstr "من"
 
 msgid "From Date"
 msgstr "من تاريخ"
@@ -1128,8 +1710,14 @@ msgstr "ممنوح"
 msgid "Granted {0} users and modules {1}: {2}"
 msgstr "تم منح {0} مستخدمين والوحدات {1}: {2}"
 
+msgid "Group By"
+msgstr "تجميع حسب"
+
 msgid "HMAC secret shared with the control plane. Generate on a Shared Pool site and paste it into the SaaS Pool Site record."
 msgstr "سر HMAC مشترك مع لوحة التحكم المركزية. أنشئه على موقع المجمّع المشترك والصقه في سجل موقع المجمّع."
+
+msgid "HTTP Status"
+msgstr "حالة HTTP"
 
 msgid "Header"
 msgstr "الترويسة"
@@ -1143,8 +1731,23 @@ msgstr "العنوان الرئيسي"
 msgid "Headline (Arabic)"
 msgstr "العنوان الرئيسي (عربي)"
 
+msgid "Health"
+msgstr "الحالة الصحية"
+
+msgid "Health Summary"
+msgstr "ملخص الحالة"
+
+msgid "Health check found critical problems. See the devices below."
+msgstr "وجد الفحص مشكلات حرجة. راجع الأجهزة أدناه."
+
+msgid "Health checked"
+msgstr "آخر فحص"
+
 msgid "Healthcare"
 msgstr "رعاية صحية"
+
+msgid "Healthy"
+msgstr "سليم"
 
 msgid "Hello"
 msgstr "مرحباً"
@@ -1173,6 +1776,9 @@ msgstr "ملاحظة الاستضافة (عربي)"
 msgid "Hours Since Issue"
 msgstr "ساعات منذ الإصدار"
 
+msgid "Hours left"
+msgstr "الساعات المتبقية"
+
 msgid "How It Works Title"
 msgstr "عنوان \"كيف يعمل\""
 
@@ -1181,6 +1787,9 @@ msgstr "عنوان \"كيف يعمل\" (عربي)"
 
 msgid "I could not finish this within the step limit. Try a narrower question."
 msgstr "لم أتمكن من الإكمال ضمن حد الخطوات. جرّب سؤالاً أضيق."
+
+msgid "ID ({0}): {1}"
+msgstr "المعرّف ({0}): {1}"
 
 msgid "ID Type"
 msgstr "نوع المعرّف"
@@ -1193,6 +1802,9 @@ msgstr "الأيقونة"
 
 msgid "Import Users From Excel"
 msgstr "استيراد المستخدمين من Excel"
+
+msgid "Import VAT Paid At Customs"
+msgstr "ضريبة استيراد مدفوعة في الجمارك"
 
 msgid "In sync"
 msgstr "متزامن"
@@ -1215,14 +1827,35 @@ msgstr "تشمل المرحلة الثانية للفوترة"
 msgid "Incorrect code"
 msgstr "الرمز غير صحيح"
 
+msgid "Individual"
+msgstr "فرد"
+
 msgid "Industry"
 msgstr "النشاط"
 
 msgid "Initiated"
 msgstr "بدأت"
 
+msgid "Input"
+msgstr "مدخلات"
+
 msgid "Input Tokens"
 msgstr "الرموز المُدخلة"
+
+msgid "Input VAT"
+msgstr "ضريبة المدخلات"
+
+msgid "Input VAT 15%, 15% inclusive, reverse charge for imported services, zero rated, exempt, out of scope"
+msgstr "ضريبة المدخلات 15%، و15% شاملة، والاحتساب العكسي للخدمات المستوردة، ونسبة صفر، والمعفاة، وخارج النطاق"
+
+msgid "Input VAT Account (purchases)"
+msgstr "حساب ضريبة المدخلات (المشتريات)"
+
+msgid "Input VAT in the ledger"
+msgstr "ضريبة المدخلات في الدفتر"
+
+msgid "Input VAT {0}%"
+msgstr "ضريبة المدخلات {0}%"
 
 msgid "Inserted - save the form to keep it"
 msgstr "تم الإدراج - احفظ النموذج للإبقاء عليه"
@@ -1257,14 +1890,41 @@ msgstr "فاتورة"
 msgid "Invoice Counter (ICV)"
 msgstr "عداد الفواتير (ICV)"
 
+msgid "Invoice Date"
+msgstr "تاريخ الفاتورة"
+
+msgid "Invoice Discount Reason (ZATCA)"
+msgstr "سبب خصم الفاتورة (الهيئة)"
+
 msgid "Invoice Hash"
 msgstr "بصمة الفاتورة"
+
+msgid "Invoice Total"
+msgstr "إجمالي الفاتورة"
 
 msgid "Invoice Types"
 msgstr "أنواع الفواتير"
 
+msgid "Invoice counter"
+msgstr "عداد الفواتير"
+
+msgid "Invoice counter (ICV)"
+msgstr "عداد الفواتير (ICV)"
+
 msgid "Invoice is required"
 msgstr "الفاتورة مطلوبة"
+
+msgid "Invoice kind, dates, reason, references and customer address"
+msgstr "نوع الفاتورة والتواريخ والسبب والمراجع وعنوان العميل"
+
+msgid "Invoice kinds (type and KSA-2 code)"
+msgstr "أنواع الفواتير (النوع ورمز KSA-2)"
+
+msgid "Invoice type"
+msgstr "نوع الفاتورة"
+
+msgid "Invoice was not submitted (clearance failed and submit is blocked)"
+msgstr "لم تُعتمد الفاتورة (فشل الاعتماد والاعتماد محظور)"
 
 msgid "Invoice {0} for {1} {2} is due on {3}."
 msgstr "الفاتورة {0} بمبلغ {1} {2} مستحقة في {3}."
@@ -1275,8 +1935,44 @@ msgstr "الفاتورة {0} مستحقة"
 msgid "Invoices"
 msgstr "الفواتير"
 
+msgid "Invoices by box"
+msgstr "الفواتير حسب الخانة"
+
+msgid "Invoices of this branch use this device"
+msgstr "فواتير هذا الفرع تستخدم هذا الجهاز"
+
+msgid "Invoices of this cost center use this device"
+msgstr "فواتير مركز التكلفة هذا تستخدم هذا الجهاز"
+
+msgid "Invoices per day"
+msgstr "الفواتير يومياً"
+
+msgid "Invoices with local validation warnings"
+msgstr "فواتير بها تحذيرات من الفحص المحلي"
+
+msgid "Invoices with no ZATCA record"
+msgstr "فواتير بدون سجل زاتكا"
+
+msgid "Iqama must be exactly 10 digits starting with 2"
+msgstr "رقم الإقامة يجب أن يكون 10 أرقام بالضبط ويبدأ بـ 2"
+
+msgid "Issue Date"
+msgstr "تاريخ الإصدار"
+
+msgid "Issue Time"
+msgstr "وقت الإصدار"
+
+msgid "Issued On"
+msgstr "تاريخ الإصدار"
+
 msgid "Item"
 msgstr "الصنف"
+
+msgid "Item Tax Templates (9)"
+msgstr "قوالب ضريبة الأصناف (9)"
+
+msgid "Item used on advance (386) invoices and, with a negative quantity, to deduct the advance on the final invoice"
+msgstr "صنف يُستخدم في فواتير الدفعات المقدمة (386)، وبكمية سالبة لخصم الدفعة في الفاتورة النهائية"
 
 msgid "Items"
 msgstr "البنود"
@@ -1286,6 +1982,18 @@ msgstr "وصف الوظيفة (لاقتراح الذكاء الاصطناعي)"
 
 msgid "Job Title"
 msgstr "المسمى الوظيفي"
+
+msgid "Journal Entry"
+msgstr "قيد يومية"
+
+msgid "KSA VAT Return"
+msgstr "إقرار ضريبة القيمة المضافة"
+
+msgid "KSA tax templates"
+msgstr "قوالب الضريبة السعودية"
+
+msgid "Keep API Log For (days)"
+msgstr "الاحتفاظ بسجل الواجهة لمدة (أيام)"
 
 msgid "Keep Working 3 Days After Trial Ends"
 msgstr "متابعة العمل 3 أيام بعد انتهاء التجربة"
@@ -1308,23 +2016,62 @@ msgstr "النص في صفحة الدفع (عربي)"
 msgid "Language"
 msgstr "اللغة"
 
+msgid "Last Accepted Invoice"
+msgstr "آخر فاتورة مقبولة"
+
 msgid "Last Attempt"
 msgstr "آخر محاولة"
 
 msgid "Last Error"
 msgstr "آخر خطأ"
 
+msgid "Last Failure"
+msgstr "آخر فشل"
+
 msgid "Last Gateway Response"
 msgstr "آخر رد من البوابة"
+
+msgid "Last HTTP Status"
+msgstr "آخر حالة HTTP"
+
+msgid "Last Health Check"
+msgstr "آخر فحص"
 
 msgid "Last Login"
 msgstr "آخر دخول"
 
+msgid "Last Message"
+msgstr "آخر رسالة"
+
 msgid "Last Name"
 msgstr "اسم العائلة"
 
+msgid "Last Response Time (ms)"
+msgstr "آخر زمن استجابة (مللي ثانية)"
+
 msgid "Last Sync"
 msgstr "آخر مزامنة"
+
+msgid "Last accepted"
+msgstr "آخر قبول"
+
+msgid "Last call"
+msgstr "آخر طلب"
+
+msgid "Last failure"
+msgstr "آخر فشل"
+
+msgid "Last message"
+msgstr "آخر رسالة"
+
+msgid "Latest"
+msgstr "الأحدث"
+
+msgid "Latest Invoice"
+msgstr "أحدث فاتورة"
+
+msgid "Latest activity"
+msgstr "آخر النشاطات"
 
 msgid "Leave empty to allow every enabled payment method"
 msgstr "اتركه فارغاً للسماح بكل طرق الدفع المفعّلة"
@@ -1332,8 +2079,14 @@ msgstr "اتركه فارغاً للسماح بكل طرق الدفع المفع
 msgid "Leave empty to include every module"
 msgstr "اتركه فارغاً لتشمل كل الوحدات"
 
+msgid "Leave empty to use the existing account or create {0}"
+msgstr "اتركه فارغاً لاستخدام الحساب الموجود أو إنشاء {0}"
+
 msgid "Leave empty to use this device for all invoices of the company"
 msgstr "اتركه فارغاً لاستخدام هذا الجهاز لكل فواتير الشركة"
+
+msgid "Level"
+msgstr "المستوى"
 
 msgid "Limit Access To"
 msgstr "قصر الوصول على"
@@ -1362,11 +2115,23 @@ msgstr "Bench محلي"
 msgid "Local Bench only"
 msgstr "لـ Bench المحلي فقط"
 
+msgid "Local Validation Warnings"
+msgstr "تحذيرات الفحص المحلي"
+
+msgid "Local validation"
+msgstr "الفحص المحلي"
+
+msgid "Local validation is '{0}': this invoice would still be sent and ZATCA would likely reject it."
+msgstr "الفحص المحلي '{0}': ستُرسل هذه الفاتورة رغم ذلك والأرجح أن ترفضها الهيئة."
+
 msgid "Location"
 msgstr "الموقع"
 
 msgid "Log"
 msgstr "السجل"
+
+msgid "Log Every ZATCA API Call"
+msgstr "تسجيل كل طلب إلى زاتكا"
 
 msgid "Log in to <b>fatoora.zatca.gov.sa</b> → Onboard New Solution Unit/Device → generate an OTP (valid 1 hour) and paste it here."
 msgstr "سجّل الدخول إلى <b>fatoora.zatca.gov.sa</b> ← تسجيل وحدة/جهاز حل جديد ← أنشئ رمز OTP (صالح لساعة) والصقه هنا."
@@ -1397,6 +2162,9 @@ msgstr "انتهت صلاحية رابط الدخول. افتح نظامك مج�
 
 msgid "Logo"
 msgstr "الشعار"
+
+msgid "Make Fatoora Tax Invoice The Default Sales Invoice Print"
+msgstr "جعل \"فاتورة ضريبية - فاتورة\" التنسيق الافتراضي لطباعة فواتير المبيعات"
 
 msgid "Manage subscription"
 msgstr "إدارة الاشتراك"
@@ -1455,6 +2223,9 @@ msgstr "يمكنه استخدام مقعد عرض فقط مجاني إذا كا�
 msgid "Message"
 msgstr "الرسالة"
 
+msgid "Messages"
+msgstr "الرسائل"
+
 msgid "Method"
 msgstr "الطريقة"
 
@@ -1506,6 +2277,9 @@ msgstr "الوحدات المشمولة في الباقة"
 msgid "Modules on your plan"
 msgstr "الوحدات في باقتك"
 
+msgid "Monitoring"
+msgstr "المراقبة"
+
 msgid "Monthly"
 msgstr "شهري"
 
@@ -1517,6 +2291,9 @@ msgstr "السعر الشهري كإضافة"
 
 msgid "More"
 msgstr "المزيد"
+
+msgid "Must Reach ZATCA By"
+msgstr "يجب أن تصل إلى زاتكا قبل"
 
 msgid "My Team"
 msgstr "فريقي"
@@ -1545,8 +2322,17 @@ msgstr "Neotec AI غير مفعّل على هذا الموقع"
 msgid "Neotec AI is writing…"
 msgstr "Neotec AI يكتب…"
 
+msgid "Net Price"
+msgstr "السعر الصافي"
+
 msgid "Net Total"
 msgstr "الصافي"
+
+msgid "Network Error"
+msgstr "خطأ في الشبكة"
+
+msgid "Network errors"
+msgstr "أخطاء الشبكة"
 
 msgid "New Access Profile"
 msgstr "ملف صلاحيات جديد"
@@ -1563,11 +2349,41 @@ msgstr "محادثة جديدة"
 msgid "Next Billing Date"
 msgstr "تاريخ الفوترة القادم"
 
+msgid "Next ICV would be {0}"
+msgstr "سيكون العداد التالي {0}"
+
+msgid "Next Try"
+msgstr "المحاولة التالية"
+
 msgid "Next step: connect ZATCA from Fatoora Device in your ERP (takes 2 minutes with your Fatoora OTP)."
 msgstr "الخطوة التالية: اربط الهيئة من شاشة جهاز فاتورة في نظامك (دقيقتان باستخدام رمز OTP من بوابة فاتورة)."
 
+msgid "Next try at {0}."
+msgstr "المحاولة التالية في {0}."
+
+msgid "No 'Duties and Taxes' account group found for {0}. Choose the VAT accounts instead."
+msgstr "لم يُعثر على مجموعة حسابات \"الرسوم والضرائب\" لـ {0}. اختر حسابات الضريبة بدلاً من ذلك."
+
 msgid "No AI assistant is available for your role"
 msgstr "لا يوجد مساعد ذكاء اصطناعي متاح لدورك"
+
+msgid "No VAT account row. Add a row for one of the VAT accounts in Fatoora Settings."
+msgstr "لا يوجد سطر لحساب ضريبة. أضف سطراً لأحد حسابات الضريبة المحددة في إعدادات فاتورة."
+
+msgid "No VAT accounts listed for {0} in Fatoora Settings: every 'On Net Total' tax row is treated as VAT"
+msgstr "لا توجد حسابات ضريبة محددة لـ {0} في إعدادات فاتورة: يُعامل كل سطر ضريبة من نوع 'On Net Total' كضريبة قيمة مضافة"
+
+msgid "No VAT row and no ZATCA category"
+msgstr "لا يوجد سطر ضريبة ولا فئة لزاتكا"
+
+msgid "No ZATCA category"
+msgstr "بدون فئة ضريبية"
+
+msgid "No ZATCA device yet. Create a Fatoora Device for each company or branch."
+msgstr "لا يوجد جهاز زاتكا بعد. أنشئ جهاز فاتورة لكل شركة أو فرع."
+
+msgid "No ZATCA record"
+msgstr "لا يوجد سجل زاتكا"
 
 msgid "No ZATCA record for this invoice"
 msgstr "لا يوجد سجل زكاة لهذه الفاتورة"
@@ -1578,11 +2394,38 @@ msgstr "لا توجد إجابة"
 msgid "No customer account for this login"
 msgstr "لا يوجد حساب عميل لهذا المستخدم"
 
+msgid "No due date"
+msgstr "بدون تاريخ استحقاق"
+
+msgid "No errors or warnings in this period."
+msgstr "لا أخطاء ولا تحذيرات في هذه الفترة."
+
+msgid "No input VAT accounts are listed in Fatoora Settings: purchase VAT is taken from every tax row that adds tax."
+msgstr "لا توجد حسابات ضريبة مدخلات في إعدادات فاتورة: تؤخذ ضريبة المشتريات من كل سطر يضيف ضريبة."
+
+msgid "No input VAT accounts listed for {0}. List them in Fatoora Settings (type Input) for the VAT return and self-billing."
+msgstr "لا توجد حسابات ضريبة مدخلات لـ {0}. أضفها في إعدادات فاتورة (النوع مدخلات) للإقرار الضريبي والفوترة الذاتية."
+
+msgid "No rule broken"
+msgstr "لا توجد مخالفة"
+
 msgid "No shared pool site has capacity. Add a SaaS Pool Site."
 msgstr "لا يوجد موقع مجمّع مشترك بسعة متاحة. أضف موقع مجمّع."
 
 msgid "No user limit on this site"
 msgstr "لا يوجد حد للمستخدمين على هذا الموقع"
+
+msgid "Nominal"
+msgstr "اعتباري"
+
+msgid "Nominal Supply"
+msgstr "توريد اعتباري"
+
+msgid "None."
+msgstr "لا يوجد."
+
+msgid "Not Checked"
+msgstr "لم يُفحص"
 
 msgid "Not Defined"
 msgstr "غير محدد"
@@ -1590,17 +2433,44 @@ msgstr "غير محدد"
 msgid "Not Onboarded"
 msgstr "غير مربوط"
 
+msgid "Not an invoice"
+msgstr "ليست فاتورة"
+
 msgid "Not available on your plan any more: {0}"
 msgstr "لم تعد متاحة في باقتك: {0}"
 
 msgid "Not cleared - do not share with buyer"
 msgstr "غير معتمدة - لا ترسلها للمشتري"
 
+msgid "Not connected to ZATCA ({0})"
+msgstr "غير مرتبط بزاتكا ({0})"
+
+msgid "Not due"
+msgstr "غير مستحق"
+
+msgid "Not in the return"
+msgstr "خارج الإقرار"
+
+msgid "Not on the Production environment ({0})"
+msgstr "ليس على بيئة الإنتاج ({0})"
+
 msgid "Not permitted"
 msgstr "غير مسموح"
 
+msgid "Not ready: fix {0} problem(s) before submitting"
+msgstr "غير جاهزة: صحّح {0} مشكلة قبل الترحيل"
+
+msgid "Not sent yet although background sending is running. Open the Error Log for 'ZATCA', or click 'Send to ZATCA again' to see the reason."
+msgstr "لم تُرسل بعد رغم عمل الإرسال في الخلفية. افتح سجل الأخطاء وابحث عن \"ZATCA\"، أو اضغط \"إرسال إلى الهيئة مجدداً\" لمعرفة السبب."
+
 msgid "Nothing to add"
 msgstr "لا يوجد ما يُضاف"
+
+msgid "Nothing to send"
+msgstr "لا يوجد ما يُرسل"
+
+msgid "Nothing was saved or sent: this check signs the e-invoice in memory and checks it against ZATCA's business rules. ZATCA itself gives the final answer on submit."
+msgstr "لم يُحفظ أو يُرسل شيء: يوقّع هذا الفحص الفاتورة الإلكترونية في الذاكرة ويفحصها وفق قواعد الهيئة. القرار النهائي للهيئة عند الترحيل."
 
 msgid "OTP Hash"
 msgstr "بصمة الرمز"
@@ -1623,6 +2493,12 @@ msgstr "تُعرض فقط عند تفعيل هذه الوحدة. فارغ = تُ
 msgid "Offers"
 msgstr "العروض"
 
+msgid "On fatoora.zatca.gov.sa choose Renew Existing Solution Unit, generate an OTP and paste it here. The invoice counter and chain continue unchanged."
+msgstr "في fatoora.zatca.gov.sa اختر تجديد وحدة حل قائمة، وأنشئ رمز تحقق والصقه هنا. يستمر عداد الفواتير والسلسلة دون تغيير."
+
+msgid "On submit"
+msgstr "عند الترحيل"
+
 msgid "Onboarded On"
 msgstr "تاريخ الربط"
 
@@ -1643,6 +2519,15 @@ msgstr "لباقة محددة فقط"
 
 msgid "Only Needing Attention"
 msgstr "ما يحتاج متابعة فقط"
+
+msgid "Only an active device can renew its certificate. Use 'Connect to ZATCA' instead."
+msgstr "يمكن تجديد الشهادة للجهاز النشط فقط. استخدم \"الربط مع الهيئة\" بدلاً من ذلك."
+
+msgid "Only self-billed purchase invoices are e-invoices. Nothing will be sent to ZATCA."
+msgstr "فواتير الشراء ذات الفوترة الذاتية فقط هي فواتير إلكترونية. لن يُرسل شيء للهيئة."
+
+msgid "Only tax rows on these accounts are sent to ZATCA as VAT. Leave empty to treat every 'On Net Total' row as VAT."
+msgstr "تُرسل إلى زاتكا كضريبة قيمة مضافة أسطر الضريبة على هذه الحسابات فقط. اتركه فارغاً لمعاملة كل سطر 'On Net Total' كضريبة."
 
 msgid "Only the site Administrator can do this"
 msgstr "لا يمكن تنفيذ هذا إلا لمدير الموقع"
@@ -1668,6 +2553,9 @@ msgstr "فتح صفحة التسجيل"
 msgid "Open my ERP"
 msgstr "افتح نظامي"
 
+msgid "Operation"
+msgstr "العملية"
+
 msgid "Operations"
 msgstr "العمليات"
 
@@ -1680,11 +2568,59 @@ msgstr "اختياري. اتركه فارغاً عادةً واستخدم قائ
 msgid "Optional: limit this user to specific branches, warehouses or POS profiles. Leave empty for all."
 msgstr "اختياري: اقصر هذا المستخدم على فروع أو مستودعات أو نقاط بيع محددة. اتركه فارغاً للكل."
 
+msgid "Or Invoice No. Outside ERPNext"
+msgstr "أو رقم فاتورة خارج النظام"
+
+msgid "Original Invoice"
+msgstr "الفاتورة الأصلية"
+
+msgid "Original Invoice Date"
+msgstr "تاريخ الفاتورة الأصلية"
+
+msgid "Original Invoices (credit / debit notes)"
+msgstr "الفواتير الأصلية (إشعارات الدائن / المدين)"
+
 msgid "Other"
 msgstr "أخرى"
 
+msgid "Other ZATCA Apps On This Site"
+msgstr "تطبيقات زاتكا أخرى على هذا الموقع"
+
+msgid "Out of scope"
+msgstr "خارج النطاق"
+
+msgid "Out of scope (O)"
+msgstr "خارج النطاق (O)"
+
+msgid "Out of scope purchases"
+msgstr "مشتريات خارج النطاق"
+
+msgid "Out of scope sales"
+msgstr "مبيعات خارج النطاق"
+
+msgid "Output"
+msgstr "مخرجات"
+
 msgid "Output Tokens"
 msgstr "الرموز المُخرجة"
+
+msgid "Output VAT"
+msgstr "ضريبة المخرجات"
+
+msgid "Output VAT Account (sales)"
+msgstr "حساب ضريبة المخرجات (المبيعات)"
+
+msgid "Output VAT in the ledger"
+msgstr "ضريبة المخرجات في الدفتر"
+
+msgid "Output VAT {0}% (reverse charge)"
+msgstr "ضريبة المخرجات {0}% (احتساب عكسي)"
+
+msgid "Output VAT: only tax rows on these accounts are sent to ZATCA as VAT (all 'On Net Total' rows when none). Input VAT: used by self-billed invoices and the VAT return."
+msgstr "ضريبة المخرجات: تُرسل أسطر هذه الحسابات فقط للهيئة كضريبة (كل أسطر \"على صافي الإجمالي\" إن لم توجد). ضريبة المدخلات: للفوترة الذاتية والإقرار الضريبي."
+
+msgid "Output and input VAT need separate accounts so the VAT return can tell them apart"
+msgstr "تحتاج ضريبة المخرجات والمدخلات إلى حسابين منفصلين ليميّز الإقرار الضريبي بينهما"
 
 msgid "Outstanding"
 msgstr "المتبقي"
@@ -1710,6 +2646,12 @@ msgstr "ملف نقطة البيع"
 msgid "POS Profile (optional)"
 msgstr "ملف نقطة البيع (اختياري)"
 
+msgid "POS return: the reason from Fatoora Settings will be used"
+msgstr "مرتجع نقاط بيع: سيُستخدم السبب المحدد في إعدادات فاتورة"
+
+msgid "POS returns are made at the till, where there is no reason field; this reason is sent to ZATCA for them"
+msgstr "مرتجعات نقاط البيع تتم عند الكاشير حيث لا يوجد حقل للسبب؛ يُرسل هذا السبب للهيئة لها"
+
 msgid "Page Background"
 msgstr "خلفية الصفحة"
 
@@ -1731,8 +2673,17 @@ msgstr "كلمة المرور (مشفّرة)"
 msgid "Password must be at least 8 characters"
 msgstr "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل"
 
+msgid "Past 24-hour deadline"
+msgstr "تجاوزت مهلة 24 ساعة"
+
+msgid "Past 24h Deadline"
+msgstr "تجاوزت مهلة 24 ساعة"
+
 msgid "Past Due"
 msgstr "متأخر السداد"
+
+msgid "Past the 24-hour reporting deadline by {0} hours"
+msgstr "تجاوزت مهلة الإبلاغ (24 ساعة) بـ {0} ساعات"
 
 msgid "Pay now"
 msgstr "ادفع الآن"
@@ -1742,6 +2693,9 @@ msgstr "ادفع فاتورتك المفتوحة أولاً – التغييرا
 
 msgid "Pay your open invoice first - plan changes are available once your subscription is active."
 msgstr "ادفع فاتورتك المفتوحة أولاً، فتغيير الباقة متاح بعد تفعيل الاشتراك."
+
+msgid "Payable"
+msgstr "المستحق"
 
 msgid "Payload"
 msgstr "المحتوى"
@@ -1800,6 +2754,9 @@ msgstr "المرحلة الأولى"
 msgid "Phase 1 (Generation)"
 msgstr "المرحلة الأولى (الإصدار)"
 
+msgid "Phase 1 (QR only)"
+msgstr "المرحلة الأولى (رمز QR فقط)"
+
 msgid "Phase 2 (Integration)"
 msgstr "المرحلة الثانية (الربط والتكامل)"
 
@@ -1845,8 +2802,14 @@ msgstr "موقع المجمّع"
 msgid "Portal Base URL"
 msgstr "رابط البوابة الأساسي"
 
+msgid "Post A Journal Entry For Retention"
+msgstr "ترحيل قيد يومية للضمان"
+
 msgid "Postal Code (5 digits)"
 msgstr "الرمز البريدي (5 أرقام)"
+
+msgid "Postal code"
+msgstr "الرمز البريدي"
 
 msgid "Postal code must be exactly 5 digits."
 msgstr "يجب أن يتكون الرمز البريدي من 5 أرقام بالضبط."
@@ -1856,6 +2819,12 @@ msgstr "تاريخ القيد"
 
 msgid "Pre-selected For Business Types"
 msgstr "محددة مسبقاً لأنواع النشاط"
+
+msgid "Prepayment Deducted"
+msgstr "الدفعة المقدمة المخصومة"
+
+msgid "Prepayment Invoice"
+msgstr "فاتورة دفعة مقدمة"
 
 msgid "Previous Hash"
 msgstr "البصمة السابقة"
@@ -1884,6 +2853,9 @@ msgstr "عنوان الأسعار (عربي)"
 msgid "Primary Colour"
 msgstr "اللون الأساسي"
 
+msgid "Printed VAT matches the e-invoice VAT on every invoice."
+msgstr "الضريبة المطبوعة تطابق ضريبة الفاتورة الإلكترونية في كل الفواتير."
+
 msgid "Priority"
 msgstr "الأولوية"
 
@@ -1892,6 +2864,9 @@ msgstr "رابط سياسة الخصوصية"
 
 msgid "Private Key (encrypted)"
 msgstr "المفتاح الخاص (مشفّر)"
+
+msgid "Problem"
+msgstr "المشكلة"
 
 msgid "Processed"
 msgstr "تمت المعالجة"
@@ -1905,6 +2880,9 @@ msgstr "شهادة الإنتاج (CSID)"
 msgid "Production Secret (encrypted)"
 msgstr "سر الإنتاج (مشفّر)"
 
+msgid "Production certificate renewed; valid until {0}"
+msgstr "جُددت شهادة الإنتاج؛ صالحة حتى {0}"
+
 msgid "Profile ID (PayTabs)"
 msgstr "معرّف الملف (PayTabs)"
 
@@ -1913,6 +2891,24 @@ msgstr "رمز الصلاحية"
 
 msgid "Profile Key: lowercase letters, digits and _ only"
 msgstr "رمز الصلاحية: أحرف إنجليزية صغيرة وأرقام و _ فقط"
+
+msgid "Profit Margin Scheme (not sent to ZATCA)"
+msgstr "نظام هامش الربح (لا تُرسل للهيئة)"
+
+msgid "Profit margin - not sent"
+msgstr "هامش الربح - لا تُرسل"
+
+msgid "Profit margin scheme invoice: it is not sent to ZATCA."
+msgstr "فاتورة نظام هامش الربح: لا تُرسل للهيئة."
+
+msgid "Profit margin scheme invoice: not sent to ZATCA"
+msgstr "فاتورة نظام هامش الربح: لا تُرسل للهيئة"
+
+msgid "Profit margin scheme invoices are not enabled in Fatoora Settings"
+msgstr "فواتير نظام هامش الربح غير مفعّلة في إعدادات فاتورة"
+
+msgid "Project"
+msgstr "المشروع"
 
 msgid "Provider"
 msgstr "المزوّد"
@@ -1938,6 +2934,9 @@ msgstr "الرابط العام للوحة التحكم المركزية، مث�
 msgid "Publishable Key"
 msgstr "المفتاح العام"
 
+msgid "Purchase Taxes and Charges Templates (6)"
+msgstr "قوالب ضرائب ورسوم المشتريات (6)"
+
 msgid "Purchased Credits Left"
 msgstr "الرصيد المشترى المتبقي"
 
@@ -1955,6 +2954,12 @@ msgstr "السؤال"
 
 msgid "Queued"
 msgstr "في قائمة الانتظار"
+
+msgid "Queued: it is sent within a few minutes."
+msgstr "في قائمة الانتظار: تُرسل خلال دقائق."
+
+msgid "RENEWAL FAILED (the current certificate stays in use): {0}"
+msgstr "فشل التجديد (تبقى الشهادة الحالية مستخدمة): {0}"
 
 msgid "Rate"
 msgstr "السعر"
@@ -1974,8 +2979,17 @@ msgstr "للقراءة فقط"
 msgid "Reading the invoice…"
 msgstr "جارٍ قراءة الفاتورة…"
 
+msgid "Ready to submit"
+msgstr "جاهزة للترحيل"
+
 msgid "Reason"
 msgstr "السبب"
+
+msgid "Reason Code"
+msgstr "رمز السبب"
+
+msgid "Reason Used For POS Returns"
+msgstr "السبب المستخدم لمرتجعات نقاط البيع"
 
 msgid "Record Offline Payment"
 msgstr "تسجيل دفعة خارجية"
@@ -2013,6 +3027,12 @@ msgstr "أحاله"
 msgid "Referrer Rewarded"
 msgstr "تمت مكافأة المُحيل"
 
+msgid "Refresh"
+msgstr "تحديث"
+
+msgid "Refresh every minute"
+msgstr "تحديث كل دقيقة"
+
 msgid "Region"
 msgstr "المنطقة"
 
@@ -2024,6 +3044,15 @@ msgstr "مرفوضة"
 
 msgid "Rejected - fix and issue a credit note / new invoice"
 msgstr "مرفوضة - صحّحها وأصدر إشعاراً دائناً / فاتورة جديدة"
+
+msgid "Rejected By ZATCA"
+msgstr "مرفوضة من زاتكا"
+
+msgid "Rejected by ZATCA with {0} error(s): {1}. Fix the cause, then issue a credit note and a new invoice."
+msgstr "رفضتها الهيئة مع {0} خطأ: {1}. صحّح السبب ثم أصدر إشعار دائن وفاتورة جديدة."
+
+msgid "Remaining Before This Invoice"
+msgstr "المتبقي قبل هذه الفاتورة"
 
 msgid "Remarks"
 msgstr "ملاحظات"
@@ -2037,8 +3066,23 @@ msgstr "أزل هذه الصلاحية من المستخدمين أولاً"
 msgid "Removing At Renewal"
 msgstr "تُزال عند التجديد"
 
+msgid "Renew"
+msgstr "تجديد"
+
+msgid "Renew Certificate"
+msgstr "تجديد الشهادة"
+
+msgid "Renew ZATCA certificate"
+msgstr "تجديد شهادة الهيئة"
+
 msgid "Renew the CR and update it on the ZATCA device {0} so invoices keep the right seller ID."
 msgstr "جدّد السجل التجاري وحدّثه في جهاز الزكاة {0} لتبقى بيانات البائع صحيحة في الفواتير."
+
+msgid "Renewal: generating a new private key and CSR"
+msgstr "التجديد: إنشاء مفتاح خاص وطلب توقيع جديدين"
+
+msgid "Renewing certificate"
+msgstr "جارٍ تجديد الشهادة"
 
 msgid "Replay detected"
 msgstr "تم رصد طلب مكرر"
@@ -2052,8 +3096,23 @@ msgstr "أبلغ الآن - مهلة 24 ساعة للفواتير المبسطة
 msgid "Reported"
 msgstr "مُبلّغ عنها"
 
+msgid "Reported (B2C)"
+msgstr "مُبلّغ عنها (B2C)"
+
+msgid "Reported in the next 10-minute batch (24-hour limit)"
+msgstr "تُبلّغ في الدفعة التالية خلال 10 دقائق (مهلة 24 ساعة)"
+
+msgid "Reported right after submit (24-hour limit)"
+msgstr "تُبلّغ مباشرة بعد الترحيل (مهلة 24 ساعة)"
+
 msgid "Reported with Warnings"
 msgstr "مُبلّغ عنها مع تحذيرات"
+
+msgid "Reporting"
+msgstr "الإبلاغ"
+
+msgid "Reports"
+msgstr "التقارير"
 
 msgid "Request expired"
 msgstr "انتهت صلاحية الطلب"
@@ -2064,14 +3123,32 @@ msgstr "جارٍ طلب شهادة الامتثال برمز OTP"
 msgid "Requesting production CSID"
 msgstr "جارٍ طلب شهادة الإنتاج"
 
+msgid "Requesting the renewed certificate with the OTP"
+msgstr "طلب الشهادة المجددة برمز التحقق"
+
 msgid "Require Mobile Number"
 msgstr "رقم الجوال إلزامي"
+
+msgid "Resend all waiting"
+msgstr "إعادة إرسال كل المعلقة"
+
+msgid "Resend selected"
+msgstr "إعادة إرسال المحدد"
 
 msgid "Resend to ZATCA"
 msgstr "إعادة الإرسال للهيئة"
 
 msgid "Reserved Subdomains"
 msgstr "النطاقات الفرعية المحجوزة"
+
+msgid "Response"
+msgstr "الاستجابة"
+
+msgid "Response Body"
+msgstr "نص الاستجابة"
+
+msgid "Response Time (ms)"
+msgstr "زمن الاستجابة (مللي ثانية)"
 
 msgid "Restaurants & Cafes"
 msgstr "مطاعم ومقاهي"
@@ -2082,8 +3159,50 @@ msgstr "استعادة الوصول"
 msgid "Restrictions The Customer May Set"
 msgstr "القيود التي يمكن للعميل تحديدها"
 
+msgid "Result"
+msgstr "النتيجة"
+
 msgid "Retail"
 msgstr "تجزئة"
+
+msgid "Retention"
+msgstr "ضمان محتجز"
+
+msgid "Retention %"
+msgstr "نسبة الضمان %"
+
+msgid "Retention % must be between 0 and 100"
+msgstr "يجب أن تكون نسبة الضمان بين 0 و100"
+
+msgid "Retention (company currency)"
+msgstr "الضمان (عملة الشركة)"
+
+msgid "Retention Accounts Per Company"
+msgstr "حسابات الضمان لكل شركة"
+
+msgid "Retention Amount"
+msgstr "مبلغ الضمان"
+
+msgid "Retention Due Date"
+msgstr "تاريخ استحقاق الضمان"
+
+msgid "Retention Journal Entry"
+msgstr "قيد الضمان"
+
+msgid "Retention Receivable Account"
+msgstr "حساب ضمانات مستحقة القبض"
+
+msgid "Retention Register"
+msgstr "سجل الضمانات المحتجزة"
+
+msgid "Retention cannot be more than the invoice total"
+msgstr "لا يمكن أن يتجاوز الضمان إجمالي الفاتورة"
+
+msgid "Retention withheld by customers is moved from the customer's balance to this account when the invoice is submitted"
+msgstr "يُنقل الضمان المحتجز من رصيد العميل إلى هذا الحساب عند ترحيل الفاتورة"
+
+msgid "Retention withheld on {0}"
+msgstr "ضمان محتجز على {0}"
 
 msgid "Role"
 msgstr "الدور"
@@ -2103,8 +3222,29 @@ msgstr "الأدوار الممنوحة لمسؤولي المستأجرين"
 msgid "Root Domain"
 msgstr "النطاق الرئيسي"
 
+msgid "Row {0} of Original Invoices: choose an invoice or enter the number of an invoice outside ERPNext"
+msgstr "السطر {0} من الفواتير الأصلية: اختر فاتورة أو أدخل رقم فاتورة خارج النظام"
+
+msgid "Row {0}: account {1} does not belong to {2}"
+msgstr "السطر {0}: الحساب {1} لا يتبع {2}"
+
+msgid "Row {0}: item {1} has 0% VAT. Select a ZATCA Exemption Reason (VATEX code) on the invoice, or set it on the tax template."
+msgstr "السطر {0}: الصنف {1} بنسبة ضريبة 0%. اختر سبب الإعفاء لزاتكا (رمز VATEX) في الفاتورة أو حدده في قالب الضريبة."
+
 msgid "Row {0}: item {1} has 0% VAT. Select a ZATCA Exemption Reason (VATEX code) on the invoice."
 msgstr "السطر {0}: الصنف {1} ضريبته 0%. اختر سبب الإعفاء (رمز VATEX) في الفاتورة."
+
+msgid "Row {0}: item {1} has 0% VAT. Select a ZATCA Exemption Reason on the invoice or its tax template."
+msgstr "السطر {0}: الصنف {1} بنسبة 0%. اختر سبب الإعفاء في الفاتورة أو قالب الضريبة."
+
+msgid "Row {0}: {1} is listed twice"
+msgstr "السطر {0}: {1} مكرر"
+
+msgid "Run Health Check"
+msgstr "تشغيل الفحص"
+
+msgid "Run health check"
+msgstr "تشغيل الفحص"
 
 msgid "Running"
 msgstr "قيد التنفيذ"
@@ -2244,6 +3384,9 @@ msgstr "فواتير المبيعات (الإجمالي)"
 msgid "Sales Taxes Template"
 msgstr "قالب ضرائب المبيعات"
 
+msgid "Sales Taxes and Charges Templates (15)"
+msgstr "قوالب ضرائب ورسوم المبيعات (15)"
+
 msgid "Sandbox"
 msgstr "بيئة المطورين"
 
@@ -2283,6 +3426,21 @@ msgstr "الأمان"
 msgid "Segregation Of Duties"
 msgstr "الفصل بين المهام"
 
+msgid "Select invoices first"
+msgstr "اختر الفواتير أولاً"
+
+msgid "Self-billed Invoice (we issue it for the supplier)"
+msgstr "فاتورة فوترة ذاتية (نصدرها نيابة عن المورد)"
+
+msgid "Self-billed e-invoice"
+msgstr "فاتورة إلكترونية بالفوترة الذاتية"
+
+msgid "Self-billed invoices need a Phase 2 device"
+msgstr "تحتاج فواتير الفوترة الذاتية إلى جهاز المرحلة الثانية"
+
+msgid "Self-billing Agreement (we issue this supplier's invoices)"
+msgstr "اتفاقية فوترة ذاتية (نصدر فواتير هذا المورد)"
+
 msgid "Self-hosted Bench"
 msgstr "Bench مستضاف ذاتياً"
 
@@ -2310,11 +3468,53 @@ msgstr "الاسم القانوني للبائع (عربي)"
 msgid "Seller VAT Number"
 msgstr "الرقم الضريبي للبائع"
 
+msgid "Send Daily Summary Email"
+msgstr "إرسال ملخص يومي بالبريد"
+
+msgid "Send In Batches"
+msgstr "إرسال على دفعات"
+
+msgid "Send Invoices To ZATCA"
+msgstr "إرسال الفواتير إلى زاتكا"
+
+msgid "Send On Submit"
+msgstr "إرسال عند الترحيل"
+
 msgid "Send Welcome Email To New Users"
 msgstr "إرسال بريد ترحيبي للمستخدمين الجدد"
 
+msgid "Send every Pending and Failed invoice to ZATCA again, oldest first?"
+msgstr "إعادة إرسال كل الفواتير المعلقة والفاشلة إلى زاتكا، الأقدم أولاً؟"
+
 msgid "Send to ZATCA again"
 msgstr "إعادة الإرسال للهيئة"
+
+msgid "Sending"
+msgstr "الإرسال"
+
+msgid "Sending to ZATCA"
+msgstr "جارٍ الإرسال إلى الهيئة"
+
+msgid "Sending to ZATCA is paused in Fatoora Settings ('Send Invoices To ZATCA' is off)."
+msgstr "الإرسال إلى الهيئة متوقف في إعدادات فاتورة (خيار \"إرسال الفواتير إلى الهيئة\" غير مفعّل)."
+
+msgid "Sending to ZATCA is paused in Fatoora Settings. Invoices are signed and wait as Pending."
+msgstr "الإرسال إلى زاتكا متوقف في إعدادات فاتورة. تُوقَّع الفواتير وتنتظر كمعلقة."
+
+msgid "Sending to ZATCA is paused in Fatoora Settings: the invoice will wait as Pending."
+msgstr "الإرسال للهيئة متوقف في إعدادات فاتورة: ستبقى الفاتورة معلقة."
+
+msgid "Sending to ZATCA is paused. Invoices are still signed and wait as Pending; they are sent when you switch it back on."
+msgstr "الإرسال إلى زاتكا متوقف. تُوقَّع الفواتير وتنتظر كمعلقة، وتُرسل عند إعادة التشغيل."
+
+msgid "Sending to ZATCA…"
+msgstr "جارٍ الإرسال إلى زاتكا…"
+
+msgid "Sent as"
+msgstr "تُرسل كـ"
+
+msgid "Sent for clearance during submit"
+msgstr "تُرسل للاعتماد أثناء الترحيل"
 
 msgid "Services"
 msgstr "خدمات"
@@ -2327,6 +3527,12 @@ msgstr "يُحدد في مواقع العملاء للصلاحيات القاد�
 
 msgid "Set the AI provider in SaaS Settings > AI"
 msgstr "حدّد مزوّد الذكاء الاصطناعي في إعدادات المنصة > الذكاء الاصطناعي"
+
+msgid "Set the Advance Payment Item in Fatoora Settings before deducting advances"
+msgstr "حدّد صنف الدفعة المقدمة في إعدادات فاتورة قبل خصم الدفعات"
+
+msgid "Set the Retention Receivable account for {0} in Fatoora Settings > Retention"
+msgstr "حدّد حساب الضمانات مستحقة القبض لـ {0} في إعدادات فاتورة > الضمان"
 
 msgid "Set when the customer reduces users; applied at renewal"
 msgstr "يُحدد عندما يقلل العميل المستخدمين؛ ويُطبَّق عند التجديد"
@@ -2370,6 +3576,12 @@ msgstr "لا يُجمع مع"
 msgid "Show Announcement Bar"
 msgstr "إظهار شريط الإعلانات"
 
+msgid "Show Discounts"
+msgstr "إظهار الخصومات"
+
+msgid "Show Discounts sends item discounts as price discounts and the invoice discount as a document allowance with a reason"
+msgstr "إظهار الخصومات يرسل خصم الصنف كخصم على السعر وخصم الفاتورة كخصم على مستوى المستند مع سبب"
+
 msgid "Show FAQ"
 msgstr "إظهار الأسئلة الشائعة"
 
@@ -2381,6 +3593,9 @@ msgstr "إظهار \"كيف يعمل\""
 
 msgid "Show In Website Announcement Bar"
 msgstr "الإظهار في شريط إعلانات الموقع"
+
+msgid "Show Invoices"
+msgstr "عرض الفواتير"
 
 msgid "Show On Pricing Page"
 msgstr "العرض في صفحة الأسعار"
@@ -2397,14 +3612,35 @@ msgstr "يظهر للعملاء بالشكل <subdomain>.<root domain>"
 msgid "Signed XML"
 msgstr "ملف XML الموقّع"
 
+msgid "Signed, then cancelled in ERPNext"
+msgstr "موقّعة ثم أُلغيت في ERPNext"
+
 msgid "Signups are closed"
 msgstr "التسجيل مغلق"
 
 msgid "Simplified"
 msgstr "مبسطة"
 
+msgid "Simplified (B2C)"
+msgstr "مبسطة (B2C)"
+
+msgid "Simplified (B2C) Invoices"
+msgstr "الفواتير المبسطة"
+
+msgid "Simplified (B2C) invoices must be reported within 24 hours of issue"
+msgstr "يجب الإبلاغ عن الفواتير المبسطة (B2C) خلال 24 ساعة من إصدارها"
+
+msgid "Simplified invoices must reach ZATCA within 24 hours; alert earlier than that."
+msgstr "يجب أن تصل الفواتير المبسطة إلى زاتكا خلال 24 ساعة؛ اضبط التنبيه قبل ذلك."
+
 msgid "Simulation"
 msgstr "بيئة المحاكاة"
+
+msgid "Since"
+msgstr "منذ"
+
+msgid "Site"
+msgstr "الموقع"
 
 msgid "Site Administrator Password"
 msgstr "كلمة مرور مدير الموقع"
@@ -2433,6 +3669,12 @@ msgstr "تم طلب الموقع {0}"
 msgid "Skipped"
 msgstr "تم التخطي"
 
+msgid "Slow Call Threshold (seconds)"
+msgstr "حد الطلب البطيء (ثوانٍ)"
+
+msgid "So printed invoices carry this app's ZATCA QR, not one made by another app"
+msgstr "لتحمل الفواتير المطبوعة رمز QR من هذا التطبيق وليس من تطبيق آخر"
+
 msgid "Something went wrong. Please try again."
 msgstr "حدث خطأ. حاول مرة أخرى."
 
@@ -2450,6 +3692,18 @@ msgstr "مستقل: مزايا الفوترة الإلكترونية (فاتور
 
 msgid "Standard"
 msgstr "قياسية"
+
+msgid "Standard (B2B)"
+msgstr "ضريبية (B2B)"
+
+msgid "Standard (S)"
+msgstr "أساسية (S)"
+
+msgid "Standard 15%, or zero rated / exempt / out of scope with a reason"
+msgstr "أساسية 15%، أو صفرية / معفاة / خارج النطاق مع ذكر السبب"
+
+msgid "Standard-rated templates must not have an exemption reason"
+msgstr "لا يجوز أن يكون لقالب النسبة الأساسية سبب إعفاء"
 
 msgid "Start / Retry Provisioning"
 msgstr "بدء / إعادة التجهيز"
@@ -2487,6 +3741,9 @@ msgstr "النطاق الفرعي محجوز مسبقاً"
 msgid "Subdomain must be 4-32 characters: lowercase letters, digits and hyphens, starting with a letter."
 msgstr "يجب أن يكون النطاق الفرعي من 4 إلى 32 حرفاً: أحرف إنجليزية صغيرة وأرقام وشرطات، ويبدأ بحرف."
 
+msgid "Submitted invoices with no ZATCA record"
+msgstr "فواتير معتمدة بدون سجل زاتكا"
+
 msgid "Subscription"
 msgstr "الاشتراك"
 
@@ -2505,11 +3762,38 @@ msgstr "أسئلة مقترحة بالعربية (سؤال في كل سطر)"
 msgid "Suggestion applied. Review it before saving."
 msgstr "تم تطبيق الاقتراح. راجعه قبل الحفظ."
 
+msgid "Summary"
+msgstr "ملخصة"
+
+msgid "Summary Invoice"
+msgstr "فاتورة ملخصة"
+
 msgid "Supplier"
 msgstr "المورد"
 
+msgid "Supplier (seller) details"
+msgstr "بيانات المورد (البائع)"
+
 msgid "Supplier Invoice No"
 msgstr "رقم فاتورة المورد"
+
+msgid "Supplier Name (Arabic)"
+msgstr "اسم المورد (عربي)"
+
+msgid "Supplier {0} has no self-billing agreement. Tick it on the Supplier first."
+msgstr "المورد {0} ليس لديه اتفاقية فوترة ذاتية. فعّلها في المورد أولاً."
+
+msgid "Supplier, reason and invoice details"
+msgstr "بيانات المورد والسبب والفاتورة"
+
+msgid "Supply Date (if different)"
+msgstr "تاريخ التوريد (إن اختلف)"
+
+msgid "Supply End Date"
+msgstr "تاريخ انتهاء التوريد"
+
+msgid "Supply End Date cannot be before the Supply Date"
+msgstr "لا يمكن أن يسبق تاريخ انتهاء التوريد تاريخ التوريد"
 
 msgid "Support Email"
 msgstr "بريد الدعم"
@@ -2526,14 +3810,44 @@ msgstr "مخصوم من الرصيد المشترى"
 msgid "Tax Details"
 msgstr "البيانات الضريبية"
 
+msgid "Tax ID (VAT number) is required for a VAT registered business"
+msgstr "الرقم الضريبي مطلوب للمنشأة المسجلة في ضريبة القيمة المضافة"
+
 msgid "Tax Invoice"
 msgstr "فاتورة ضريبية"
+
+msgid "Tax row {0} ({1}) is not a VAT account, so it is not sent to ZATCA as VAT. The ZATCA total will differ from the invoice total."
+msgstr "سطر الضريبة {0} ({1}) ليس حساب ضريبة قيمة مضافة، لذلك لا يُرسل إلى زاتكا كضريبة. سيختلف إجمالي زاتكا عن إجمالي الفاتورة."
+
+msgid "Tax row {0} ({1}) uses charge type '{2}'. ZATCA needs VAT as 'On Net Total', or 'On Previous Row Total' directly after standard-rated charge rows."
+msgstr "سطر الضريبة {0} ({1}) يستخدم نوع الاحتساب '{2}'. تتطلب الهيئة الضريبة \"على صافي الإجمالي\"، أو \"على إجمالي السطر السابق\" بعد أسطر الرسوم الخاضعة مباشرة."
+
+msgid "Tax row {0} ({1}) uses charge type '{2}'. ZATCA needs VAT as 'On Net Total'. Fix the tax template or the row."
+msgstr "سطر الضريبة {0} ({1}) من نوع '{2}'. تتطلب زاتكا أن تكون الضريبة من نوع 'On Net Total'. صحّح قالب الضريبة أو السطر."
+
+msgid "Tax templates"
+msgstr "قوالب الضريبة"
+
+msgid "Tax templates are set up correctly for ZATCA."
+msgstr "قوالب الضريبة مضبوطة بشكل صحيح لزاتكا."
+
+msgid "Tax-table rows on these accounts (freight, delivery, installation) are sent to ZATCA as document charges with their VAT category"
+msgstr "أسطر الضرائب على هذه الحسابات (شحن، توصيل، تركيب) تُرسل للهيئة كرسوم على مستوى الفاتورة مع فئتها الضريبية"
+
+msgid "Taxable"
+msgstr "الخاضع للضريبة"
 
 msgid "Team"
 msgstr "الفريق"
 
 msgid "Team Policy"
 msgstr "سياسة الفريق"
+
+msgid "Template"
+msgstr "القالب"
+
+msgid "Templates that already exist with the same name are kept; only empty ZATCA fields are filled"
+msgstr "تُحفظ القوالب الموجودة بنفس الاسم؛ وتُعبأ حقول الهيئة الفارغة فقط"
 
 msgid "Temporary access: the user is disabled automatically after this date"
 msgstr "وصول مؤقت: يُعطَّل المستخدم تلقائياً بعد هذا التاريخ"
@@ -2589,6 +3903,21 @@ msgstr "مزوّد الذكاء الاصطناعي غير مُعدّ (إعداد
 msgid "The AI service is busy or unavailable. Please try again in a moment."
 msgstr "خدمة الذكاء الاصطناعي مشغولة أو غير متاحة. حاول بعد قليل."
 
+msgid "The Retention Receivable account must be in {0}"
+msgstr "يجب أن يكون حساب الضمانات بعملة {0}"
+
+msgid "The ZATCA certificate expired. Renew it on the device."
+msgstr "انتهت شهادة الهيئة. جدّدها من الجهاز."
+
+msgid "The ZATCA certificate expires in {0} days."
+msgstr "تنتهي شهادة الهيئة خلال {0} يوماً."
+
+msgid "The ZATCA certificate expires in {0} days. Renew it on the device."
+msgstr "تنتهي شهادة الهيئة خلال {0} يوماً. جدّدها من الجهاز."
+
+msgid "The ZATCA certificate has expired. Renew it now."
+msgstr "انتهت شهادة الهيئة. جدّدها الآن."
+
 msgid "The account owner cannot be disabled"
 msgstr "لا يمكن تعطيل مالك الحساب"
 
@@ -2601,8 +3930,26 @@ msgstr "ملفات الصلاحيات المختارة لا تسمح بالتق�
 msgid "The code expires in {0} minutes. If you did not request it, ignore this email."
 msgstr "تنتهي صلاحية الرمز خلال {0} دقائق. إن لم تطلبه فتجاهل هذه الرسالة."
 
+msgid "The credit or debit note reason is too short. Describe why the original invoice changed."
+msgstr "سبب إشعار الدائن أو المدين قصير جداً. وضّح سبب تغيير الفاتورة الأصلية."
+
+msgid "The customer is a {0} but this invoice is set to Simplified (B2C) by hand"
+msgstr "العميل من نوع {0} لكن هذه الفاتورة محددة يدوياً كمبسطة (B2C)"
+
+msgid "The customer's address {0} needs the national address for ZATCA: {1}."
+msgstr "عنوان العميل {0} يحتاج إلى العنوان الوطني للهيئة: {1}."
+
 msgid "The free trial of this module was already used"
 msgstr "تم استخدام التجربة المجانية لهذه الوحدة مسبقاً"
+
+msgid "The printed VAT differs from the VAT on the e-invoice. Usually row-wise tax rounding or a tax row that is not a VAT account."
+msgstr "الضريبة المطبوعة تختلف عن ضريبة الفاتورة الإلكترونية. السبب غالباً التقريب لكل سطر أو سطر ضريبة ليس على حساب ضريبة القيمة المضافة."
+
+msgid "The site's background scheduler is off, so nothing is sent automatically. Turn the scheduler on for this site, or click 'Send to ZATCA again'."
+msgstr "المجدول في الخلفية متوقف على الموقع، لذا لا يُرسل شيء تلقائياً. شغّل المجدول للموقع أو اضغط \"إرسال إلى الهيئة مجدداً\"."
+
+msgid "The stored XML of {0} was damaged and could not be restored exactly. Create a new credit note and invoice instead."
+msgstr "ملف XML المحفوظ لـ {0} تالف ولم يمكن استعادته بدقة. أنشئ إشعار دائن وفاتورة جديدين بدلاً من ذلك."
 
 msgid "The tenant of a record cannot be changed"
 msgstr "لا يمكن تغيير المستأجر المالك للسجل"
@@ -2613,8 +3960,14 @@ msgstr "المظهر"
 msgid "These access profiles are not available on your plan: {0}"
 msgstr "ملفات الصلاحيات هذه غير متاحة في باقتك: {0}"
 
+msgid "These invoices are in the ZATCA chain. If they reached ZATCA, issue a credit note."
+msgstr "هذه الفواتير ضمن سلسلة زاتكا. إذا وصلت إلى زاتكا فأصدر إشعاراً دائناً."
+
 msgid "These invoices need attention (see the ZATCA Compliance Audit report):"
 msgstr "هذه الفواتير تحتاج متابعة (راجع تقرير تدقيق الامتثال للفوترة الإلكترونية):"
+
+msgid "These invoices need attention. Open ZATCA Monitor for details and to resend:"
+msgstr "هذه الفواتير تحتاج إلى متابعة. افتح مراقبة زاتكا للتفاصيل وإعادة الإرسال:"
 
 msgid "These roles are not available on your plan: {0}"
 msgstr "هذه الأدوار غير متاحة في باقتك: {0}"
@@ -2625,6 +3978,12 @@ msgstr "هذه الإعدادات يديرها مزوّد الخدمة ولا ي
 msgid "Thinking…"
 msgstr "جارٍ التفكير…"
 
+msgid "Third party"
+msgstr "طرف ثالث"
+
+msgid "Third-party Invoice"
+msgstr "فاتورة طرف ثالث"
+
 msgid "This PDF is a scanned image. Upload a photo or screenshot of the invoice (JPG/PNG) instead."
 msgstr "ملف PDF هذا صورة ممسوحة. ارفع صورة أو لقطة شاشة للفاتورة (JPG/PNG) بدلاً منه."
 
@@ -2633,6 +3992,9 @@ msgstr "هذا الموقع كمستأجر"
 
 msgid "This action is not available here"
 msgstr "هذا الإجراء غير متاح هنا"
+
+msgid "This company has no ZATCA device, so advance payment invoices cannot be used"
+msgstr "لا يوجد جهاز للهيئة لهذه الشركة، لذا لا يمكن استخدام فواتير الدفعات المقدمة"
 
 msgid "This device has signed invoices and cannot be deleted."
 msgstr "هذا الجهاز لديه فواتير موقّعة ولا يمكن حذفه."
@@ -2646,14 +4008,23 @@ msgstr "هذا البريد لديه حساب مع شركة أخرى"
 msgid "This email is already registered. Please log in."
 msgstr "هذا البريد مسجل مسبقاً. يرجى تسجيل الدخول."
 
+msgid "This export invoice charges VAT. Exports are normally zero rated (VATEX-SA-32 goods, VATEX-SA-33 services)."
+msgstr "فاتورة التصدير هذه تحتسب ضريبة. الصادرات عادةً خاضعة لنسبة صفر (VATEX-SA-32 للسلع، VATEX-SA-33 للخدمات)."
+
 msgid "This invoice has no ZATCA XML yet"
 msgstr "لا يوجد ملف XML للزكاة لهذه الفاتورة بعد"
+
+msgid "This invoice is already submitted. ZATCA status: {0}"
+msgstr "هذه الفاتورة مرحّلة مسبقاً. حالة الهيئة: {0}"
 
 msgid "This invoice is cancelled"
 msgstr "هذه الفاتورة ملغاة"
 
 msgid "This invoice was already {0} by ZATCA and cannot be cancelled. Issue a Credit Note (Return) instead."
 msgstr "هذه الفاتورة {0} لدى الهيئة ولا يمكن إلغاؤها. أصدر إشعاراً دائناً (مرتجع) بدلاً من ذلك."
+
+msgid "This invoice would be rejected by ZATCA:"
+msgstr "سترفض الهيئة هذه الفاتورة:"
 
 msgid "This module cannot be tried"
 msgstr "لا يمكن تجربة هذه الوحدة"
@@ -2706,6 +4077,9 @@ msgstr "يبيع هذا الموقع الباقات ويستلم المدفوع�
 msgid "This subdomain is reserved"
 msgstr "هذا النطاق الفرعي محجوز"
 
+msgid "Time"
+msgstr "الوقت"
+
 msgid "Timeout (seconds)"
 msgstr "المهلة (ثوانٍ)"
 
@@ -2718,8 +4092,14 @@ msgstr "العنوان"
 msgid "Title (Arabic)"
 msgstr "العنوان (عربي)"
 
+msgid "To"
+msgstr "إلى"
+
 msgid "To Date"
 msgstr "إلى تاريخ"
+
+msgid "Today"
+msgstr "اليوم"
 
 msgid "Too many attempts. Request a new code."
 msgstr "محاولات كثيرة. اطلب رمزاً جديداً."
@@ -2730,8 +4110,14 @@ msgstr "استدعاءات الأدوات (للتدقيق)"
 msgid "Tools"
 msgstr "الأدوات"
 
+msgid "Top errors and warnings"
+msgstr "أكثر الأخطاء والتحذيرات"
+
 msgid "Top-up amount must be between 10 and 100,000"
 msgstr "يجب أن يكون مبلغ الشحن بين 10 و100,000"
+
+msgid "Total"
+msgstr "الإجمالي"
 
 msgid "Total Users Allowed"
 msgstr "إجمالي المستخدمين المسموح بهم"
@@ -2744,6 +4130,12 @@ msgstr "الإجمالي في الفاتورة"
 
 msgid "Totals"
 msgstr "الإجماليات"
+
+msgid "Totals sent"
+msgstr "الإجماليات المرسلة"
+
+msgid "Transaction Code (KSA-2)"
+msgstr "رمز المعاملة (KSA-2)"
 
 msgid "Treat As Standard (B2B) When"
 msgstr "اعتبارها قياسية (بين المنشآت) عندما"
@@ -2775,6 +4167,12 @@ msgstr "النوع"
 msgid "Typography & Brand"
 msgstr "الخطوط والعلامة"
 
+msgid "UBL 2.1 XML, XAdES signature and QR code"
+msgstr "ملف UBL 2.1 وتوقيع XAdES ورمز QR"
+
+msgid "UOM"
+msgstr "وحدة القياس"
+
 msgid "URL"
 msgstr "الرابط"
 
@@ -2790,11 +4188,23 @@ msgstr "مستأجر غير معروف {0}"
 msgid "Unpaid"
 msgstr "غير مدفوعة"
 
+msgid "Untick to pause all ZATCA submissions on this site (invoices still get Phase 1 QR codes if a Phase 1 device exists)"
+msgstr "ألغِ التحديد لإيقاف كل الإرسال إلى زاتكا على هذا الموقع (تحصل الفواتير على رمز QR للمرحلة الأولى إن وُجد جهاز للمرحلة الأولى)"
+
 msgid "Until"
 msgstr "حتى"
 
 msgid "Update Site Config"
 msgstr "تحديث إعدادات الموقع"
+
+msgid "Updated"
+msgstr "آخر تحديث"
+
+msgid "Updated (ZATCA fields filled)"
+msgstr "محدّثة (عُبئت حقول الهيئة)"
+
+msgid "Updated every 10 minutes while the site's scheduler runs"
+msgstr "يُحدّث كل 10 دقائق ما دام مجدول الموقع يعمل"
 
 msgid "Upgrade"
 msgstr "ترقية"
@@ -2841,6 +4251,9 @@ msgstr "تم بلوغ الحد الأقصى للمستخدمين"
 msgid "User not found or disabled"
 msgstr "المستخدم غير موجود أو معطّل"
 
+msgid "User {0} is already a cashier on device {1} for the same {2}"
+msgstr "المستخدم {0} كاشير مسبقاً على الجهاز {1} لنفس {2}"
+
 msgid "Users"
 msgstr "المستخدمون"
 
@@ -2856,11 +4269,38 @@ msgstr "المستخدمون الذين صلاحياتهم كلها للعرض �
 msgid "Users, Modules & Access"
 msgstr "المستخدمون والوحدات والصلاحيات"
 
+msgid "Usually: no device for the company or POS profile, or the device was not connected when the invoice was submitted."
+msgstr "غالباً: لا يوجد جهاز للشركة أو لنقطة البيع، أو لم يكن الجهاز مرتبطاً عند اعتماد الفاتورة."
+
 msgid "VAT"
 msgstr "ضريبة القيمة المضافة"
 
 msgid "VAT %"
 msgstr "نسبة الضريبة %"
+
+msgid "VAT Accepted"
+msgstr "الضريبة المقبولة"
+
+msgid "VAT Account"
+msgstr "حساب الضريبة"
+
+msgid "VAT Accounts"
+msgstr "حسابات الضريبة"
+
+msgid "VAT Accounts Per Company"
+msgstr "حسابات الضريبة لكل شركة"
+
+msgid "VAT Amount (SAR)"
+msgstr "مبلغ الضريبة (ريال)"
+
+msgid "VAT Category"
+msgstr "الفئة الضريبية"
+
+msgid "VAT Deducted"
+msgstr "الضريبة المخصومة"
+
+msgid "VAT Difference (ERPNext - ZATCA)"
+msgstr "فرق الضريبة (النظام - الهيئة)"
 
 msgid "VAT Exemption Reason (for 0% lines)"
 msgstr "سبب الإعفاء الضريبي (لبنود 0%)"
@@ -2871,8 +4311,38 @@ msgstr "الرقم الضريبي"
 msgid "VAT Number (15 digits)"
 msgstr "الرقم الضريبي (15 رقماً)"
 
+msgid "VAT Phase 1"
+msgstr "ضريبة المرحلة الأولى"
+
 msgid "VAT Rate %"
 msgstr "نسبة ضريبة القيمة المضافة %"
+
+msgid "VAT Registered Business"
+msgstr "منشأة مسجلة في ضريبة القيمة المضافة"
+
+msgid "VAT Rejected"
+msgstr "الضريبة المرفوضة"
+
+msgid "VAT Waiting"
+msgstr "الضريبة المعلقة"
+
+msgid "VAT accepted by ZATCA"
+msgstr "الضريبة المقبولة من زاتكا"
+
+msgid "VAT accounts"
+msgstr "حسابات الضريبة"
+
+msgid "VAT in ERPNext"
+msgstr "الضريبة في ERPNext"
+
+msgid "VAT in ERPNext - VAT to ZATCA"
+msgstr "ضريبة النظام - ضريبة الهيئة"
+
+msgid "VAT in ERPNext differs from the e-invoice VAT by {0}"
+msgstr "ضريبة النظام تختلف عن ضريبة الفاتورة الإلكترونية بمقدار {0}"
+
+msgid "VAT number (15 digits, starting and ending with 3)"
+msgstr "الرقم الضريبي (15 رقماً يبدأ وينتهي بـ 3)"
 
 msgid "VAT number and totals look consistent."
 msgstr "الرقم الضريبي والإجماليات متسقة."
@@ -2883,11 +4353,35 @@ msgstr "يجب أن يتكون الرقم الضريبي من 15 رقماً يب
 msgid "VAT number must be 15 digits, starting and ending with 3."
 msgstr "يجب أن يتكون الرقم الضريبي من 15 رقماً يبدأ وينتهي بالرقم 3."
 
+msgid "VAT number must be exactly 15 digits (0-9), starting and ending with 3. It has {0} characters."
+msgstr "يجب أن يكون الرقم الضريبي 15 رقماً بالضبط (0-9) يبدأ وينتهي بـ 3. عدد خاناته الحالي {0}."
+
 msgid "VAT number or other ID (Customer > ZATCA ID)"
 msgstr "الرقم الضريبي أو معرّف آخر (العميل > معرّف الزكاة)"
 
 msgid "VAT number, environment and invoice types are locked after onboarding. Create a new device instead."
 msgstr "الرقم الضريبي والبيئة وأنواع الفواتير مقفلة بعد الربط. أنشئ جهازاً جديداً بدلاً من ذلك."
+
+msgid "VAT on purchases"
+msgstr "الضريبة على المشتريات"
+
+msgid "VAT on sales"
+msgstr "الضريبة على المبيعات"
+
+msgid "VAT rate is {0}%. The KSA standard rate is 15%."
+msgstr "نسبة الضريبة {0}%. النسبة الأساسية في المملكة 15%."
+
+msgid "VAT row {0} uses charge type '{1}'. ZATCA needs 'On Net Total'."
+msgstr "سطر الضريبة {0} من نوع '{1}'. تتطلب زاتكا 'On Net Total'."
+
+msgid "VAT rows and tax templates"
+msgstr "أسطر الضريبة وقوالبها"
+
+msgid "VAT {0}%"
+msgstr "ضريبة القيمة المضافة {0}%"
+
+msgid "VAT: ERPNext vs ZATCA"
+msgstr "الضريبة: ERPNext مقابل زاتكا"
 
 msgid "Valid From"
 msgstr "صالح من"
@@ -2900,6 +4394,9 @@ msgstr "لا يمكن أن يسبق تاريخ الانتهاء تاريخ ال�
 
 msgid "Valid Until"
 msgstr "صالح حتى"
+
+msgid "Valid for {0} more days"
+msgstr "صالحة لمدة {0} يوماً أخرى"
 
 msgid "Value"
 msgstr "القيمة"
@@ -2931,8 +4428,14 @@ msgstr "مستخدمو العرض فقط"
 msgid "Vision Model (document scanning)"
 msgstr "نموذج الرؤية (مسح المستندات)"
 
+msgid "Waiting"
+msgstr "معلقة"
+
 msgid "Waiting For Seat"
 msgstr "بانتظار مقعد"
+
+msgid "Waiting For ZATCA"
+msgstr "بانتظار زاتكا"
 
 msgid "Waiting for a free user seat"
 msgstr "بانتظار مقعد مستخدم شاغر"
@@ -2940,8 +4443,17 @@ msgstr "بانتظار مقعد مستخدم شاغر"
 msgid "Waiting for a seat"
 msgstr "بانتظار مقعد"
 
+msgid "Waiting for the next 10-minute batch."
+msgstr "بانتظار الدفعة التالية خلال 10 دقائق."
+
+msgid "Waiting for the next 10-minute run of background sending."
+msgstr "بانتظار التشغيل التالي للإرسال في الخلفية خلال 10 دقائق."
+
 msgid "Waiting to be reported"
 msgstr "بانتظار الإبلاغ"
+
+msgid "Waiting to send"
+msgstr "بانتظار الإرسال"
 
 msgid "Wallet"
 msgstr "المحفظة"
@@ -2976,6 +4488,18 @@ msgstr "لا يمكن حذف حركات المحفظة"
 msgid "Warehouse"
 msgstr "المستودع"
 
+msgid "Warn Before Certificate Expiry (days)"
+msgstr "التنبيه قبل انتهاء الشهادة (أيام)"
+
+msgid "Warn Only"
+msgstr "تحذير فقط"
+
+msgid "Warning"
+msgstr "تحذير"
+
+msgid "Warnings"
+msgstr "التحذيرات"
+
 msgid "We received your payment for invoice {0}: {1} {2} (incl. VAT {3})."
 msgstr "استلمنا دفعتك للفاتورة {0}: {1} {2} (منها ضريبة {3})."
 
@@ -2996,6 +4520,18 @@ msgstr "عند الإيقاف يكون التعارض تنبيهاً فقط"
 
 msgid "Wholesale & Distribution"
 msgstr "جملة وتوزيع"
+
+msgid "Why Not Synced / Last Result"
+msgstr "سبب عدم المزامنة / آخر نتيجة"
+
+msgid "Why not synced"
+msgstr "سبب عدم المزامنة"
+
+msgid "With several devices on one POS profile, list the users whose invoices this device signs"
+msgstr "عند وجود عدة أجهزة لنفس ملف نقاط البيع، حدّد المستخدمين الذين يوقّع هذا الجهاز فواتيرهم"
+
+msgid "With warnings"
+msgstr "بتحذيرات"
 
 msgid "Written like a briefing for a new colleague: tone, what to focus on, what never to do"
 msgstr "اكتبها كإحاطة لزميل جديد: الأسلوب وما يركز عليه وما لا يفعله أبداً"
@@ -3096,11 +4632,62 @@ msgstr "هيئة الزكاة والضريبة والجمارك"
 msgid "ZATCA (Fatoora)"
 msgstr "الفوترة الإلكترونية (فاتورة)"
 
+msgid "ZATCA - Credit / Debit Note Reason"
+msgstr "الهيئة - سبب إشعار الدائن / المدين"
+
+msgid "ZATCA - Credit Note Reason"
+msgstr "الهيئة - سبب إشعار الدائن"
+
+msgid "ZATCA - address incomplete"
+msgstr "الهيئة - العنوان غير مكتمل"
+
+msgid "ZATCA - advance deduction"
+msgstr "الهيئة - خصم الدفعة المقدمة"
+
+msgid "ZATCA - buyer ID"
+msgstr "الهيئة - معرّف المشتري"
+
+msgid "ZATCA - buyer address incomplete"
+msgstr "الهيئة - عنوان المشتري غير مكتمل"
+
 msgid "ZATCA - buyer details missing"
 msgstr "الزكاة - بيانات المشتري ناقصة"
 
+msgid "ZATCA - check the invoice"
+msgstr "الهيئة - تحقق من الفاتورة"
+
+msgid "ZATCA - customer VAT number"
+msgstr "الهيئة - الرقم الضريبي للعميل"
+
+msgid "ZATCA - customer details"
+msgstr "الهيئة - بيانات العميل"
+
+msgid "ZATCA - customer {0}"
+msgstr "الهيئة - العميل {0}"
+
+msgid "ZATCA - invoice type"
+msgstr "الهيئة - نوع الفاتورة"
+
+msgid "ZATCA - stored XML damaged"
+msgstr "الهيئة - ملف XML المحفوظ تالف"
+
+msgid "ZATCA - supplier CR"
+msgstr "الهيئة - السجل التجاري للمورد"
+
+msgid "ZATCA - supplier VAT number"
+msgstr "الهيئة - الرقم الضريبي للمورد"
+
+msgid "ZATCA - supplier details missing"
+msgstr "الهيئة - بيانات المورد ناقصة"
+
+msgid "ZATCA API, last 24 hours"
+msgstr "واجهة زاتكا، آخر 24 ساعة"
+
 msgid "ZATCA Buyer ID Number"
 msgstr "رقم معرّف المشتري (الزكاة)"
+
+msgid "ZATCA Buyer ID Number is required for a business that is not VAT registered (usually its CR, 10 digits)"
+msgstr "رقم معرّف المشتري مطلوب للمنشأة غير المسجلة في الضريبة (عادة السجل التجاري، 10 أرقام)"
 
 msgid "ZATCA Buyer ID Type"
 msgstr "نوع معرّف المشتري (الزكاة)"
@@ -3108,17 +4695,38 @@ msgstr "نوع معرّف المشتري (الزكاة)"
 msgid "ZATCA Compliance Audit"
 msgstr "تدقيق الامتثال للفوترة الإلكترونية"
 
+msgid "ZATCA Customer Type"
+msgstr "نوع العميل للهيئة"
+
 msgid "ZATCA E-Invoicing"
-msgstr "الفوترة الإلكترونية"
+msgstr "الفوترة الإلكترونية (زاتكا)"
 
 msgid "ZATCA Environment"
 msgstr "بيئة الهيئة"
+
+msgid "ZATCA Error Analysis"
+msgstr "تحليل أخطاء زاتكا"
+
+msgid "ZATCA Exemption Reason"
+msgstr "سبب الإعفاء لزاتكا"
+
+msgid "ZATCA Invoice Kind"
+msgstr "نوع فاتورة الهيئة"
 
 msgid "ZATCA Invoice Type"
 msgstr "نوع فاتورة الزكاة"
 
 msgid "ZATCA Log"
 msgstr "سجل الزكاة"
+
+msgid "ZATCA Message"
+msgstr "رسالة الهيئة"
+
+msgid "ZATCA Missing Invoices"
+msgstr "الفواتير غير المرسلة إلى زاتكا"
+
+msgid "ZATCA Monitor"
+msgstr "مراقبة زاتكا"
 
 msgid "ZATCA Payment Means"
 msgstr "وسيلة الدفع (الزكاة)"
@@ -3132,6 +4740,12 @@ msgstr "رمز QR للزكاة (المرحلة الأولى)"
 msgid "ZATCA Record"
 msgstr "سجل الزكاة"
 
+msgid "ZATCA Records"
+msgstr "سجلات زاتكا"
+
+msgid "ZATCA References"
+msgstr "مراجع الهيئة"
+
 msgid "ZATCA Reports"
 msgstr "تقارير الزكاة"
 
@@ -3141,41 +4755,140 @@ msgstr "رد الهيئة"
 msgid "ZATCA Status"
 msgstr "حالة الزكاة"
 
+msgid "ZATCA Tax Category"
+msgstr "فئة الضريبة لزاتكا"
+
 msgid "ZATCA UUID"
 msgstr "المعرّف الفريد (الزكاة)"
 
 msgid "ZATCA Unit Code (UN/ECE)"
 msgstr "رمز الوحدة للزكاة (UN/ECE)"
 
+msgid "ZATCA VAT Reconciliation"
+msgstr "مطابقة الضريبة مع زاتكا"
+
+msgid "ZATCA answered HTTP {0}."
+msgstr "ردّت الهيئة HTTP {0}."
+
+msgid "ZATCA answered HTTP {0}: {1}."
+msgstr "ردّت الهيئة HTTP {0}: {1}."
+
+msgid "ZATCA asks for compliance checks again; running them now"
+msgstr "تطلب الهيئة فحوص الامتثال مجدداً؛ جارٍ تشغيلها الآن"
+
+msgid "ZATCA business rule"
+msgstr "قاعدة من قواعد الهيئة"
+
+msgid "ZATCA business rules"
+msgstr "قواعد الهيئة"
+
 msgid "ZATCA certificate for {0} expires on {1}"
 msgstr "شهادة الزكاة للجهاز {0} تنتهي في {1}"
+
+msgid "ZATCA check: ready to submit"
+msgstr "فحص الهيئة: جاهزة للترحيل"
+
+msgid "ZATCA check: ready, {0} warning(s)"
+msgstr "فحص الهيئة: جاهزة، {0} تحذير"
+
+msgid "ZATCA check: {0}"
+msgstr "فحص الهيئة: {0}"
+
+msgid "ZATCA check: {0} problem(s)"
+msgstr "فحص الهيئة: {0} مشكلة"
+
+msgid "ZATCA check: {0} problem(s). Click 'Check ZATCA' for details."
+msgstr "فحص الهيئة: {0} مشكلة. اضغط \"فحص الهيئة\" للتفاصيل."
 
 msgid "ZATCA clearance failed: {0}"
 msgstr "فشل التخليص لدى الهيئة: {0}"
 
+msgid "ZATCA could not be reached: {0}.{1}"
+msgstr "تعذّر الوصول إلى الهيئة: {0}.{1}"
+
+msgid "ZATCA device"
+msgstr "جهاز الهيئة"
+
 msgid "ZATCA device {0} is not onboarded yet (status: {1}). Open it and click 'Connect to ZATCA'."
 msgstr "جهاز الزكاة {0} غير مربوط بعد (الحالة: {1}). افتحه واضغط \"الربط مع هيئة الزكاة\"."
+
+msgid "ZATCA device {0} needs attention"
+msgstr "جهاز زاتكا {0} يحتاج إلى متابعة"
+
+msgid "ZATCA does not accept invoices dated in the future. Change the posting date to today or earlier."
+msgstr "لا تقبل الهيئة فواتير بتاريخ مستقبلي. غيّر تاريخ الترحيل إلى اليوم أو قبله."
+
+msgid "ZATCA kind: {0}"
+msgstr "نوع الهيئة: {0}"
 
 msgid "ZATCA onboarding failed"
 msgstr "فشل الربط مع الهيئة"
 
+msgid "ZATCA records"
+msgstr "سجلات زاتكا"
+
+msgid "ZATCA refused the device's credentials (HTTP {0}). Renew or reconnect the device.{1}"
+msgstr "رفضت الهيئة بيانات اعتماد الجهاز (HTTP {0}). جدّد الجهاز أو أعد ربطه.{1}"
+
+msgid "ZATCA rejected invoice {0}"
+msgstr "رفضت زاتكا الفاتورة {0}"
+
+msgid "ZATCA rejected {0} ({1}, {2})."
+msgstr "رفضت زاتكا {0} ({1}، {2})."
+
 msgid "ZATCA send failed"
 msgstr "فشل الإرسال للهيئة"
+
+msgid "ZATCA status"
+msgstr "حالة زاتكا"
+
+msgid "ZATCA tax setup"
+msgstr "إعداد الضريبة لزاتكا"
+
+msgid "ZATCA's service had an error (HTTP {0}). It will be retried.{1}"
+msgstr "حدث خطأ في خدمة الهيئة (HTTP {0}). ستُعاد المحاولة.{1}"
+
+msgid "ZATCA: why not synced"
+msgstr "الهيئة: سبب عدم المزامنة"
 
 msgid "ZATCA: {0}"
 msgstr "الزكاة: {0}"
 
+msgid "Zero rated (Z)"
+msgstr "صفرية (Z)"
+
 msgid "a control plane"
 msgstr "لوحة تحكم مركزية"
+
+msgid "additional number (4 digits)"
+msgstr "الرقم الإضافي (4 أرقام)"
 
 msgid "building number"
 msgstr "رقم المبنى"
 
+msgid "building number (4 digits)"
+msgstr "رقم المبنى (4 أرقام)"
+
 msgid "city"
 msgstr "المدينة"
 
+msgid "commercial registration (10 digits)"
+msgstr "السجل التجاري (10 أرقام)"
+
+msgid "commercial registration must be exactly 10 digits"
+msgstr "السجل التجاري يجب أن يكون 10 أرقام بالضبط"
+
+msgid "created"
+msgstr "تم الإنشاء"
+
 msgid "customer name"
 msgstr "اسم العميل"
+
+msgid "days"
+msgstr "أيام"
+
+msgid "deadline passed"
+msgstr "تجاوزت المهلة"
 
 msgid "district"
 msgstr "الحي"
@@ -3192,26 +4905,62 @@ msgstr "مثل hrms. تُعرض فقط في الباقات التي تتضمن �
 msgid "free"
 msgstr "مجاناً"
 
+msgid "letters and digits only, no spaces or symbols"
+msgstr "أحرف وأرقام فقط، بدون مسافات أو رموز"
+
 msgid "lines"
 msgstr "بنود"
+
+msgid "national ID must be exactly 10 digits starting with 1"
+msgstr "رقم الهوية الوطنية يجب أن يكون 10 أرقام بالضبط ويبدأ بـ 1"
 
 msgid "nginx not regenerated ({0}). With a wildcard server block this is not required."
 msgstr "لم يُعَد إنشاء إعدادات nginx ({0}). مع إعداد خادم شامل لا يلزم ذلك."
 
+msgid "no response"
+msgstr "لا يوجد رد"
+
 msgid "postal code"
 msgstr "الرمز البريدي"
+
+msgid "postal code (5 digits)"
+msgstr "الرمز البريدي (5 أرقام)"
 
 msgid "street (Address Line 1)"
 msgstr "الشارع (سطر العنوان 1)"
 
+msgid "street and city"
+msgstr "الشارع والمدينة"
+
+msgid "supplier name"
+msgstr "اسم المورد"
+
+msgid "tax identification number (TIN) must be exactly 10 digits"
+msgstr "الرقم المميز (TIN) يجب أن يكون 10 أرقام بالضبط"
+
 msgid "tenant_id missing"
 msgstr "معرّف المستأجر مفقود"
+
+msgid "type"
+msgstr "النوع"
 
 msgid "view-only"
 msgstr "عرض فقط"
 
+msgid "{0} UUIDs are used by more than one ZATCA record"
+msgstr "{0} من معرّفات UUID مستخدمة في أكثر من سجل"
+
+msgid "{0} ZATCA records have damaged XML; they are restored automatically when sent: {1}"
+msgstr "{0} من سجلات الهيئة بها ملفات XML تالفة؛ تُستعاد تلقائياً عند الإرسال: {1}"
+
+msgid "{0} added to the VAT accounts in Fatoora Settings"
+msgstr "أُضيف {0} إلى حسابات الضريبة في إعدادات فاتورة"
+
 msgid "{0} and {1} should not be given to the same person"
 msgstr "لا ينبغي منح {0} و{1} للشخص نفسه"
+
+msgid "{0} earlier invoices of this device are not accepted yet (Pending, Failed or Rejected). Check the ZATCA Monitor."
+msgstr "{0} فاتورة سابقة لهذا الجهاز لم تُقبل بعد (معلقة أو فاشلة أو مرفوضة). راجع مراقب الهيئة."
 
 msgid "{0} extra users for the remaining {1} days"
 msgstr "{0} مستخدمين إضافيين عن الأيام المتبقية ({1})"
@@ -3222,17 +4971,56 @@ msgstr "{0} شاغر"
 msgid "{0} free days added: {1}"
 msgstr "تمت إضافة {0} أيام مجانية: {1}"
 
+msgid "{0} h late"
+msgstr "متأخرة {0} ساعة"
+
+msgid "{0} has no ZATCA device. Nothing will be sent to ZATCA."
+msgstr "{0} ليس لديها جهاز هيئة. لن يُرسل شيء للهيئة."
+
+msgid "{0} hours left to report"
+msgstr "متبقٍ {0} ساعات للإبلاغ"
+
+msgid "{0} hours left to report this invoice to ZATCA"
+msgstr "متبقٍ {0} ساعات للإبلاغ عن هذه الفاتورة إلى زاتكا"
+
 msgid "{0} invoices are not yet accepted by ZATCA"
 msgstr "{0} فواتير لم تقبلها الهيئة بعد"
 
+msgid "{0} is Phase 1: a QR code is printed and nothing is sent to ZATCA."
+msgstr "{0} في المرحلة الأولى: يُطبع رمز QR ولا يُرسل شيء للهيئة."
+
+msgid "{0} is installed on this site and already includes ZATCA e-invoicing. Use it instead of Neotec Fatoora."
+msgstr "{0} مثبت على هذا الموقع ويتضمن الفوترة الإلكترونية لزاتكا. استخدمه بدلاً من Neotec Fatoora."
+
+msgid "{0} is installed on this site. Neotec SaaS Hub already includes the same ZATCA (Fatoora) engine: uninstall {0} first."
+msgstr "{0} مثبّت على هذا الموقع. يتضمن Neotec SaaS Hub محرك الفوترة الإلكترونية (فاتورة) نفسه: أزل تثبيت {0} أولاً."
+
+msgid "{0} is not a ZATCA exemption reason"
+msgstr "{0} ليس سبب إعفاء معتمد لدى زاتكا"
+
+msgid "{0} is not a submitted advance payment invoice"
+msgstr "{0} ليست فاتورة دفعة مقدمة مرحّلة"
+
+msgid "{0} is not a valid email address"
+msgstr "{0} ليس بريداً إلكترونياً صحيحاً"
+
 msgid "{0} is not available on this plan"
 msgstr "{0} غير متاحة في هذه الباقة"
+
+msgid "{0} is not connected to ZATCA (status: {1}). Open it and click 'Connect to ZATCA'."
+msgstr "{0} غير مربوط بالهيئة (الحالة: {1}). افتحه واضغط \"الربط مع الهيئة\"."
 
 msgid "{0} is not included in this plan. Choose a bigger plan to use it."
 msgstr "{0} غير مشمولة في هذه الباقة. اختر باقة أكبر لاستخدامها."
 
 msgid "{0} must be a colour like #0f766e"
 msgstr "يجب أن يكون {0} لوناً مثل #0f766e"
+
+msgid "{0} must be exactly {1} digits (0-9). It has {2} characters."
+msgstr "يجب أن يكون {0} {1} أرقام بالضبط (0-9). عدد خاناته الحالي {2}."
+
+msgid "{0} needs: {1}"
+msgstr "{0} يحتاج: {1}"
 
 msgid "{0} opened the tenant ERP via support login"
 msgstr "فتح {0} نظام المستأجر عبر دخول الدعم"
@@ -3243,6 +5031,18 @@ msgstr "{0} لكل مستخدم شهرياً"
 msgid "{0} plan - {1} ({2} to {3})"
 msgstr "باقة {0} - {1} (من {2} إلى {3})"
 
+msgid "{0} rejected in 7 days"
+msgstr "{0} مرفوضة خلال 7 أيام"
+
+msgid "{0} simplified invoices passed the 24-hour reporting deadline"
+msgstr "{0} فواتير مبسطة تجاوزت مهلة الإبلاغ (24 ساعة)"
+
+msgid "{0} tax template problems would send wrong VAT to ZATCA (see Tax templates on the monitor)"
+msgstr "{0} مشكلات في قوالب الضريبة سترسل ضريبة خاطئة إلى زاتكا (راجع قوالب الضريبة في شاشة المراقبة)"
+
+msgid "{0} tax template warnings"
+msgstr "{0} تنبيهات في قوالب الضريبة"
+
 msgid "{0} users are active. Disable users first, then reduce."
 msgstr "يوجد {0} مستخدمين نشطين. عطّل بعض المستخدمين أولاً ثم قلّل العدد."
 
@@ -3251,6 +5051,21 @@ msgstr "{0} مستخدمين بانتظار مقعد شاغر. يُفعَّلو�
 
 msgid "{0} users have not logged in for {1} days. Disable them to free their seats."
 msgstr "{0} مستخدمين لم يسجلوا الدخول منذ {1} يوماً. عطّلهم لتحرير مقاعدهم."
+
+msgid "{0} warning(s) to review"
+msgstr "{0} تحذير للمراجعة"
+
+msgid "{0} was not a self-billed invoice"
+msgstr "{0} ليست فاتورة فوترة ذاتية"
+
+msgid "{0} · {1} · connected"
+msgstr "{0} · {1} · مربوط"
+
+msgid "{} Rejected"
+msgstr "{} مرفوضة"
+
+msgid "{} Waiting"
+msgstr "{} معلقة"
 
 msgid "✨ Suggest access"
 msgstr "✨ اقترح الصلاحيات"

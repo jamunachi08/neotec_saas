@@ -126,7 +126,7 @@ class TestIsolationFixes(TestCase):
 
 class TestZatcaRetry(TestCase):
 	def test_backoff_covers_24h(self):
-		from neotec_saas.fatoora.events import retry_delay_minutes
+		from neotec_saas.saas_fatoora.events import retry_delay_minutes
 
 		elapsed, attempts = 0, 0
 		while elapsed < 24 * 60:

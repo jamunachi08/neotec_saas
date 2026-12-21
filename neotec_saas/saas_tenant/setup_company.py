@@ -246,7 +246,7 @@ def ksa_defaults(company: str, p: dict):
 	if extra:
 		c.db_set(extra)
 	try:
-		from neotec_saas.fatoora.uom import ensure_saudi_uoms
+		from neotec_saas.saas_fatoora.uom import ensure_saudi_uoms
 
 		ensure_saudi_uoms()
 	except Exception:
@@ -296,7 +296,7 @@ def _tax_template(doctype, c, account, default=False):
 def _fatoora_device(c, p):
 	if frappe.db.exists("Fatoora Device", {"company": c.name}):
 		return
-	from neotec_saas.fatoora.utils import is_valid_vat
+	from neotec_saas.saas_fatoora.utils import is_valid_vat
 
 	vat = p.get("vat_number") or c.tax_id
 	if not is_valid_vat(vat or ""):
@@ -315,10 +315,14 @@ def _fatoora_device(c, p):
 			"crn_scheme": "CRN",
 			"street": "-",
 			"building_no": "0000",
+			"additional_no": "0000",
 			"district": "-",
 			"city": p.get("city") or "Riyadh",
 			"postal_code": "00000",
 		}
 	)
 	d.flags.ignore_mandatory = True
-	d.insert(ignore_permissions=True)
+	try:
+		d.insert(ignore_permissions=True)
+	except frappe.ValidationError:
+		frappe.log_error(title="Fatoora Device placeholder not created")  # customer adds it from Fatoora Device

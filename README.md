@@ -1,4 +1,4 @@
-# Neotec SaaS Hub (`neotec_saas`) v1.2.2
+# Neotec SaaS Hub (`neotec_saas`) v1.3.0
 
 Self-service SaaS for ERPNext in KSA/GCC. A customer signs up on the web, verifies their email,
 names a company, pays (card / mada / Apple Pay / STC Pay through Moyasar, Tap, PayTabs or HyperPay,
@@ -13,8 +13,9 @@ One app, four roles (set in **SaaS Settings → Platform Role**):
 | Shared Pool | one site, many customer companies | all of the above + row-level tenant isolation |
 | Standalone | any ERPNext site | ZATCA (Fatoora) only |
 
-ZATCA Phase 1 (QR) and Phase 2 (CSR, compliance CSID, 6 automatic compliance checks, production CSID,
-UBL 2.1, XAdES signing, PIH/ICV chain, clearance for B2B, reporting for B2C, retries) work on every role.
+ZATCA Phase 1 (QR) and Phase 2 work on every role. The engine is the same as the standalone
+**Neotec Fatoora v1.4.4** app (module **SaaS Fatoora**, package `neotec_saas.saas_fatoora`), so install one or the
+other on a site, never both: neotec_saas refuses to install where neotec_fatoora is installed, and the reverse.
 
 ## Install
 
@@ -36,13 +37,32 @@ Requires ERPNext v15 or v16.
    then add a **SaaS Pool Site** on the control plane with that URL + secret.
 5. Share `/saas` (pricing) or `/signup`. Customers manage everything at `/cloud`.
 
-## ZATCA in three steps (any site)
+## ZATCA (Fatoora engine v1.4.4, any site)
 
-1. Fatoora Device → pick company (seller data prefills), complete the address, choose environment.
-2. Click **Connect to ZATCA**, paste the OTP from fatoora.zatca.gov.sa.
-3. Submit invoices. B2B is cleared before submit completes; B2C is reported in the background.
+Three steps: **Fatoora Device** → pick the company (seller data prefills) and complete the national address →
+**Connect to ZATCA** with the OTP from fatoora.zatca.gov.sa → submit invoices. The app makes the key, CSR,
+compliance CSID, passes the six compliance checks and gets the production CSID by itself.
 
-Print format: **Fatoora Tax Invoice** (bilingual, QR).
+- **Every invoice**: Sales, POS and self-billed Purchase Invoices are signed on submit (UBL 2.1, XAdES, 9-tag QR,
+  PIH/ICV chain). B2B is cleared before submit completes; B2C is reported. Credit/debit notes with original-invoice
+  references, advance payment invoices (386) and their deduction, export, third-party, nominal and summary invoices,
+  supply dates, discounts and charges with ZATCA reason codes. PDF/A-3 with the XML embedded.
+- **Never lose an invoice**: retries (10, 10, 20, 40, then every 60 minutes for 3 days), cleared or reported
+  invoices cannot be cancelled, sending can be paused without breaking the chain, a pre-submit **Check ZATCA**
+  button and a plain-language reason on every unsynced invoice.
+- **Tax setup**: **Create KSA Tax Templates** (Fatoora Settings > Setup or Company > ZATCA) builds 15 sales,
+  6 purchase and 9 item tax templates with ZATCA categories and VATEX reasons; Output/Input VAT accounts per company.
+- **Data quality**: Saudi national address (building, additional number, district, postal code), customer type
+  (VAT business, non-VAT business, individual, foreign) with the right buyer IDs, supplier CR/VAT checks.
+- **Self-billing, retention, cashier devices**: self-billed purchase invoices cleared with the supplier as seller;
+  retention on sales invoices with an automatic journal entry; several devices per POS profile by cashier.
+- **Monitoring**: **ZATCA Monitor** page, hourly health check, daily digest, API log, certificate-expiry alerts.
+- **Reports**: KSA VAT Return (boxes 1-16), ZATCA Compliance Audit, ZATCA Error Analysis, ZATCA Missing Invoices,
+  ZATCA VAT Reconciliation, Retention Register.
+- **Print formats**: Fatoora Tax Invoice (bilingual, QR, default for Sales Invoice), Fatoora Self-Billed Invoice.
+
+In a Shared Pool, Fatoora Settings is read-only for customers (one ZATCA setup per site, managed by the operator);
+devices, invoices and logs are separated by company like every other transaction.
 
 ## Development
 
@@ -122,7 +142,18 @@ credit for the referrer on first payment); back-office Grant Free Days; one self
 
 ## Changelog
 
-- **1.2.2** Installs next to the neotec_ai app. The built-in AI moved from module "Neotec AI" to "SaaS AI" (package `neotec_saas.saas_ai`; DocTypes SaaS AI Agent, SaaS AI Agent Role, SaaS AI Knowledge, SaaS AI Log), because "Neotec AI" and "Neotec AI Log" belong to neotec_ai and made install fail with `No module named 'neotec_ai.neotec_ai.doctype.neotec_ai_knowledge'`. Sites already on 1.1.0-1.2.1 keep their agents, knowledge and logs: a pre-sync patch renames the tables in place.
+- **1.3.0** ZATCA engine updated to **Neotec Fatoora v1.4.4**: Fatoora Settings, VAT accounts, ready-made KSA tax
+  templates, invoice scenarios (export, 386 advances, summary, third party, nominal), self-billing, retention, KSA VAT
+  Return, ZATCA Monitor, error/missing/reconciliation reports, pre-submit check, sync reasons, damaged-XML repair.
+  The engine moved from module "Fatoora" to **SaaS Fatoora** (`neotec_saas.saas_fatoora`) because neotec_fatoora also
+  has a module "Fatoora" and the two broke each other on a shared bench; a patch removes the old module record.
+  neotec_saas now refuses to install on a site that has neotec_fatoora. Tenant onboarding gives the placeholder
+  device an additional number and never fails company setup because of it.
+  Also includes the AI fix: installs next to the neotec_ai app. The built-in AI moved from module "Neotec AI" to
+  "SaaS AI" (package `neotec_saas.saas_ai`; DocTypes SaaS AI Agent, SaaS AI Agent Role, SaaS AI Knowledge, SaaS AI
+  Log), because "Neotec AI" and "Neotec AI Log" belong to neotec_ai and made install fail with
+  `No module named 'neotec_ai.neotec_ai.doctype.neotec_ai_knowledge'`. Sites already on 1.1.0-1.2.1 keep their
+  agents, knowledge and logs: a pre-sync patch renames the tables in place.
 - **1.2.1** /saas and /signup no longer show a lasting 404 after a site is switched to Control Plane: switching role clears Frappe's website cache (and seeds the module catalog and access profiles), and on other roles these pages redirect home instead of returning 404.
 - **1.2.0** Users, modules and access (see above): module catalog, seat purchases, access profiles, team members.
 - **1.1.0** Neotec AI layer and free-days features (see above); landing page AI section; account page AI credits,

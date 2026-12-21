@@ -6,7 +6,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, add_months, add_years, cint, flt, getdate, now_datetime, nowdate
 
-from neotec_saas.fatoora.zatca.qr import phase1_qr
+from neotec_saas.saas_fatoora.zatca.qr import phase1_qr
 from . import wallet
 
 PAID_OK = ("Paid",)

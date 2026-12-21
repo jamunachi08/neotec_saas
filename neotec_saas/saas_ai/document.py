@@ -8,7 +8,7 @@ import frappe
 from frappe import _
 from frappe.utils import flt, getdate
 
-from neotec_saas.fatoora.utils import is_valid_vat
+from neotec_saas.saas_fatoora.utils import is_valid_vat
 
 from .client import chat
 from .provider import parse_json

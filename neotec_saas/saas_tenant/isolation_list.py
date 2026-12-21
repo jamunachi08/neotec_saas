@@ -49,6 +49,7 @@ PROTECTED_SINGLES = [
 	"Website Settings",
 	"Manufacturing Settings",
 	"SaaS Settings",
+	"Fatoora Settings",  # one ZATCA setup for the whole site: the operator manages it
 ]
 
 

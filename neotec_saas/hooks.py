@@ -16,7 +16,9 @@ app_include_js = [
 	"/assets/neotec_saas/js/fatoora_invoice_form.js",
 	"/assets/neotec_saas/js/nsaas_ai.js",
 ]
+doctype_js = {"Company": "public/js/company_tax_setup.js"}
 
+before_install = "neotec_saas.install.before_install"
 after_install = "neotec_saas.install.after_install"
 after_migrate = "neotec_saas.install.after_migrate"
 
@@ -24,14 +26,36 @@ boot_session = "neotec_saas.saas_tenant.guard.boot_session"
 before_request = ["neotec_saas.saas_tenant.guard.before_request"]
 
 doc_events = {
+	# ZATCA (Fatoora) engine
+	"Sales Taxes and Charges Template": {"validate": "neotec_saas.saas_fatoora.tax_setup.validate_template"},
+	"Item Tax Template": {"validate": "neotec_saas.saas_fatoora.tax_setup.validate_template"},
+	"Purchase Taxes and Charges Template": {"validate": "neotec_saas.saas_fatoora.tax_setup.validate_purchase_template"},
 	"Sales Invoice": {
-		"on_submit": "neotec_saas.fatoora.events.on_submit",
-		"before_cancel": "neotec_saas.fatoora.events.before_cancel",
+		"validate": [
+			"neotec_saas.saas_fatoora.retention.validate",
+			"neotec_saas.saas_fatoora.tax_setup.validate_invoice",
+			"neotec_saas.saas_fatoora.scenarios.validate_invoice",
+		],
+		"on_submit": ["neotec_saas.saas_fatoora.events.on_submit", "neotec_saas.saas_fatoora.retention.on_submit"],
+		"before_cancel": ["neotec_saas.saas_fatoora.events.before_cancel", "neotec_saas.saas_fatoora.retention.before_cancel"],
 	},
 	"POS Invoice": {
-		"on_submit": "neotec_saas.fatoora.events.on_submit",
-		"before_cancel": "neotec_saas.fatoora.events.before_cancel",
+		"validate": [
+			"neotec_saas.saas_fatoora.tax_setup.validate_invoice",
+			"neotec_saas.saas_fatoora.scenarios.validate_invoice",
+		],
+		"on_submit": "neotec_saas.saas_fatoora.events.on_submit",
+		"before_cancel": "neotec_saas.saas_fatoora.events.before_cancel",
 	},
+	"Purchase Invoice": {
+		"validate": "neotec_saas.saas_fatoora.scenarios.validate_purchase",
+		"on_submit": "neotec_saas.saas_fatoora.events.on_submit",
+		"before_cancel": "neotec_saas.saas_fatoora.events.before_cancel",
+	},
+	"Address": {"validate": "neotec_saas.saas_fatoora.ksa_data.validate_address"},
+	"Customer": {"validate": "neotec_saas.saas_fatoora.ksa_data.validate_customer"},
+	"Supplier": {"validate": "neotec_saas.saas_fatoora.ksa_data.validate_supplier"},
+	# SaaS
 	"User": {
 		"validate": [
 			"neotec_saas.saas_tenant.guard.check_user_limit",
@@ -60,19 +84,26 @@ has_permission = {dt: "neotec_saas.saas_tenant.isolation.has_permission" for dt 
 scheduler_events = {
 	"cron": {
 		"* * * * *": ["neotec_saas.saas_hub.provisioning.tick"],
-		"*/10 * * * *": ["neotec_saas.fatoora.events.retry_pending"],
+		"*/10 * * * *": ["neotec_saas.saas_fatoora.events.retry_pending"],
+		"0 7 * * *": ["neotec_saas.saas_fatoora.monitor.daily_digest"],
 	},
-	"hourly": ["neotec_saas.saas_hub.tasks.hourly", "neotec_saas.fatoora.events.alert_unsent"],
+	"hourly": [
+		"neotec_saas.saas_hub.tasks.hourly",
+		"neotec_saas.saas_fatoora.events.alert_unsent",
+		"neotec_saas.saas_fatoora.monitor.health_check",
+		"neotec_saas.saas_fatoora.syncinfo.refresh_waiting",
+	],
 	"daily": [
 		"neotec_saas.saas_hub.tasks.daily",
-		"neotec_saas.fatoora.onboarding.certificate_expiry_alerts",
+		"neotec_saas.saas_fatoora.onboarding.certificate_expiry_alerts",
+		"neotec_saas.saas_fatoora.monitor.purge_api_logs",
 	],
 }
 
 jinja = {
 	"methods": [
-		"neotec_saas.fatoora.utils.invoice_qr_image",
-		"neotec_saas.fatoora.utils.qr_image",
+		"neotec_saas.saas_fatoora.utils.invoice_qr_image",
+		"neotec_saas.saas_fatoora.utils.qr_image",
 	]
 }
 

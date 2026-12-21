@@ -263,7 +263,7 @@ def create_company(
 	if len(company_name) < 2:
 		frappe.throw(_("Enter your company name"))
 	if vat_number:
-		from neotec_saas.fatoora.utils import is_valid_vat
+		from neotec_saas.saas_fatoora.utils import is_valid_vat
 
 		vat_number = vat_number.strip()
 		if not is_valid_vat(vat_number):

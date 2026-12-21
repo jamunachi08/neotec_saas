@@ -21,6 +21,7 @@ CORE_DOCTYPES = {
 	"Module Def",
 	"User", "DocType", "Company", "Item", "Customer", "POS Profile", "Sales Taxes and Charges Template",
 	"Mode of Payment", "Role", "Address", "Fiscal Year",
+	"Sales Invoice", "Account", "Bank Account", "Branch", "Cost Center",
 }
 
 

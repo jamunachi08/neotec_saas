@@ -1,0 +1,219 @@
+{
+ "doctype": "Workspace",
+ "name": "ZATCA",
+ "label": "ZATCA",
+ "title": "ZATCA",
+ "module": "SaaS Fatoora",
+ "public": 1,
+ "is_hidden": 0,
+ "icon": "file",
+ "sequence_id": 25.0,
+ "charts": [],
+ "number_cards": [],
+ "quick_lists": [],
+ "custom_blocks": [],
+ "roles": [],
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-09 00:00:00.000000",
+ "modified": "2026-12-09 00:00:00.000000",
+ "docstatus": 0,
+ "idx": 0,
+ "hide_custom": 0,
+ "for_user": "",
+ "parent_page": "",
+ "restrict_to_domain": "",
+ "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>ZATCA E-Invoicing</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"ZATCA Monitor\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Waiting For ZATCA\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rejected By ZATCA\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fatoora Device\", \"col\": 3}}, {\"id\": \"c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Monitoring\", \"col\": 4}}, {\"id\": \"c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}]",
+ "shortcuts": [
+  {
+   "type": "Page",
+   "label": "ZATCA Monitor",
+   "link_to": "zatca-monitor",
+   "color": "Blue",
+   "format": "",
+   "stats_filter": ""
+  },
+  {
+   "type": "DocType",
+   "label": "Waiting For ZATCA",
+   "link_to": "Fatoora Invoice",
+   "color": "Orange",
+   "format": "{} Waiting",
+   "stats_filter": "[[\"Fatoora Invoice\", \"status\", \"in\", [\"Pending\", \"Failed\"], false]]"
+  },
+  {
+   "type": "DocType",
+   "label": "Rejected By ZATCA",
+   "link_to": "Fatoora Invoice",
+   "color": "Red",
+   "format": "{} Rejected",
+   "stats_filter": "[[\"Fatoora Invoice\", \"status\", \"=\", \"Rejected\", false]]"
+  },
+  {
+   "type": "DocType",
+   "label": "Fatoora Device",
+   "link_to": "Fatoora Device",
+   "color": "Grey",
+   "format": "",
+   "stats_filter": "[]"
+  }
+ ],
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Setup",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 3,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Fatoora Device",
+   "link_type": "DocType",
+   "link_to": "Fatoora Device",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Fatoora Settings",
+   "link_type": "DocType",
+   "link_to": "Fatoora Settings",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "UOM",
+   "link_type": "DocType",
+   "link_to": "UOM",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Monitoring",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 3,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "ZATCA Monitor",
+   "link_type": "Page",
+   "link_to": "zatca-monitor",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Fatoora Invoice",
+   "link_type": "DocType",
+   "link_to": "Fatoora Invoice",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Fatoora API Log",
+   "link_type": "DocType",
+   "link_to": "Fatoora API Log",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Reports",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 6,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "ZATCA Compliance Audit",
+   "link_type": "Report",
+   "link_to": "ZATCA Compliance Audit",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "ZATCA VAT Reconciliation",
+   "link_type": "Report",
+   "link_to": "ZATCA VAT Reconciliation",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "ZATCA Error Analysis",
+   "link_type": "Report",
+   "link_to": "ZATCA Error Analysis",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "ZATCA Missing Invoices",
+   "link_type": "Report",
+   "link_to": "ZATCA Missing Invoices",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "KSA VAT Return",
+   "link_type": "Report",
+   "link_to": "KSA VAT Return",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Retention Register",
+   "link_type": "Report",
+   "link_to": "Retention Register",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  }
+ ]
+}

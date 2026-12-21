@@ -1,0 +1,344 @@
+{
+ "actions": [],
+ "creation": "2026-12-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "other_zatca_apps",
+  "last_retry_run",
+  "section_break_1",
+  "vat_accounts",
+  "section_break_2",
+  "local_validation",
+  "b2c_mode",
+  "discount_mode",
+  "buyer_name_language",
+  "column_break_1",
+  "prepayment_item",
+  "allow_legacy_credit_notes",
+  "check_on_save",
+  "use_fatoora_print_format",
+  "pos_return_reason",
+  "allow_pmm",
+  "bank_account",
+  "section_break_3",
+  "charge_accounts",
+  "section_break_4",
+  "retention_accounts",
+  "post_retention_entry",
+  "section_break_5",
+  "alert_after_hours",
+  "notify_on_rejection",
+  "certificate_alert_days",
+  "column_break_2",
+  "alert_recipients",
+  "daily_digest",
+  "digest_recipients",
+  "section_break_6",
+  "log_api_calls",
+  "api_log_retention_days",
+  "column_break_3",
+  "slow_call_seconds",
+  "section_break_7",
+  "health_status",
+  "last_health_check",
+  "column_break_4",
+  "health_summary"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "description": "Untick to pause all ZATCA submissions on this site (invoices still get Phase 1 QR codes if a Phase 1 device exists)",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Send Invoices To ZATCA"
+  },
+  {
+   "fieldname": "other_zatca_apps",
+   "fieldtype": "Small Text",
+   "label": "Other ZATCA Apps On This Site",
+   "read_only": 1
+  },
+  {
+   "description": "Updated every 10 minutes while the site's scheduler runs",
+   "fieldname": "last_retry_run",
+   "fieldtype": "Datetime",
+   "label": "Background Sending Last Ran",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "VAT Accounts"
+  },
+  {
+   "description": "Output VAT: only tax rows on these accounts are sent to ZATCA as VAT (all 'On Net Total' rows when none). Input VAT: used by self-billed invoices and the VAT return.",
+   "fieldname": "vat_accounts",
+   "fieldtype": "Table",
+   "label": "VAT Accounts Per Company",
+   "options": "Fatoora VAT Account"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Invoices"
+  },
+  {
+   "default": "Block On Errors",
+   "description": "Checks the XML against ZATCA's main business rules before it is signed and sent",
+   "fieldname": "local_validation",
+   "fieldtype": "Select",
+   "label": "Check Invoices Before Sending",
+   "options": "Block On Errors\nWarn Only\nOff"
+  },
+  {
+   "default": "Send On Submit",
+   "description": "Batches go out every 10 minutes, always well inside the 24-hour limit. Standard invoices are always cleared on submit.",
+   "fieldname": "b2c_mode",
+   "fieldtype": "Select",
+   "label": "Simplified (B2C) Invoices",
+   "options": "Send On Submit\nSend In Batches"
+  },
+  {
+   "default": "Net Price",
+   "description": "Show Discounts sends item discounts as price discounts and the invoice discount as a document allowance with a reason",
+   "fieldname": "discount_mode",
+   "fieldtype": "Select",
+   "label": "Discounts On The E-Invoice",
+   "options": "Net Price\nShow Discounts"
+  },
+  {
+   "default": "Arabic If Available",
+   "fieldname": "buyer_name_language",
+   "fieldtype": "Select",
+   "label": "Buyer Name On E-Invoice",
+   "options": "Arabic If Available\nAs Entered"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Item used on advance (386) invoices and, with a negative quantity, to deduct the advance on the final invoice",
+   "fieldname": "prepayment_item",
+   "fieldtype": "Link",
+   "label": "Advance Payment Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "allow_legacy_credit_notes",
+   "fieldtype": "Check",
+   "label": "Allow Credit Notes For Invoices Outside ERPNext"
+  },
+  {
+   "default": "1",
+   "description": "After each save of a draft invoice, run the ZATCA check and show the result on the form. Nothing is sent.",
+   "fieldname": "check_on_save",
+   "fieldtype": "Check",
+   "label": "Check ZATCA When A Draft Is Saved"
+  },
+  {
+   "default": "1",
+   "description": "So printed invoices carry this app's ZATCA QR, not one made by another app",
+   "fieldname": "use_fatoora_print_format",
+   "fieldtype": "Check",
+   "label": "Make Fatoora Tax Invoice The Default Sales Invoice Print"
+  },
+  {
+   "default": "Goods returned by the customer / إرجاع بضاعة من العميل",
+   "description": "POS returns are made at the till, where there is no reason field; this reason is sent to ZATCA for them",
+   "fieldname": "pos_return_reason",
+   "fieldtype": "Data",
+   "label": "Reason Used For POS Returns"
+  },
+  {
+   "fieldname": "allow_pmm",
+   "fieldtype": "Check",
+   "label": "Allow Profit Margin Scheme Invoices (not sent to ZATCA)"
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "Bank Account On Printed Invoice",
+   "options": "Bank Account"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Charge Accounts"
+  },
+  {
+   "description": "Tax-table rows on these accounts (freight, delivery, installation) are sent to ZATCA as document charges with their VAT category",
+   "fieldname": "charge_accounts",
+   "fieldtype": "Table",
+   "label": "Charges Sent As Document Charges",
+   "options": "Fatoora Charge Account"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Retention"
+  },
+  {
+   "description": "Retention withheld by customers is moved from the customer's balance to this account when the invoice is submitted",
+   "fieldname": "retention_accounts",
+   "fieldtype": "Table",
+   "label": "Retention Accounts Per Company",
+   "options": "Fatoora Retention Account"
+  },
+  {
+   "default": "1",
+   "fieldname": "post_retention_entry",
+   "fieldtype": "Check",
+   "label": "Post A Journal Entry For Retention"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Alerts"
+  },
+  {
+   "default": "6",
+   "fieldname": "alert_after_hours",
+   "fieldtype": "Int",
+   "label": "Alert When Not Accepted After (hours)"
+  },
+  {
+   "default": "1",
+   "fieldname": "notify_on_rejection",
+   "fieldtype": "Check",
+   "label": "Alert Immediately On Rejection"
+  },
+  {
+   "default": "30",
+   "fieldname": "certificate_alert_days",
+   "fieldtype": "Int",
+   "label": "Warn Before Certificate Expiry (days)"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Comma separated. Users with the Fatoora Manager role always get alerts",
+   "fieldname": "alert_recipients",
+   "fieldtype": "Small Text",
+   "label": "Extra Alert Emails"
+  },
+  {
+   "default": "1",
+   "fieldname": "daily_digest",
+   "fieldtype": "Check",
+   "label": "Send Daily Summary Email"
+  },
+  {
+   "description": "Comma separated",
+   "fieldname": "digest_recipients",
+   "fieldtype": "Small Text",
+   "label": "Extra Daily Summary Emails"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "API Log"
+  },
+  {
+   "default": "1",
+   "fieldname": "log_api_calls",
+   "fieldtype": "Check",
+   "label": "Log Every ZATCA API Call"
+  },
+  {
+   "default": "90",
+   "fieldname": "api_log_retention_days",
+   "fieldtype": "Int",
+   "label": "Keep API Log For (days)"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "10",
+   "fieldname": "slow_call_seconds",
+   "fieldtype": "Int",
+   "label": "Slow Call Threshold (seconds)"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Health"
+  },
+  {
+   "default": "Not Checked",
+   "fieldname": "health_status",
+   "fieldtype": "Select",
+   "label": "Health",
+   "options": "Not Checked\nHealthy\nAttention\nCritical",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_health_check",
+   "fieldtype": "Datetime",
+   "label": "Last Health Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "health_summary",
+   "fieldtype": "Long Text",
+   "ignore_xss_filter": 1,
+   "label": "Health Summary",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-09 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS Fatoora",
+ "name": "Fatoora Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fatoora Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
