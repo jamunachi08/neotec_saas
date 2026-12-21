@@ -10,7 +10,10 @@ def _lines(text):
 def get_context(context):
 	s = base_context(context, "Pricing")
 	if s.platform_role != "Control Plane":
-		frappe.throw(frappe._("Page not available"), frappe.PageDoesNotExistError)
+		# redirect rather than 404: Frappe caches 404s per URL, which would hide the page
+		# even after this site is switched to Control Plane
+		frappe.local.flags.redirect_location = "/"
+		raise frappe.Redirect
 	plans = public_plans()
 	for p in plans:
 		p.features_en_list = _lines(p.features_en)

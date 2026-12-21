@@ -1,4 +1,4 @@
-# Neotec SaaS Hub (`neotec_saas`) v1.2.0
+# Neotec SaaS Hub (`neotec_saas`) v1.2.1
 
 Self-service SaaS for ERPNext in KSA/GCC. A customer signs up on the web, verifies their email,
 names a company, pays (card / mada / Apple Pay / STC Pay through Moyasar, Tap, PayTabs or HyperPay,
@@ -122,6 +122,7 @@ credit for the referrer on first payment); back-office Grant Free Days; one self
 
 ## Changelog
 
+- **1.2.1** /saas and /signup no longer show a lasting 404 after a site is switched to Control Plane: switching role clears Frappe's website cache (and seeds the module catalog and access profiles), and on other roles these pages redirect home instead of returning 404.
 - **1.2.0** Users, modules and access (see above): module catalog, seat purchases, access profiles, team members.
 - **1.1.0** Neotec AI layer and free-days features (see above); landing page AI section; account page AI credits,
   trial extension and referral link.

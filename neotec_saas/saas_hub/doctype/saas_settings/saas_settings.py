@@ -45,10 +45,17 @@ class SaaSSettings(Document):
 
 			ensure_isolation_fields()
 		if self.platform_role == "Control Plane" and changed:
-			from neotec_saas.install import seed_control_plane
+			from neotec_saas.install import seed_access_profiles, seed_catalog, seed_control_plane
 
 			seed_control_plane()
+			seed_catalog()
+			seed_access_profiles()
 		frappe.cache.delete_value("nsaas_user_tenant")
+		if changed:
+			# /saas, /signup and /cloud answer differently per role: drop any page or 404 Frappe cached
+			from frappe.website.utils import clear_website_cache
+
+			clear_website_cache()
 
 
 @frappe.whitelist()
